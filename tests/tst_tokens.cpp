@@ -25,8 +25,8 @@ class TokensTest final : public QObject {
   private slots:
     void resolvesThemeBranches() {
         // light-dark() picks a branch per theme; var() chains resolve to the final value.
-        QCOMPARE(Tokens::color(u"page-bg", Theme::Light), QColor(QStringLiteral("#f7f5f5")));
-        QCOMPARE(Tokens::color(u"page-bg", Theme::Dark), QColor(QStringLiteral("#1b1f24")));
+        QCOMPARE(Tokens::color(u"page-bg", Theme::Light), QColor(QStringLiteral("#f0eeee")));
+        QCOMPARE(Tokens::color(u"page-bg", Theme::Dark), QColor(QStringLiteral("#181b20")));
         QCOMPARE(Tokens::color(u"action-primary-bg", Theme::Light),
                  QColor(QStringLiteral("#365fd6")));
     }
@@ -162,10 +162,10 @@ class TokensTest final : public QObject {
     void mapsUseCamelCase() {
         const QVariantMap map = Tokens::map(Theme::Dark);
         QCOMPARE(map.value(QStringLiteral("pageBg")).value<QColor>(),
-                 QColor(QStringLiteral("#1b1f24")));
+                 QColor(QStringLiteral("#181b20")));
         QCOMPARE(map.value(QStringLiteral("controlHeightMd")).toReal(), 32.0);
         QCOMPARE(Tokens::camelCase(u"space-0-5"), QStringLiteral("space05"));
-        QVERIFY(Tokens::source().startsWith(QStringLiteral("@ketvietlab/design-system ")));
+        QVERIFY(Tokens::source().startsWith(QStringLiteral("faifo-design ")));
     }
 
     void buttonRecipesFollowState() {
