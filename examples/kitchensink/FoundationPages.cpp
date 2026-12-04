@@ -143,7 +143,7 @@ class TextSample final : public Sample {
 class ShadowCard final : public Sample {
   public:
     ShadowCard(QString token, QWidget* parent) : Sample(parent), token_(std::move(token)) {
-        setFixedSize(180, 96);
+        setFixedSize(200, 96);
         connect(&Appearance::instance(), &Appearance::themeChanged, this, &ShadowCard::applyShadow);
         applyShadow();
     }
