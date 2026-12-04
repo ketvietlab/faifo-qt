@@ -4,7 +4,7 @@ Status: accepted (2026-11-05)
 
 ## Context
 
-KetQt started from the KetPlus desktop mock: its recipes took KetPlus' literals, such as the
+FaifoQt started from the KetPlus desktop mock: its recipes took KetPlus' literals, such as the
 17 px icon box, the 30 px icon button, the 0.48 disabled opacity and the 34 px field.
 
 Lampion OS (`ketvietlab/lampion`) is the second product that will use the kit.
@@ -23,7 +23,7 @@ fork the kit.
 ## Decision
 
 ### Product profiles
-- `ket::Profile` (`src/tokens/KetProfile.h`) holds every metric a product decides: sizes,
+- `faifo::Profile` (`src/tokens/FaifoProfile.h`) holds every metric a product decides: sizes,
   spacing, weights and opacities. Colours always come from tokens and never from a profile.
 - The kit ships two profiles:
   - `Profile::designSystem()` uses only Két DS tokens;
@@ -33,16 +33,16 @@ fork the kit.
 - Recipes read the current profile, so Widgets and Qt Quick stay identical under any profile.
 - Product code stays in the product. Lampion's profile, its Glass materials and its shell
   components (taskbar, Start, window chrome) live in the Lampion repository. They are built
-  from `ket::Tokens`, `ket::Profile` and the kit's recipes. A component or token that a
+  from `faifo::Tokens`, `faifo::Profile` and the kit's recipes. A component or token that a
   second product needs moves into the kit, or into Két DS first.
 
 ### Tokens and icons
 - **One DS version per kit release.** A product adopts the kit's pinned Két DS version.
-  Lampion moves from 0.1.43 to the kit's pin when it adopts KetQt.
+  Lampion moves from 0.1.43 to the kit's pin when it adopts FaifoQt.
 - **Product tokens** such as `--glass-*` are not added to the generated table. The product
   computes them from design-system tokens, for example by mixing `panel-bg` with
   transparency. A token shared by several products goes to Két DS.
-- **Icons.** `ket::Icons` names icons by Két code and is not tied to KetPlus. Today the
+- **Icons.** `faifo::Icons` names icons by Két code and is not tied to KetPlus. Today the
   compiled set is the KetPlus subset.
 
 ### Planned for Lampion
@@ -50,8 +50,8 @@ fork the kit.
 | Item | Plan |
 |---|---|
 | Icon set | A build option selects the full Két Symbol set |
-| Icon theme fallback | `ket::Icons` falls back to the installed Két Symbol icon theme (`QIcon::fromTheme`) on Plasma |
-| Installed QML module | The QML module `Ket` is installable as a shared plugin under the Qt QML import path, so Plasma shells and plasmoids can `import Ket` |
+| Icon theme fallback | `faifo::Icons` falls back to the installed Két Symbol icon theme (`QIcon::fromTheme`) on Plasma |
+| Installed QML module | The QML module `Faifo` is installable as a shared plugin under the Qt QML import path, so Plasma shells and plasmoids can `import Faifo` |
 | Plasma and GTK styling | A Qt Quick Controls style and a KDE colour scheme generated from the tokens, so third-party Qt apps match. These are separate targets or live in Lampion |
 
 ### Platform floor
@@ -66,6 +66,6 @@ releases with earlier Qt are not targets.
 - When every consumer installs its profile explicitly, the default can become
   `designSystem()`.
 - Licensing allows OS distribution:
-  - KetQt is MPL-2.0;
+  - FaifoQt is MPL-2.0;
   - Két Symbol is CC BY 4.0, shipped with its notice;
   - KÉT Sans is SIL OFL 1.1.

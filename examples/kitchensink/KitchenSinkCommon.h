@@ -8,9 +8,9 @@
 class QQuickWidget;
 class QVBoxLayout;
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 
-// A label whose colour and size are design-system tokens and follow ket::Appearance.
+// A label whose colour and size are design-system tokens and follow faifo::Appearance.
 class TokenLabel final : public QLabel {
     Q_OBJECT
   public:
@@ -35,8 +35,8 @@ PageFrame makePage(const QString& title, const QString& description);
 // A section heading inside a page.
 QWidget* sectionTitle(const QString& text, QWidget* parent);
 
-// A Qt Quick view of `<type>.qml` in the KetKitchenSink module that sizes to its content.
+// A Qt Quick view of `<type>.qml` in the FaifoKitchenSink module that sizes to its content.
 // `properties` are set before the root is created (page variants such as `small`).
 QQuickWidget* quickView(const QString& type, QWidget* parent, const QVariantMap& properties = {});
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

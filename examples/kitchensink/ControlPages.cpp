@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "ControlPages.h"
 
-#include "KetAppearance.h"
-#include "KetAvatar.h"
-#include "KetButton.h"
-#include "KetChrome.h"
-#include "KetIcons.h"
-#include "KetRouteTabs.h"
-#include "KetStepSlider.h"
-#include "KetTreeItem.h"
+#include "FaifoAppearance.h"
+#include "FaifoAvatar.h"
+#include "FaifoButton.h"
+#include "FaifoChrome.h"
+#include "FaifoIcons.h"
+#include "FaifoRouteTabs.h"
+#include "FaifoStepSlider.h"
+#include "FaifoTreeItem.h"
 #include "KitchenSinkCommon.h"
 
 #include <QBoxLayout>
@@ -17,7 +17,7 @@
 #include <QQuickWidget>
 #include <QSlider>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 QWidget* toolkits(QWidget* widgets, QWidget* quick, QWidget* parent) {
@@ -206,7 +206,7 @@ QWidget* controlPage() {
     PageFrame frame = makePage(
         QStringLiteral("Controls and chrome"),
         QStringLiteral("Sliders, avatars, sidebar tree items and group headers, route tabs, the "
-                       "pane header, breadcrumb and status bar, from ket::sliderRecipe, "
+                       "pane header, breadcrumb and status bar, from faifo::sliderRecipe, "
                        "avatarRecipe, treeItemRecipe, groupHeaderRecipe, routeTabRecipe, "
                        "paneHeaderRecipe, breadcrumbRecipe and statusBarRecipe."));
     const auto section = [&](const char* title, QWidget* widgets, const char* mode) {
@@ -223,4 +223,4 @@ QWidget* controlPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

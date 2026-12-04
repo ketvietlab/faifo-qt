@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "NavigationPages.h"
 
-#include "KetActivityIndicator.h"
-#include "KetAppearance.h"
-#include "KetEmptyState.h"
-#include "KetIcons.h"
-#include "KetNavItem.h"
-#include "KetSegmentedControl.h"
+#include "FaifoActivityIndicator.h"
+#include "FaifoAppearance.h"
+#include "FaifoEmptyState.h"
+#include "FaifoIcons.h"
+#include "FaifoNavItem.h"
+#include "FaifoSegmentedControl.h"
 #include "KitchenSinkCommon.h"
 
 #include <QButtonGroup>
@@ -18,7 +18,7 @@
 #include <QTabBar>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 QWidget* toolkits(QWidget* widgets, QWidget* quick, QWidget* parent) {
@@ -197,9 +197,9 @@ QWidget* navigationPage() {
     PageFrame frame = makePage(
         QStringLiteral("Navigation and status"),
         QStringLiteral("Sidebar rows, kbd, segmented controls, tab strips, progress, the working "
-                       "indicator and empty states, from ket::navItemRecipe, segmentRecipe, "
+                       "indicator and empty states, from faifo::navItemRecipe, segmentRecipe, "
                        "tabRecipe, progressRecipe, activityRecipe and emptyStateRecipe. "
-                       "ket::Style draws every top QTabBar and horizontal QProgressBar."));
+                       "faifo::Style draws every top QTabBar and horizontal QProgressBar."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Sidebar rows"), frame.page));
     frame.body->addWidget(
         toolkits(sidebar(frame.page), quick(QStringLiteral("nav"), frame.page), frame.page));
@@ -214,4 +214,4 @@ QWidget* navigationPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

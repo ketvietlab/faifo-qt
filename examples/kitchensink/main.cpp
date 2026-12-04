@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
-// KetQt kitchensink: every foundation and component of the kit, with the Qt Widgets and
+// FaifoQt kitchensink: every foundation and component of the kit, with the Qt Widgets and
 // Qt Quick versions side by side. Command-line options make review evidence repeatable:
 //   --page=<id> --dark|--light --zoom=1.25 --screenshot=<file>   render one page and exit
 //   --smoke                                               open every page; fail on QML errors
 //   --fonts=<dir>   register the .ttf/.otf files in <dir> first (repeatable), e.g. KÉT Sans
-#include "KetAppearance.h"
-#include "KetStyle.h"
+#include "FaifoAppearance.h"
+#include "FaifoStyle.h"
 #include "KitchenSinkWindow.h"
 
 #include <QApplication>
@@ -20,9 +20,9 @@
 
 #include <cstdio>
 
-Q_IMPORT_QML_PLUGIN(KetPlugin)
+Q_IMPORT_QML_PLUGIN(FaifoPlugin)
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 
@@ -41,7 +41,7 @@ void countQmlProblems(QtMsgType type, const QMessageLogContext& context, const Q
 
 int main(int argc, char** argv) {
     QApplication application(argc, argv);
-    QApplication::setApplicationName(QStringLiteral("KetQt kitchensink"));
+    QApplication::setApplicationName(QStringLiteral("FaifoQt kitchensink"));
     QCommandLineParser parser;
     parser.addHelpOption();
     const QCommandLineOption page(

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "KitchenSinkCommon.h"
 
-#include "KetAppearance.h"
+#include "FaifoAppearance.h"
 
 #include <QQuickItem>
 #include <QQuickWidget>
@@ -9,7 +9,7 @@
 #include <QVBoxLayout>
 #include <QtMath>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 
 TokenLabel::TokenLabel(const QString& text, QString colorToken, QString sizeToken, int weight,
                        QWidget* parent, bool wrap)
@@ -64,7 +64,7 @@ QQuickWidget* quickView(const QString& type, QWidget* parent, const QVariantMap&
     view->setClearColor(Qt::transparent);
     view->setAttribute(Qt::WA_AlwaysStackOnTop);
     view->setInitialProperties(properties);
-    view->loadFromModule(QStringLiteral("KetKitchenSink"), type);
+    view->loadFromModule(QStringLiteral("FaifoKitchenSink"), type);
     if (QQuickItem* root = view->rootObject()) {
         const auto fit = [view, root] {
             view->setFixedSize(qCeil(root->implicitWidth()), qCeil(root->implicitHeight()));
@@ -78,4 +78,4 @@ QQuickWidget* quickView(const QString& type, QWidget* parent, const QVariantMap&
     return view;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
-#include "KetAppearance.h"
-#include "KetConversationRecipes.h"
-#include "KetRecipes.h"
+#include "FaifoAppearance.h"
+#include "FaifoConversationRecipes.h"
+#include "FaifoRecipes.h"
 
 #include <QDirIterator>
 #include <QFile>
@@ -14,9 +14,9 @@
 #include <QtQml/qqmlextensionplugin.h>
 #include <cmath>
 
-Q_IMPORT_QML_PLUGIN(KetPlugin)
+Q_IMPORT_QML_PLUGIN(FaifoPlugin)
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 
@@ -39,7 +39,7 @@ class QuickTest final : public QObject {
     // The attached Basic.ToolTip ignores the kit's recipe and shows Qt's black box.
     void componentsUseKetToolTip() {
         int files = 0;
-        QDirIterator it(QStringLiteral(":/qt/qml/Ket"), {QStringLiteral("*.qml")}, QDir::Files,
+        QDirIterator it(QStringLiteral(":/qt/qml/Faifo"), {QStringLiteral("*.qml")}, QDir::Files,
                         QDirIterator::Subdirectories);
         while (it.hasNext()) {
             QFile file(it.next());
@@ -64,8 +64,8 @@ class QuickTest final : public QObject {
 
     void buttonMatchesTheWidgetsRecipe() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
-            "KetButton { text: \"Save\"; variant: KetTheme.ButtonVariant.Primary }\n"));
+            "import QtQuick\nimport Faifo\n"
+            "FaifoButton { text: \"Save\"; variant: FaifoTheme.ButtonVariant.Primary }\n"));
         auto* button = qobject_cast<QQuickItem*>(root.get());
         QVERIFY(button);
         const ButtonRecipe recipe =
@@ -79,8 +79,8 @@ class QuickTest final : public QObject {
 
     void buttonFollowsThemeAndZoom() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
-            "KetButton { text: \"Cancel\"; controlSize: KetTheme.ControlSize.Small }\n"));
+            "import QtQuick\nimport Faifo\n"
+            "FaifoButton { text: \"Cancel\"; controlSize: FaifoTheme.ControlSize.Small }\n"));
         auto* button = qobject_cast<QQuickItem*>(root.get());
         QVERIFY(button);
         QCOMPARE(button->implicitHeight(), 28.0);
@@ -94,8 +94,8 @@ class QuickTest final : public QObject {
 
     void badgeUsesToneTokens() {
         std::unique_ptr<QObject> root = create(
-            QByteArrayLiteral("import QtQuick\nimport Ket\n"
-                              "KetBadge { text: \"Bug\"; tone: KetTheme.BadgeTone.Danger }\n"));
+            QByteArrayLiteral("import QtQuick\nimport Faifo\n"
+                              "FaifoBadge { text: \"Bug\"; tone: FaifoTheme.BadgeTone.Danger }\n"));
         auto* badge = qobject_cast<QQuickItem*>(root.get());
         QVERIFY(badge);
         QCOMPARE(badge->property("color").value<QColor>(),
@@ -105,8 +105,8 @@ class QuickTest final : public QObject {
 
     void iconButtonMatchesTheWidgetsRecipe() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
-            "KetIconButton { text: \"Close\"; previewState: ({ hovered: true }) }\n"));
+            "import QtQuick\nimport Faifo\n"
+            "FaifoIconButton { text: \"Close\"; previewState: ({ hovered: true }) }\n"));
         auto* button = qobject_cast<QQuickItem*>(root.get());
         QVERIFY(button);
         const ButtonRecipe recipe =
@@ -123,10 +123,10 @@ class QuickTest final : public QObject {
         QCOMPARE(icon->property("color").value<QColor>(), recipe.text);
     }
 
-    void ketIconPicksTheMaster() {
+    void faifoIconPicksTheMaster() {
         std::unique_ptr<QObject> root = create(
-            QByteArrayLiteral("import QtQuick\nimport Ket\n"
-                              "KetIcon { name: KetTheme.iconForLucide(\"x\"); size: 17 }\n"));
+            QByteArrayLiteral("import QtQuick\nimport Faifo\n"
+                              "FaifoIcon { name: FaifoTheme.iconForLucide(\"x\"); size: 17 }\n"));
         auto* icon = qobject_cast<QQuickItem*>(root.get());
         QVERIFY(icon);
         QCOMPARE(icon->implicitWidth(), 17.0);
@@ -144,9 +144,9 @@ class QuickTest final : public QObject {
     }
 
     void formControlsMatchTheWidgetsRecipes() {
-        std::unique_ptr<QObject> field =
-            create(QByteArrayLiteral("import QtQuick\nimport Ket\n"
-                                     "KetTextField { leadingIcon: \"search\"; invalid: true }\n"));
+        std::unique_ptr<QObject> field = create(
+            QByteArrayLiteral("import QtQuick\nimport Faifo\n"
+                              "FaifoTextField { leadingIcon: \"search\"; invalid: true }\n"));
         auto* fieldItem = qobject_cast<QQuickItem*>(field.get());
         QVERIFY(fieldItem);
         const FieldRecipe fieldR = fieldRecipe({}, true, Theme::Light);
@@ -159,25 +159,26 @@ class QuickTest final : public QObject {
             fieldR.border);
 
         std::unique_ptr<QObject> wrapped = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
-            "KetCheckbox { width: 90; wordWrap: true; text: \"Follow system appearance\" }\n"));
+            "import QtQuick\nimport Faifo\n"
+            "FaifoCheckbox { width: 90; wordWrap: true; text: \"Follow system appearance\" }\n"));
         std::unique_ptr<QObject> unwrapped = create(
-            QByteArrayLiteral("import QtQuick\nimport Ket\n"
-                              "KetCheckbox { width: 90; text: \"Follow system appearance\" }\n"));
+            QByteArrayLiteral("import QtQuick\nimport Faifo\n"
+                              "FaifoCheckbox { width: 90; text: \"Follow system appearance\" }\n"));
         QVERIFY(wrapped->property("implicitHeight").toReal() >
                 unwrapped->property("implicitHeight").toReal());
 
         std::unique_ptr<QObject> check = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\nKetCheckbox { text: \"Follow\"; checked: true }\n"));
+            "import QtQuick\nimport Faifo\nFaifoCheckbox { text: \"Follow\"; checked: true }\n"));
         auto* checkItem = qobject_cast<QQuickItem*>(check.get());
         QVERIFY(checkItem);
         auto* indicator = checkItem->property("indicator").value<QQuickItem*>();
         QCOMPARE(indicator->property("color").value<QColor>(),
                  toggleRecipe(ToggleKind::Checkbox, true, {}, Theme::Light).background);
 
-        std::unique_ptr<QObject> choice = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
-            "KetChoice { text: \"Read only\"; kind: KetTheme.ToggleKind.Radio; checked: true }\n"));
+        std::unique_ptr<QObject> choice =
+            create(QByteArrayLiteral("import QtQuick\nimport Faifo\n"
+                                     "FaifoChoice { text: \"Read only\"; kind: "
+                                     "FaifoTheme.ToggleKind.Radio; checked: true }\n"));
         auto* choiceItem = qobject_cast<QQuickItem*>(choice.get());
         QVERIFY(choiceItem);
         auto* card = choiceItem->property("background").value<QQuickItem*>();
@@ -185,15 +186,15 @@ class QuickTest final : public QObject {
                  choiceRecipe(true, {}, Theme::Light).background);
 
         std::unique_ptr<QObject> row = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
-            "KetFieldRow { label: \"Font\"; help: \"Help\"; KetSelect { model: [\"A\"] } }\n"));
+            "import QtQuick\nimport Faifo\n"
+            "FaifoFieldRow { label: \"Font\"; help: \"Help\"; FaifoSelect { model: [\"A\"] } }\n"));
         QVERIFY(qobject_cast<QQuickItem*>(row.get()));
         QVERIFY(row->property("implicitWidth").toReal() > fieldRowRecipe(Theme::Light).labelWidth);
         // Stacked, the label is a line above the control: the row needs less width, more height.
         std::unique_ptr<QObject> stacked = create(
-            QByteArrayLiteral("import QtQuick\nimport Ket\n"
-                              "KetFieldRow { stacked: true; label: \"Font\"; help: \"Help\"; "
-                              "KetSelect { model: [\"A\"] } }\n"));
+            QByteArrayLiteral("import QtQuick\nimport Faifo\n"
+                              "FaifoFieldRow { stacked: true; label: \"Font\"; help: \"Help\"; "
+                              "FaifoSelect { model: [\"A\"] } }\n"));
         QVERIFY(qobject_cast<QQuickItem*>(stacked.get()));
         QVERIFY(stacked->property("implicitWidth").toReal() <
                 row->property("implicitWidth").toReal());
@@ -202,9 +203,10 @@ class QuickTest final : public QObject {
     }
 
     void tagMatchesTheWidgetsRecipe() {
-        std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
-            "KetTag { text: \"A very long tag label that overflows\"; tagColor: \"#2f6fde\" }\n"));
+        std::unique_ptr<QObject> root =
+            create(QByteArrayLiteral("import QtQuick\nimport Faifo\n"
+                                     "FaifoTag { text: \"A very long tag label that overflows\"; "
+                                     "tagColor: \"#2f6fde\" }\n"));
         auto* tag = qobject_cast<QQuickItem*>(root.get());
         QVERIFY(tag);
         const TagRecipe recipe = tagRecipe(QColor(0x2f6fde), false, false, Theme::Light);
@@ -218,13 +220,13 @@ class QuickTest final : public QObject {
 
     void lockedTagMatchesTheWidgetsRecipe() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
+            "import QtQuick\nimport Faifo\n"
             "Item { property alias locked: locked; property alias plain: plain\n"
             "  property alias row: row\n"
-            "  KetTag { id: plain; text: \"Leader\"; tagColor: \"#2f6fde\" }\n"
-            "  KetTag { id: locked; text: \"Leader\"; tagColor: \"#2f6fde\"; locked: true;\n"
+            "  FaifoTag { id: plain; text: \"Leader\"; tagColor: \"#2f6fde\" }\n"
+            "  FaifoTag { id: locked; text: \"Leader\"; tagColor: \"#2f6fde\"; locked: true;\n"
             "    filterable: true }\n"
-            "  KetConversationRow { id: row; width: 280; text: \"Cart\"\n"
+            "  FaifoConversationRow { id: row; width: 280; text: \"Cart\"\n"
             "    tags: [{ label: \"Developer\", color: \"#2f6fde\", locked: true }] }\n"
             "}\n"));
         QVERIFY(root);
@@ -241,9 +243,9 @@ class QuickTest final : public QObject {
 
     void themeExposesTokenMap() {
         std::unique_ptr<QObject> root =
-            create(QByteArrayLiteral("import QtQuick\nimport Ket\n"
-                                     "Item { property color page: KetTheme.t.pageBg; property "
-                                     "string source: KetTheme.source }\n"));
+            create(QByteArrayLiteral("import QtQuick\nimport Faifo\n"
+                                     "Item { property color page: FaifoTheme.t.pageBg; property "
+                                     "string source: FaifoTheme.source }\n"));
         QVERIFY(root);
         QCOMPARE(root->property("page").value<QColor>(), Tokens::color(u"page-bg", Theme::Light));
         QVERIFY(root->property("source").toString().contains(QStringLiteral("0.1.44")));
@@ -253,26 +255,27 @@ class QuickTest final : public QObject {
 
     void overlaysLoadAndDrawTheirRecipes() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
+            "import QtQuick\nimport Faifo\n"
             "Item { width: 900; height: 700\n"
             "  property alias banner: banner; property alias toast: toast\n"
             "  property alias dialog: dialog; property alias menu: menu; property alias tip: tip\n"
             "  property alias section: section; property alias full: full\n"
-            "  KetBanner { id: banner; width: 400; tone: KetTheme.BannerTone.Danger;"
+            "  FaifoBanner { id: banner; width: 400; tone: FaifoTheme.BannerTone.Danger;"
             "              title: \"Sync failed\"; actionText: \"Retry\" }\n"
-            "  KetToast { id: toast; text: \"Saved\" }\n"
-            "  KetDialog { id: dialog; title: \"Rename\"\n"
-            "    KetTextField {}\n"
-            "    actions: [ KetButton { text: \"Save\" } ] }\n"
-            "  KetMenu { id: menu\n"
-            "    KetMenuSection { id: section; text: \"Mode\" }\n"
-            "    KetMenuItem { text: \"Open\" }\n"
-            "    KetMenuItem { id: full; text: \"Full access\"; warning: true }\n"
-            "    KetMenuItem { text: \"Delete\"; danger: true }\n"
-            "    KetMenuSeparator {}\n"
-            "    KetMenuItem { text: \"Pin\"; checkable: true; description: \"Keep it on top.\" } "
+            "  FaifoToast { id: toast; text: \"Saved\" }\n"
+            "  FaifoDialog { id: dialog; title: \"Rename\"\n"
+            "    FaifoTextField {}\n"
+            "    actions: [ FaifoButton { text: \"Save\" } ] }\n"
+            "  FaifoMenu { id: menu\n"
+            "    FaifoMenuSection { id: section; text: \"Mode\" }\n"
+            "    FaifoMenuItem { text: \"Open\" }\n"
+            "    FaifoMenuItem { id: full; text: \"Full access\"; warning: true }\n"
+            "    FaifoMenuItem { text: \"Delete\"; danger: true }\n"
+            "    FaifoMenuSeparator {}\n"
+            "    FaifoMenuItem { text: \"Pin\"; checkable: true; description: \"Keep it on top.\" "
+            "} "
             "}\n"
-            "  KetToolTip { id: tip; text: \"Copy\" }\n"
+            "  FaifoToolTip { id: tip; text: \"Copy\" }\n"
             "}\n"));
         QVERIFY(root);
         auto* banner = root->property("banner").value<QQuickItem*>();
@@ -304,21 +307,21 @@ class QuickTest final : public QObject {
 
     void navigationAndStatusLoad() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
+            "import QtQuick\nimport Faifo\n"
             "Item { width: 800; height: 600\n"
             "  property alias nav: nav; property alias segments: segments\n"
             "  property alias tabs: tabs; property alias progress: progress\n"
             "  property alias activity: activity; property alias empty: empty\n"
-            "  KetNavItem { id: nav; text: \"Files\"; iconName: \"folder\"; count: 3;"
+            "  FaifoNavItem { id: nav; text: \"Files\"; iconName: \"folder\"; count: 3;"
             "               checked: true }\n"
-            "  KetKbd { text: \"⌘K\" }\n"
-            "  KetSegmentedControl { id: segments; options: [\"Claude\", \"Codex\"] }\n"
-            "  KetTabBar { id: tabs\n"
-            "    KetTabButton { text: \"README.md\"; iconName: \"file\"; closable: true }\n"
-            "    KetTabButton { text: \"main.cpp\" } }\n"
-            "  KetProgressBar { id: progress; value: 0.4 }\n"
-            "  KetActivityIndicator { id: activity }\n"
-            "  KetEmptyState { id: empty; iconName: \"success\"; title: \"Clean\";"
+            "  FaifoKbd { text: \"⌘K\" }\n"
+            "  FaifoSegmentedControl { id: segments; options: [\"Claude\", \"Codex\"] }\n"
+            "  FaifoTabBar { id: tabs\n"
+            "    FaifoTabButton { text: \"README.md\"; iconName: \"file\"; closable: true }\n"
+            "    FaifoTabButton { text: \"main.cpp\" } }\n"
+            "  FaifoProgressBar { id: progress; value: 0.4 }\n"
+            "  FaifoActivityIndicator { id: activity }\n"
+            "  FaifoEmptyState { id: empty; iconName: \"success\"; title: \"Clean\";"
             "                  message: \"Nothing to commit.\"; actionText: \"Back\" }\n"
             "}\n"));
         QVERIFY(root);
@@ -347,13 +350,14 @@ class QuickTest final : public QObject {
     // pane like the title does, instead of drawing past both edges.
     void emptyStateMessageFitsANarrowPane() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
+            "import QtQuick\nimport Faifo\n"
             "Item { width: 800; height: 600\n"
             "  property alias empty: empty; property alias natural: natural\n"
-            "  KetEmptyState { id: empty; width: 200; iconName: \"search\"; title: \"No results\";"
+            "  FaifoEmptyState { id: empty; width: 200; iconName: \"search\"; title: \"No "
+            "results\";"
             "    message: \"Nothing in ketplus-desktop matches this query. Check the spelling, "
             "or search for a shorter word.\" }\n"
-            "  KetEmptyState { id: natural; iconName: \"search\"; title: \"No results\";"
+            "  FaifoEmptyState { id: natural; iconName: \"search\"; title: \"No results\";"
             "    message: \"Nothing in ketplus-desktop matches this query. Check the spelling, "
             "or search for a shorter word.\"; actionText: \"Clear search\" }\n"
             "}\n"));
@@ -388,25 +392,25 @@ class QuickTest final : public QObject {
 
     void conversationBlocksLoad() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
+            "import QtQuick\nimport Faifo\n"
             "Item { width: 800; height: 600\n"
             "  property alias row: row; property alias composer: composer\n"
             "  property alias user: user; property alias step: step\n"
-            "  KetConversationRow { id: row; width: 320; text: \"Navigation\"; number: \"4821\"\n"
-            "    status: KetTheme.ConversationStatus.Working\n"
+            "  FaifoConversationRow { id: row; width: 320; text: \"Navigation\"; number: \"4821\"\n"
+            "    status: FaifoTheme.ConversationStatus.Working\n"
             "    tags: [{label: \"ui\", color: \"#2f6fde\"}, {label: \"review\", color: "
             "\"#23875a\"}] }\n"
             "  property int stops: 0; property string sent\n"
-            "  KetComposer { id: composer; width: 600; onStopRequested: stops++;\n"
+            "  FaifoComposer { id: composer; width: 600; onStopRequested: stops++;\n"
             "    onSubmitted: text => sent = text }\n"
             "  property alias tooled: tooled\n"
-            "  KetComposer { id: tooled; width: 600\n"
-            "    leadingTools: [ KetIconButton { text: \"Add\"; iconName: \"plus\" } ] }\n"
-            "  KetUserMessage { id: user; width: 700; text: \"Two lines please.\" }\n"
-            "  KetAssistantMessage { width: 600; name: \"Claude\"; time: \"10:42\";"
+            "  FaifoComposer { id: tooled; width: 600\n"
+            "    leadingTools: [ FaifoIconButton { text: \"Add\"; iconName: \"plus\" } ] }\n"
+            "  FaifoUserMessage { id: user; width: 700; text: \"Two lines please.\" }\n"
+            "  FaifoAssistantMessage { width: 600; name: \"Claude\"; time: \"10:42\";"
             "                        text: \"Done.\" }\n"
-            "  KetDayDivider { width: 600; text: \"Today\" }\n"
-            "  KetActivityRow { id: step; text: \"Read 3 files\"; iconName: \"file\";"
+            "  FaifoDayDivider { width: 600; text: \"Today\" }\n"
+            "  FaifoActivityRow { id: step; text: \"Read 3 files\"; iconName: \"file\";"
             "                   expandable: true }\n"
             "}\n"));
         QVERIFY(root);
@@ -449,9 +453,9 @@ class QuickTest final : public QObject {
     // in the middle of its line box, as in CSS.
     void composerPlaceholderSitsOnTheCaretLine() {
         std::unique_ptr<QObject> root = create(
-            QByteArrayLiteral("import QtQuick\nimport Ket\n"
+            QByteArrayLiteral("import QtQuick\nimport Faifo\n"
                               "Item { width: 600; height: 200; property alias composer: composer\n"
-                              "  KetComposer { id: composer; width: 600 } }\n"));
+                              "  FaifoComposer { id: composer; width: 600 } }\n"));
         QVERIFY(root);
         auto* composer = root->property("composer").value<QQuickItem*>();
         auto* input = composer->findChild<QQuickItem*>(QStringLiteral("composerInput"));
@@ -474,12 +478,12 @@ class QuickTest final : public QObject {
     // showing, so an idle window does not redraw at the display rate.
     void loopingIndicatorsShareOneClock() {
         std::unique_ptr<QObject> root = create(
-            QByteArrayLiteral("import QtQuick\nimport Ket\n"
+            QByteArrayLiteral("import QtQuick\nimport Faifo\n"
                               "Item { property alias row: row; property alias bars: bars\n"
-                              "  property real clock: KetTheme.animationClock\n"
-                              "  KetConversationRow { id: row; width: 320; text: \"Navigation\"\n"
-                              "    status: KetTheme.ConversationStatus.Working }\n"
-                              "  KetActivityIndicator { id: bars }\n"
+                              "  property real clock: FaifoTheme.animationClock\n"
+                              "  FaifoConversationRow { id: row; width: 320; text: \"Navigation\"\n"
+                              "    status: FaifoTheme.ConversationStatus.Working }\n"
+                              "  FaifoActivityIndicator { id: bars }\n"
                               "}\n"));
         QVERIFY(root);
         auto* row = root->property("row").value<QQuickItem*>();
@@ -506,13 +510,13 @@ class QuickTest final : public QObject {
 
     void richTranscriptBlocksLoad() {
         std::unique_ptr<QObject> root =
-            create(QByteArrayLiteral("import QtQuick\nimport Ket\n"
+            create(QByteArrayLiteral("import QtQuick\nimport Faifo\n"
                                      "Item { width: 800; height: 600\n"
                                      "  property alias view: view; property alias ring: ring\n"
-                                     "  KetMarkdown { id: view; width: 600\n"
+                                     "  FaifoMarkdown { id: view; width: 600\n"
                                      "    markdown: \"### Plan\\n\\nBody "
                                      "**bold**.\\n\\n```sh\\nctest\\n```\\n\\n> Quote\" }\n"
-                                     "  KetUsageRing { id: ring; value: 0.9 }\n"
+                                     "  FaifoUsageRing { id: ring; value: 0.9 }\n"
                                      "}\n"));
         QVERIFY(root);
         auto* view = root->property("view").value<QQuickItem*>();
@@ -526,10 +530,10 @@ class QuickTest final : public QObject {
 
     void composerCompletesAgentMentions() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
+            "import QtQuick\nimport Faifo\n"
             "Window { width: 800; height: 600; visible: false\n"
             "  property alias composer: composer; property string lastQuery: \"-\"\n"
-            "  KetComposer { id: composer; y: 400; width: 600\n"
+            "  FaifoComposer { id: composer; y: 400; width: 600\n"
             "    onMentionQuery: query => { lastQuery = query;\n"
             "      mentionItems = [{number: \"4821\", title: \"Navigation\", place: \"ketplus\"}] "
             "} }\n"
@@ -550,32 +554,33 @@ class QuickTest final : public QObject {
 
     void chatExtrasLoadAndBehave() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
+            "import QtQuick\nimport Faifo\n"
             "Window { width: 900; height: 700; visible: true\n"
             "  property alias composer: composer; property alias gallery: gallery\n"
             "  property alias group: group; property alias popover: popover\n"
             "  property alias anchor: anchor; property int removed: -1\n"
-            "  KetComposer { id: composer; y: 500; width: 600\n"
+            "  FaifoComposer { id: composer; y: 500; width: 600\n"
             "    attachments: [{ name: \"a.md\" }, { name: \"b.png\", icon: \"image\" }]\n"
             "    onAttachmentRemoved: (index, name) => removed = index }\n"
-            "  KetActivityGroup { id: group; width: 600; text: \"Explored\"\n"
-            "    KetActivityRow { width: 500; text: \"Read\"; iconName: \"file\" }\n"
-            "    KetGallery { id: gallery; width: 500; maxVisible: 2\n"
+            "  FaifoActivityGroup { id: group; width: 600; text: \"Explored\"\n"
+            "    FaifoActivityRow { width: 500; text: \"Read\"; iconName: \"file\" }\n"
+            "    FaifoGallery { id: gallery; width: 500; maxVisible: 2\n"
             "      images: [{ caption: \"1\" }, { caption: \"2\" }, { caption: \"3\" }] } }\n"
-            "  KetSuggestion { y: 200; width: 400; text: \"Review\"; caption: \"Risky first\"; "
+            "  FaifoSuggestion { y: 200; width: 400; text: \"Review\"; caption: \"Risky first\"; "
             "iconName: \"branch\" }\n"
-            "  KetQuestionCard { y: 260; width: 400; question: \"Which?\"; step: \"1 / 2\"\n"
-            "    footer: [KetButton { text: \"Next\" }]\n"
-            "    KetChoice { width: 300; text: \"One\"; kind: KetTheme.ToggleKind.Radio } }\n"
-            "  KetMeter { y: 420; width: 300; label: \"Weekly\"; valueText: \"32%\"; fraction: "
+            "  FaifoQuestionCard { y: 260; width: 400; question: \"Which?\"; step: \"1 / 2\"\n"
+            "    footer: [FaifoButton { text: \"Next\" }]\n"
+            "    FaifoChoice { width: 300; text: \"One\"; kind: FaifoTheme.ToggleKind.Radio } }\n"
+            "  FaifoMeter { y: 420; width: 300; label: \"Weekly\"; valueText: \"32%\"; fraction: "
             "0.32; compact: true }\n"
-            "  KetAttachmentChip { y: 460; name: \"loose.txt\" }\n"
+            "  FaifoAttachmentChip { y: 460; name: \"loose.txt\" }\n"
             "  Rectangle { id: anchor; x: 700; y: 600; width: 30; height: 30 }\n"
-            "  KetPopover { id: popover; title: \"Context & limits\"\n"
-            "    footer: [KetButton { text: \"Compact session\" }]\n"
-            "    KetPopoverText { text: \"Claude · Opus\" }\n"
-            "    KetPopoverDivider {}\n"
-            "    KetMeter { width: parent.width; label: \"5-hour usage\"; valueText: \"18%\" } }\n"
+            "  FaifoPopover { id: popover; title: \"Context & limits\"\n"
+            "    footer: [FaifoButton { text: \"Compact session\" }]\n"
+            "    FaifoPopoverText { text: \"Claude · Opus\" }\n"
+            "    FaifoPopoverDivider {}\n"
+            "    FaifoMeter { width: parent.width; label: \"5-hour usage\"; valueText: \"18%\" } "
+            "}\n"
             "}\n"));
         QVERIFY(root);
         auto* composer = root->property("composer").value<QQuickItem*>();
@@ -610,10 +615,10 @@ class QuickTest final : public QObject {
     // the offscreen platform retains ApplicationActive after its last window closes.
     void toastReservedBottomFollowsHostGeometry() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport QtQuick.Controls.Basic\nimport Ket\n"
+            "import QtQuick\nimport QtQuick.Controls.Basic\nimport Faifo\n"
             "ApplicationWindow { id: host; width: 800; height: 600; visible: true\n"
             " property real reserved: 0; property alias toast: toast\n"
-            " KetToast { id: toast; text: \"Saved\";"
+            " FaifoToast { id: toast; text: \"Saved\";"
             "            bottomAvoidance: host.reserved }\n"
             "}\n"));
         QVERIFY(root);

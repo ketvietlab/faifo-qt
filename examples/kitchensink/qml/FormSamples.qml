@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
 import QtQuick.Layouts
-import Ket
+import Faifo
 
 // Form controls; `mode` is "fields", "toggles", "choices" or "rows" and is set before
 // loading. FormPages.cpp draws the Widgets twin.
@@ -15,7 +15,7 @@ Item {
         { label: "Focus", state: { focused: true } },
         { label: "Disabled", state: { enabled: false } }
     ]
-    readonly property real controlWidth: KetTheme.px(KetTheme.t.space16 * 2.5, KetTheme.zoom)
+    readonly property real controlWidth: FaifoTheme.px(FaifoTheme.t.space16 * 2.5, FaifoTheme.zoom)
 
     implicitWidth: loader.implicitWidth
     implicitHeight: loader.implicitHeight
@@ -31,8 +31,8 @@ Item {
         id: fields
         GridLayout {
             columns: page.states.length + 2
-            rowSpacing: KetTheme.px(KetTheme.t.space3, KetTheme.zoom)
-            columnSpacing: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
+            rowSpacing: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom)
+            columnSpacing: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
 
             Item { implicitWidth: 1; implicitHeight: 1 }
             Repeater { model: page.states; Caption { text: modelData.label } }
@@ -41,14 +41,14 @@ Item {
             Caption { text: "Text field" }
             Repeater {
                 model: page.states
-                KetTextField {
+                FaifoTextField {
                     Layout.preferredWidth: page.controlWidth
                     placeholderText: "Name"
                     previewState: modelData.state
                     enabled: modelData.state.enabled !== false
                 }
             }
-            KetTextField {
+            FaifoTextField {
                 Layout.preferredWidth: page.controlWidth
                 placeholderText: "Name"
                 invalid: true
@@ -58,7 +58,7 @@ Item {
             Caption { text: "Search" }
             Repeater {
                 model: page.states
-                KetTextField {
+                FaifoTextField {
                     Layout.preferredWidth: page.controlWidth
                     placeholderText: "Search"
                     leadingIcon: "search"
@@ -66,7 +66,7 @@ Item {
                     enabled: modelData.state.enabled !== false
                 }
             }
-            KetTextField {
+            FaifoTextField {
                 Layout.preferredWidth: page.controlWidth
                 placeholderText: "Search"
                 leadingIcon: "search"
@@ -77,7 +77,7 @@ Item {
             Caption { text: "Select" }
             Repeater {
                 model: page.states
-                KetSelect {
+                FaifoSelect {
                     Layout.preferredWidth: page.controlWidth
                     model: ["KÉT Sans", "Menlo"]
                     previewState: modelData.state
@@ -92,8 +92,8 @@ Item {
         id: toggles
         GridLayout {
             columns: page.states.length + 1
-            rowSpacing: KetTheme.px(KetTheme.t.space3, KetTheme.zoom)
-            columnSpacing: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
+            rowSpacing: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom)
+            columnSpacing: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
 
             Item { implicitWidth: 1; implicitHeight: 1 }
             Repeater { model: page.states; Caption { text: modelData.label } }
@@ -124,7 +124,7 @@ Item {
                     sourceComponent: rowIndex >= 2 ? radio : check
                     Component {
                         id: check
-                        KetCheckbox {
+                        FaifoCheckbox {
                             text: "Label"
                             checked: rowIndex % 2 === 1
                             previewState: stateEntry
@@ -133,7 +133,7 @@ Item {
                     }
                     Component {
                         id: radio
-                        KetRadio {
+                        FaifoRadio {
                             text: "Label"
                             autoExclusive: false
                             checked: rowIndex % 2 === 1
@@ -149,21 +149,21 @@ Item {
     Component {
         id: choices
         Column {
-            width: KetTheme.px(KetTheme.t.space16 * 7, KetTheme.zoom)
-            spacing: KetTheme.px(KetTheme.t.space2, KetTheme.zoom)
+            width: FaifoTheme.px(FaifoTheme.t.space16 * 7, FaifoTheme.zoom)
+            spacing: FaifoTheme.px(FaifoTheme.t.space2, FaifoTheme.zoom)
 
-            KetCheckbox {
+            FaifoCheckbox {
                 width: parent.width
                 wordWrap: true
                 text: "A checkbox whose long label wraps under itself in a narrow column"
             }
-            KetChoice {
+            FaifoChoice {
                 width: parent.width
                 text: "Check for updates automatically"
                 description: "Once a day while KetPlus is open."
                 checked: true
             }
-            KetChoice {
+            FaifoChoice {
                 width: parent.width
                 text: "Download updates in the background"
                 description: "You still choose when KetPlus restarts."
@@ -174,9 +174,9 @@ Item {
                     { title: "Workspace write", text: "Edits inside this worktree; asks before anything else." },
                     { title: "Full access", text: "No sandbox. Use only on a machine you trust." }
                 ]
-                KetChoice {
+                FaifoChoice {
                     width: parent.width
-                    kind: KetTheme.ToggleKind.Radio
+                    kind: FaifoTheme.ToggleKind.Radio
                     text: modelData.title
                     description: modelData.text
                     checked: modelData.title === "Workspace write"
@@ -188,43 +188,43 @@ Item {
     Component {
         id: rows
         Column {
-            width: KetTheme.px(KetTheme.t.space16 * 9, KetTheme.zoom)
-            spacing: KetTheme.px(KetTheme.t.space5, KetTheme.zoom)
+            width: FaifoTheme.px(FaifoTheme.t.space16 * 9, FaifoTheme.zoom)
+            spacing: FaifoTheme.px(FaifoTheme.t.space5, FaifoTheme.zoom)
 
-            KetFieldRow {
+            FaifoFieldRow {
                 width: parent.width
                 label: "Interface font"
                 help: "KetPlus uses KÉT Sans throughout the interface."
-                KetSelect { model: ["KÉT Sans"] }
+                FaifoSelect { model: ["KÉT Sans"] }
             }
-            KetFieldRow {
+            FaifoFieldRow {
                 width: parent.width
                 label: "Conversation width"
                 help: "Applies to Agent Workspace. Atlas keeps its compact reading column."
-                KetSelect {
+                FaifoSelect {
                     model: ["Default · 760 px", "Wide · 864 px", "Extra wide · 1200 px", "Full width"]
                 }
             }
-            KetFieldRow {
+            FaifoFieldRow {
                 width: parent.width
                 label: "Worktree name"
                 error: "Use letters, numbers and dashes only."
-                KetTextField { text: "ketplus desktop"; invalid: true }
+                FaifoTextField { text: "ketplus desktop"; invalid: true }
             }
-            KetFieldRow {
+            FaifoFieldRow {
                 width: parent.width
                 stacked: true
                 label: "Integration branch (stacked)"
                 help: "The label sits above the control in a narrow form."
-                KetTextField { text: "integration" }
+                FaifoTextField { text: "integration" }
             }
         }
     }
 
     component Caption: Text {
-        color: KetTheme.t.textMuted
-        font.family: KetTheme.fontFamily
-        font.pixelSize: KetTheme.px(KetTheme.t.textXs, KetTheme.zoom)
+        color: FaifoTheme.t.textMuted
+        font.family: FaifoTheme.fontFamily
+        font.pixelSize: FaifoTheme.px(FaifoTheme.t.textXs, FaifoTheme.zoom)
         font.weight: 500
         Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
     }

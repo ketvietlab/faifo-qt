@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
 import QtQuick.Controls.Basic as Basic
-import Ket
+import Faifo
 
 // The image viewer; `mode` is "thumbs", "buttons", "viewer" or "live" and is set before
 // loading. LightboxPages.cpp draws the Widgets twin.
@@ -9,11 +9,11 @@ Item {
     id: page
 
     property string mode: "thumbs"
-    readonly property real gap: KetTheme.px(KetTheme.t.space2, KetTheme.zoom)
-    readonly property int allTools: KetTheme.LightboxTool.ZoomOut | KetTheme.LightboxTool.ZoomLevel
-        | KetTheme.LightboxTool.ZoomIn | KetTheme.LightboxTool.Rotate | KetTheme.LightboxTool.Copy
-        | KetTheme.LightboxTool.Download | KetTheme.LightboxTool.Print
-        | KetTheme.LightboxTool.Fullscreen
+    readonly property real gap: FaifoTheme.px(FaifoTheme.t.space2, FaifoTheme.zoom)
+    readonly property int allTools: FaifoTheme.LightboxTool.ZoomOut | FaifoTheme.LightboxTool.ZoomLevel
+        | FaifoTheme.LightboxTool.ZoomIn | FaifoTheme.LightboxTool.Rotate | FaifoTheme.LightboxTool.Copy
+        | FaifoTheme.LightboxTool.Download | FaifoTheme.LightboxTool.Print
+        | FaifoTheme.LightboxTool.Fullscreen
     readonly property var screenshots: ["sidebar", "editor", "settings", "dialog", "terminal"]
         .map(name => ({ source: "qrc:/kitchensink/images/screenshot-" + name + ".png",
                         caption: name + ".png" }))
@@ -35,22 +35,22 @@ Item {
             spacing: page.gap
 
             Repeater {
-                model: [KetTheme.LightboxThumbSize.Small, KetTheme.LightboxThumbSize.Medium,
-                        KetTheme.LightboxThumbSize.Large]
+                model: [FaifoTheme.LightboxThumbSize.Small, FaifoTheme.LightboxThumbSize.Medium,
+                        FaifoTheme.LightboxThumbSize.Large]
 
-                KetLightboxThumb {
+                FaifoLightboxThumb {
                     required property int modelData
                     thumbSize: modelData
                     source: page.screenshots[1].source
                     description: "editor.png"
                 }
             }
-            KetLightboxThumb {
+            FaifoLightboxThumb {
                 source: page.screenshots[1].source
                 description: "editor.png"
                 previewState: ({ focused: true })
             }
-            KetLightboxThumb { text: "No images" }
+            FaifoLightboxThumb { text: "No images" }
         }
     }
 
@@ -58,11 +58,11 @@ Item {
         id: buttons
 
         Rectangle {
-            readonly property real padding: KetTheme.px(KetTheme.t.space3, KetTheme.zoom)
+            readonly property real padding: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom)
             implicitWidth: row.implicitWidth + 2 * padding
             implicitHeight: row.implicitHeight + 2 * padding
-            radius: KetTheme.px(KetTheme.t.radiusMd, KetTheme.zoom)
-            color: KetTheme.lightboxRecipe(KetTheme.dark, KetTheme.zoom).backdrop
+            radius: FaifoTheme.px(FaifoTheme.t.radiusMd, FaifoTheme.zoom)
+            color: FaifoTheme.lightboxRecipe(FaifoTheme.dark, FaifoTheme.zoom).backdrop
 
             Row {
                 id: row
@@ -75,7 +75,7 @@ Item {
                             { label: "Focus", state: ({ focused: true }) },
                             { label: "Disabled", state: ({ enabled: false }) }]
 
-                    KetLightboxButton {
+                    FaifoLightboxButton {
                         required property var modelData
                         code: "zoom-in"
                         label: modelData.label
@@ -83,8 +83,8 @@ Item {
                         enabled: modelData.state.enabled !== false
                     }
                 }
-                KetLightboxButton { code: "restore"; label: "Rotate"; flipped: true }
-                KetLightboxButton { label: "Fit or actual size"; text: "100%" }
+                FaifoLightboxButton { code: "restore"; label: "Rotate"; flipped: true }
+                FaifoLightboxButton { label: "Fit or actual size"; text: "100%" }
             }
         }
     }
@@ -98,7 +98,7 @@ Item {
             implicitHeight: 460
             clip: true
 
-            KetLightbox {
+            FaifoLightbox {
                 parent: stage
                 modal: false
                 closePolicy: Basic.Popup.NoAutoClose
@@ -119,7 +119,7 @@ Item {
             Repeater {
                 model: page.screenshots
 
-                KetLightboxThumb {
+                FaifoLightboxThumb {
                     required property var modelData
                     required property int index
                     source: modelData.source
@@ -139,13 +139,13 @@ Item {
                 title: "Image viewer"
                 color: "transparent"
 
-                KetLightbox {
+                FaifoLightbox {
                     id: liveViewer
                     tools: page.allTools
                     items: page.screenshots
                     onClosed: viewerWindow.close()
                     onToolTriggered: tool => {
-                        if (tool === KetTheme.LightboxTool.Print && item)
+                        if (tool === FaifoTheme.LightboxTool.Print && item)
                             KitchenSinkHost.printImage(item.source, rotationAngle, item.caption)
                     }
                 }

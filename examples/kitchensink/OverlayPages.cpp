@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "OverlayPages.h"
 
-#include "KetAppearance.h"
-#include "KetBanner.h"
-#include "KetButton.h"
-#include "KetDialog.h"
-#include "KetFieldRow.h"
-#include "KetIcons.h"
-#include "KetStyle.h"
-#include "KetTextField.h"
-#include "KetToast.h"
+#include "FaifoAppearance.h"
+#include "FaifoBanner.h"
+#include "FaifoButton.h"
+#include "FaifoDialog.h"
+#include "FaifoFieldRow.h"
+#include "FaifoIcons.h"
+#include "FaifoStyle.h"
+#include "FaifoTextField.h"
+#include "FaifoToast.h"
 #include "KitchenSinkCommon.h"
 
 #include <QAction>
@@ -21,7 +21,7 @@
 #include <QToolTip>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 QWidget* toolkits(QWidget* widgets, QWidget* quick, QWidget* parent) {
@@ -97,7 +97,7 @@ QWidget* menuPreview(QWidget* parent) {
     return host;
 }
 
-// The tooltip panel drawn by ket::Style, in place.
+// The tooltip panel drawn by faifo::Style, in place.
 class TooltipPreview final : public QWidget {
   public:
     TooltipPreview(QString text, QWidget* parent) : QWidget(parent), text_(std::move(text)) {
@@ -199,13 +199,13 @@ QWidget* liveControls(QWidget* parent) {
 } // namespace
 
 QWidget* overlayPage() {
-    PageFrame frame =
-        makePage(QStringLiteral("Feedback and overlays"),
-                 QStringLiteral(
-                     "Banners, toasts, dialogs, context menus and tooltips, from "
-                     "ket::bannerRecipe, toastRecipe, dialogRecipe, menuRecipe and "
-                     "tooltipRecipe. Dialogs and toasts draw inside their window, as in the "
-                     "KetPlus mock; ket::Style draws every QMenu, the select popup and QToolTip."));
+    PageFrame frame = makePage(
+        QStringLiteral("Feedback and overlays"),
+        QStringLiteral(
+            "Banners, toasts, dialogs, context menus and tooltips, from "
+            "faifo::bannerRecipe, toastRecipe, dialogRecipe, menuRecipe and "
+            "tooltipRecipe. Dialogs and toasts draw inside their window, as in the "
+            "KetPlus mock; faifo::Style draws every QMenu, the select popup and QToolTip."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Banners"), frame.page));
     frame.body->addWidget(
         toolkits(banners(frame.page), quick(QStringLiteral("banners"), frame.page), frame.page));
@@ -220,4 +220,4 @@ QWidget* overlayPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

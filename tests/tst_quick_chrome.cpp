@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 // The Qt Quick controls and chrome (batch 8) and editor surfaces (batch 9). Any QML warning
 // fails the test that caused it.
-#include "KetAppearance.h"
-#include "KetControlRecipes.h"
-#include "KetRecipes.h"
+#include "FaifoAppearance.h"
+#include "FaifoControlRecipes.h"
+#include "FaifoRecipes.h"
 
 #include <QAccessible>
 #include <QGuiApplication>
@@ -16,9 +16,9 @@
 #include <algorithm>
 #include <functional>
 
-Q_IMPORT_QML_PLUGIN(KetPlugin)
+Q_IMPORT_QML_PLUGIN(FaifoPlugin)
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 
@@ -62,31 +62,32 @@ class QuickChromeTest final : public QObject {
 
     void controlsLoadAndBehave() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
+            "import QtQuick\nimport Faifo\n"
             "Window { width: 800; height: 600; visible: true\n"
             "  property alias picker: picker; property alias avatar: avatar\n"
             "  property alias tabs: tabs; property alias header: header\n"
             "  property alias tree: tree; property int actions: 0\n"
             "  property alias status: status; property alias statusItem: statusItem\n"
-            "  KetStepSlider { id: picker; width: 400; label: \"Reasoning effort\"\n"
+            "  FaifoStepSlider { id: picker; width: 400; label: \"Reasoning effort\"\n"
             "    steps: [\"low\", \"medium\", \"high\"]; currentIndex: 1 }\n"
-            "  KetAvatar { id: avatar; y: 100; name: \"Kieu Duy\" }\n"
-            "  KetRouteTabs { id: tabs; y: 150; width: 500; tabs: [\"General\", \"Providers\"] }\n"
-            "  KetGroupHeader { id: header; y: 230; width: 280; name: \"ketplus\"\n"
+            "  FaifoAvatar { id: avatar; y: 100; name: \"Kieu Duy\" }\n"
+            "  FaifoRouteTabs { id: tabs; y: 150; width: 500; tabs: [\"General\", \"Providers\"] "
+            "}\n"
+            "  FaifoGroupHeader { id: header; y: 230; width: 280; name: \"ketplus\"\n"
             "    onActionTriggered: actions++ }\n"
             "  property alias team: team; property int opened: 0\n"
-            "  KetGroupHeader { id: team; y: 200; width: 280; name: \"Checkout\"; activatable: "
+            "  FaifoGroupHeader { id: team; y: 200; width: 280; name: \"Checkout\"; activatable: "
             "true\n"
             "    iconName: \"users\"; onActivated: opened++ }\n"
-            "  KetTreeItem { id: tree; y: 260; width: 280; text: \"develop\"; iconName: "
+            "  FaifoTreeItem { id: tree; y: 260; width: 280; text: \"develop\"; iconName: "
             "\"branch\"\n"
             "    activity: \"working\"; activityText: \"Working\"; count: \"3\" }\n"
-            "  KetStatusBar { id: status; y: 400; width: 600\n"
-            "    trailing: [KetStatusItem { text: \"UTF-8\" }]\n"
-            "    KetStatusItem { id: statusItem; text: \"Local\"; iconName: \"success\" } }\n"
-            "  KetBreadcrumb { y: 440; width: 600; path: [\"a\", \"b.qml\"] }\n"
-            "  KetPaneHeader { y: 480; width: 600; title: \"b.qml\"; iconName: \"file-code\" }\n"
-            "  KetSlider { y: 530; width: 200; from: 0; to: 10; value: 5 }\n"
+            "  FaifoStatusBar { id: status; y: 400; width: 600\n"
+            "    trailing: [FaifoStatusItem { text: \"UTF-8\" }]\n"
+            "    FaifoStatusItem { id: statusItem; text: \"Local\"; iconName: \"success\" } }\n"
+            "  FaifoBreadcrumb { y: 440; width: 600; path: [\"a\", \"b.qml\"] }\n"
+            "  FaifoPaneHeader { y: 480; width: 600; title: \"b.qml\"; iconName: \"file-code\" }\n"
+            "  FaifoSlider { y: 530; width: 200; from: 0; to: 10; value: 5 }\n"
             "}\n"));
         QVERIFY(root);
         auto* picker = root->property("picker").value<QQuickItem*>();
@@ -131,18 +132,18 @@ class QuickChromeTest final : public QObject {
         QTest::newRow("dark") << true;
     }
 
-    // KetStepSlider against the same recipe and geometry as ket::StepSlider (tst_controls).
+    // FaifoStepSlider against the same recipe and geometry as faifo::StepSlider (tst_controls).
     void stepSlidersDrawAndSnapToNotches() {
         QFETCH(bool, dark);
         Appearance::instance().setMode(dark ? Appearance::Mode::Dark : Appearance::Mode::Light);
         const Theme theme = dark ? Theme::Dark : Theme::Light;
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
-            "Window { width: 400; height: 200; visible: true; color: KetTheme.t.panelBg\n"
+            "import QtQuick\nimport Faifo\n"
+            "Window { width: 400; height: 200; visible: true; color: FaifoTheme.t.panelBg\n"
             "  property alias picker: picker; property alias single: single\n"
-            "  KetStepSlider { id: picker; width: 300; label: \"Reasoning effort\"\n"
+            "  FaifoStepSlider { id: picker; width: 300; label: \"Reasoning effort\"\n"
             "    steps: [\"low\", \"medium\", \"high\", \"xhigh\"]; currentIndex: 2 }\n"
-            "  KetStepSlider { id: single; y: 120; width: 300; label: \"One\"; steps: [\"a\"] }\n"
+            "  FaifoStepSlider { id: single; y: 120; width: 300; label: \"One\"; steps: [\"a\"] }\n"
             "}\n"));
         QVERIFY(root);
         auto* window = qobject_cast<QQuickWindow*>(root.get());
@@ -207,7 +208,7 @@ class QuickChromeTest final : public QObject {
         QTest::keyClick(window, Qt::Key_Right);
         QCOMPARE(picker->property("currentIndex").toInt(), 3);
         // It reads as a slider named after the label, with the step index as its value, as
-        // ket::StepSlider's QSlider does; setting the value chooses the step.
+        // faifo::StepSlider's QSlider does; setting the value chooses the step.
         QAccessibleInterface* accessible = QAccessible::queryAccessibleInterface(track);
         QVERIFY(accessible);
         QCOMPARE(accessible->role(), QAccessible::Slider);
@@ -245,27 +246,27 @@ class QuickChromeTest final : public QObject {
 
     void surfacesLoadAndBehave() {
         std::unique_ptr<QObject> root = create(QByteArrayLiteral(
-            "import QtQuick\nimport Ket\n"
+            "import QtQuick\nimport Faifo\n"
             "Window { width: 900; height: 700; visible: true\n"
             "  property alias spotlight: spotlight; property alias diff: diff\n"
             "  property alias bar: bar; property alias card: card; property alias file: file\n"
             "  property alias changes: changes; property alias swatch: swatch\n"
             "  property string chosen\n"
-            "  KetCommandPalette { id: spotlight\n"
+            "  FaifoCommandPalette { id: spotlight\n"
             "    groups: [{ title: \"Files\", items: [{ id: \"a\", title: \"A.qml\" },\n"
             "                                        { id: \"b\", title: \"B.qml\" }] }]\n"
             "    onActivated: item => chosen = item.id }\n"
-            "  KetFileRow { id: file; width: 280; text: \"src\"; folder: true; depth: 1 }\n"
-            "  KetChangedFiles { id: changes; y: 40; width: 400\n"
+            "  FaifoFileRow { id: file; width: 280; text: \"src\"; folder: true; depth: 1 }\n"
+            "  FaifoChangedFiles { id: changes; y: 40; width: 400\n"
             "    files: [{ name: \"a\", added: 2, removed: 1 }, { name: \"b\", added: 3 }] }\n"
-            "  KetDiffView { id: diff; y: 200; width: 400 }\n"
-            "  KetTaskBar { id: bar; y: 400; width: 500\n"
+            "  FaifoDiffView { id: diff; y: 200; width: 400 }\n"
+            "  FaifoTaskBar { id: bar; y: 400; width: 500\n"
             "    tasks: [{ title: \"npm run dev\" }, { title: \"ctest\", status: "
-            "KetTheme.TaskStatus.Failed }] }\n"
-            "  KetUpdateCard { id: card; y: 500; width: 400; title: \"1.8.0\"; progress: 40 }\n"
-            "  KetUpdatePill { y: 600; width: 240; text: \"Update\"; detail: \"1.8.0\" }\n"
-            "  KetThemeCard { x: 500; width: 220; text: \"Dark\"; previewDark: true }\n"
-            "  KetAccentSwatch { id: swatch; x: 500; y: 300 }\n"
+            "FaifoTheme.TaskStatus.Failed }] }\n"
+            "  FaifoUpdateCard { id: card; y: 500; width: 400; title: \"1.8.0\"; progress: 40 }\n"
+            "  FaifoUpdatePill { y: 600; width: 240; text: \"Update\"; detail: \"1.8.0\" }\n"
+            "  FaifoThemeCard { x: 500; width: 220; text: \"Dark\"; previewDark: true }\n"
+            "  FaifoAccentSwatch { id: swatch; x: 500; y: 300 }\n"
             "}\n"));
         QVERIFY(root);
         QObject* spotlight = root->property("spotlight").value<QObject*>();

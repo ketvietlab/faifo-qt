@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
-import Ket
+import Faifo
 
 // Rich transcript blocks; `mode` is "answer", "mentions" or "usage" and is set before
 // loading. RichPages.cpp draws the Widgets twin.
@@ -26,8 +26,8 @@ Item {
 
     Component {
         id: answer
-        KetMarkdown {
-            width: KetTheme.px(640, KetTheme.zoom)
+        FaifoMarkdown {
+            width: FaifoTheme.px(640, FaifoTheme.zoom)
             markdown: "### Plan\n\n"
                 + "The sidebar now shows **two lines** per conversation: the title, then the "
                 + "number and as many\nwhole tags as fit. See "
@@ -42,29 +42,29 @@ Item {
     Component {
         id: mentions
         Item {
-            implicitWidth: KetTheme.px(620, KetTheme.zoom)
-            implicitHeight: sample.height + KetTheme.px(16, KetTheme.zoom) + field.height
-                + KetTheme.px(240, KetTheme.zoom)
+            implicitWidth: FaifoTheme.px(620, FaifoTheme.zoom)
+            implicitHeight: sample.height + FaifoTheme.px(16, FaifoTheme.zoom) + field.height
+                + FaifoTheme.px(240, FaifoTheme.zoom)
 
             // A static picker; the composer below opens a live one when you type @agent/.
-            // Room for the shadow, as ket::MentionPicker::shadowMargins() leaves it.
+            // Room for the shadow, as faifo::MentionPicker::shadowMargins() leaves it.
             Item {
                 id: sample
                 readonly property real inset: picker.recipe.shadowBlur
                 width: picker.width + 2 * inset
                 height: picker.height + 2 * inset
-                KetMentionPicker {
+                FaifoMentionPicker {
                     id: picker
                     x: sample.inset
                     y: sample.inset
-                    width: Math.min(recipe.maxWidth, KetTheme.px(620, KetTheme.zoom))
+                    width: Math.min(recipe.maxWidth, FaifoTheme.px(620, FaifoTheme.zoom))
                     items: page.conversations
                     highlightedIndex: 1
                     visible: true
                 }
             }
 
-            KetComposer {
+            FaifoComposer {
                 id: field
                 anchors.bottom: parent.bottom
                 width: parent.width
@@ -81,14 +81,14 @@ Item {
     Component {
         id: usage
         Row {
-            spacing: KetTheme.px(KetTheme.t.space5, KetTheme.zoom)
+            spacing: FaifoTheme.px(FaifoTheme.t.space5, FaifoTheme.zoom)
             Repeater {
                 model: [{ value: 0.12, hovered: false }, { value: 0.46, hovered: true },
                         { value: 0.84, hovered: false }, { value: 0.97, hovered: false }]
                 Row {
                     required property var modelData
-                    spacing: KetTheme.px(KetTheme.t.space2, KetTheme.zoom)
-                    KetUsageRing {
+                    spacing: FaifoTheme.px(FaifoTheme.t.space2, FaifoTheme.zoom)
+                    FaifoUsageRing {
                         anchors.verticalCenter: parent.verticalCenter
                         value: modelData.value
                         previewHovered: modelData.hovered
@@ -97,8 +97,8 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         text: Math.round(modelData.value * 100) + "%"
                             + (modelData.hovered ? " · hover" : "")
-                        color: KetTheme.t.textMuted
-                        font.pixelSize: KetTheme.px(KetTheme.t.textSm, KetTheme.zoom)
+                        color: FaifoTheme.t.textMuted
+                        font.pixelSize: FaifoTheme.px(FaifoTheme.t.textSm, FaifoTheme.zoom)
                     }
                 }
             }

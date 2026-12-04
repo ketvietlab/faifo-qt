@@ -25,16 +25,16 @@ KétView is out of scope: its shells are SwiftUI and WinUI 3 (KétView decisions
   pinned copy of `tokens.css` (version, revision and sha256 in
   `third_party/ket-design-system/SOURCE.json`) and writes a compiled C++ table and a
   JSON review copy. Apps never hard-code a design-system colour or size.
-- **One theme state**: `ket::Appearance` follows the system colour scheme unless pinned
+- **One theme state**: `faifo::Appearance` follows the system colour scheme unless pinned
   and owns the interface zoom. The Widgets and Qt Quick layers both observe it.
-- **Recipes define components once.** `ket::buttonRecipe` and `ket::badgeRecipe` turn
+- **Recipes define components once.** `faifo::buttonRecipe` and `faifo::badgeRecipe` turn
   a variant, size, interaction state and theme into colours and metrics. The two
   layers only draw recipes, so a Widgets button and a QML button cannot disagree.
 - **Two thin layers**:
-  - `KetQt::Widgets`: `ket::Style`, a Fusion-based `QProxyStyle` (Fusion on every
-    platform for identical rendering), plus `ket::Button` and `ket::Badge`.
-  - `KetQt::Quick`: the static QML module `Ket` with the `KetTheme` singleton and
-    `KetButton` and `KetBadge`.
+  - `FaifoQt::Widgets`: `faifo::Style`, a Fusion-based `QProxyStyle` (Fusion on every
+    platform for identical rendering), plus `faifo::Button` and `faifo::Badge`.
+  - `FaifoQt::Quick`: the static QML module `Faifo` with the `FaifoTheme` singleton and
+    `FaifoButton` and `FaifoBadge`.
 - Qt 6.8 is the minimum (KétChat ships 6.8; KetPlus 6.11).
 
 ## Consequences
@@ -44,6 +44,6 @@ KétView is out of scope: its shells are SwiftUI and WinUI 3 (KétView decisions
 - Changing a design-system token means updating the pinned `tokens.css`, regenerating,
   and reviewing the JSON diff; a CTest check fails if the generated files are stale.
 - KetPlus and KétChat migrate screen by screen: first their palettes read
-  `ket::Tokens`, then inline controls move to kit components.
+  `faifo::Tokens`, then inline controls move to kit components.
 - Platform look and feel is deliberately uniform: native macOS, Windows or GTK styles
   are not used for kit components.

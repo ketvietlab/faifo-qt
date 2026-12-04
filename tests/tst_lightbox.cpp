@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 // The image viewer in both layers, against the same recipes.
-#include "KetAppearance.h"
-#include "KetLightbox.h"
-#include "KetLightboxButton.h"
-#include "KetLightboxRecipes.h"
-#include "KetLightboxThumb.h"
-#include "KetPrint.h"
-#include "KetTokens.h"
+#include "FaifoAppearance.h"
+#include "FaifoLightbox.h"
+#include "FaifoLightboxButton.h"
+#include "FaifoLightboxRecipes.h"
+#include "FaifoLightboxThumb.h"
+#include "FaifoPrint.h"
+#include "FaifoTokens.h"
 
 #include <QAbstractButton>
 #include <QAction>
@@ -23,9 +23,9 @@
 #include <QTest>
 #include <QtQml/qqmlextensionplugin.h>
 
-Q_IMPORT_QML_PLUGIN(KetPlugin)
+Q_IMPORT_QML_PLUGIN(FaifoPlugin)
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 
@@ -259,7 +259,7 @@ class LightboxTest final : public QObject {
         QVERIFY(printableImage(QUrl(QStringLiteral("https://example.com/a.png")), 0).isNull());
     }
 
-    // The Quick twin fits, zooms and steps as ket::Lightbox does at the same size.
+    // The Quick twin fits, zooms and steps as faifo::Lightbox does at the same size.
     // A narrow window keeps every tool reachable: those that do not fit, last first, move
     // into a More menu beside Close, and none crosses the counter or the window's edge.
     void narrowToolbarMovesToolsIntoMore() {
@@ -365,11 +365,11 @@ class LightboxTest final : public QObject {
         // The Qt Quick viewer makes the same choice.
         QQmlEngine engine;
         QQmlComponent component(&engine);
-        component.setData(QByteArrayLiteral("import QtQuick\nimport Ket\n"
+        component.setData(QByteArrayLiteral("import QtQuick\nimport Faifo\n"
                                             "Window { width: 420; height: 700; visible: true\n"
                                             "  property alias box: box\n"
                                             "  property int triggered: 0\n"
-                                            "  KetLightbox { id: box; tools: 0xff\n"
+                                            "  FaifoLightbox { id: box; tools: 0xff\n"
                                             "    onToolTriggered: tool => triggered = tool } }\n"),
                           QUrl());
         std::unique_ptr<QObject> root(component.create());
@@ -423,17 +423,17 @@ class LightboxTest final : public QObject {
         QQmlComponent component(&engine);
         component.setData(
             QByteArrayLiteral(
-                "import QtQuick\nimport Ket\n"
+                "import QtQuick\nimport Faifo\n"
                 "Window { width: 1000; height: 700; visible: true\n"
                 "  property alias box: box\n"
                 "  property int copied: 0\n"
-                "  KetLightbox { id: box\n"
-                "    tools: KetTheme.LightboxTool.ZoomOut | KetTheme.LightboxTool.ZoomLevel"
-                " | KetTheme.LightboxTool.ZoomIn | KetTheme.LightboxTool.Copy\n"
-                "    onToolTriggered: tool => { if (tool === KetTheme.LightboxTool.Copy)"
+                "  FaifoLightbox { id: box\n"
+                "    tools: FaifoTheme.LightboxTool.ZoomOut | FaifoTheme.LightboxTool.ZoomLevel"
+                " | FaifoTheme.LightboxTool.ZoomIn | FaifoTheme.LightboxTool.Copy\n"
+                "    onToolTriggered: tool => { if (tool === FaifoTheme.LightboxTool.Copy)"
                 " copied++ } }\n"
-                "  KetLightboxThumb { id: thumb; objectName: \"thumb\" }\n"
-                "  KetLightboxButton { objectName: \"hover\"; code: \"zoom-in\";"
+                "  FaifoLightboxThumb { id: thumb; objectName: \"thumb\" }\n"
+                "  FaifoLightboxButton { objectName: \"hover\"; code: \"zoom-in\";"
                 " previewState: ({ hovered: true }) }\n"
                 "}\n"),
             QUrl());

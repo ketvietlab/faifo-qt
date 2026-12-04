@@ -5,9 +5,9 @@
 #include "ComponentPages.h"
 #include "ControlPages.h"
 #include "ConversationPages.h"
+#include "FaifoAppearance.h"
 #include "FormPages.h"
 #include "FoundationPages.h"
-#include "KetAppearance.h"
 #include "KitchenSinkCommon.h"
 #include "LightboxPages.h"
 #include "NavigationPages.h"
@@ -25,7 +25,7 @@
 #include <QStyledItemDelegate>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 struct PageEntry {
@@ -143,7 +143,7 @@ QComboBox* zoomSelector(QWidget* parent) {
 } // namespace
 
 KitchenSinkWindow::KitchenSinkWindow(QWidget* parent) : QWidget(parent) {
-    setWindowTitle(QStringLiteral("KetQt kitchensink · %1").arg(Tokens::source()));
+    setWindowTitle(QStringLiteral("FaifoQt kitchensink · %1").arg(Tokens::source()));
     auto* root = new QHBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
     root->setSpacing(0);
@@ -226,4 +226,4 @@ bool KitchenSinkWindow::showPage(const QString& id) {
     return true;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MPL-2.0
 // The multi-line text field, its drawn `@agent/` mentions and the expandable text in Qt
 // Widgets.
-#include "KetAppearance.h"
-#include "KetButton.h"
-#include "KetExpandableText.h"
-#include "KetMentionTokens.h"
-#include "KetProfile.h"
-#include "KetStyle.h"
-#include "KetTextArea.h"
+#include "FaifoAppearance.h"
+#include "FaifoButton.h"
+#include "FaifoExpandableText.h"
+#include "FaifoMentionTokens.h"
+#include "FaifoProfile.h"
+#include "FaifoStyle.h"
+#include "FaifoTextArea.h"
 
 #include <QAbstractTextDocumentLayout>
 #include <QApplication>
@@ -22,7 +22,7 @@
 #include <QTextLayout>
 #include <QVBoxLayout>
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 

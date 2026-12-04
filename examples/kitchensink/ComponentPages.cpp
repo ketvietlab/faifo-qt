@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "ComponentPages.h"
 
-#include "KetAppearance.h"
-#include "KetBadge.h"
-#include "KetButton.h"
-#include "KetIcon.h"
-#include "KetIcons.h"
-#include "KetTag.h"
+#include "FaifoAppearance.h"
+#include "FaifoBadge.h"
+#include "FaifoButton.h"
+#include "FaifoIcon.h"
+#include "FaifoIcons.h"
+#include "FaifoTag.h"
 #include "KitchenSinkCommon.h"
 
 #include <QGridLayout>
@@ -15,7 +15,7 @@
 #include <QQuickWidget>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 struct StateColumn {
@@ -226,7 +226,7 @@ QWidget* iconSizes(QWidget* parent) {
     return host;
 }
 
-// Every Két code compiled into KetQt::Icons, at the mock's 17 px box.
+// Every Két code compiled into FaifoQt::Icons, at the mock's 17 px box.
 QWidget* iconGrid(QWidget* parent) {
     auto* host = new QWidget(parent);
     auto* grid = new QGridLayout(host);
@@ -254,9 +254,10 @@ QWidget* iconGrid(QWidget* parent) {
 QWidget* iconPage() {
     PageFrame frame = makePage(
         QStringLiteral("Icons"),
-        QStringLiteral("Két Symbol (CC BY 4.0) through ket::Icons, ket::Icon and KetIcon. A box "
-                       "draws the nearest master (14, 16, 20 or 24 px), at its own size on whole "
-                       "device pixels. Light is the default; Regular is for emphasis."));
+        QStringLiteral(
+            "Két Symbol (CC BY 4.0) through faifo::Icons, faifo::Icon and FaifoIcon. A box "
+            "draws the nearest master (14, 16, 20 or 24 px), at its own size on whole "
+            "device pixels. Light is the default; Regular is for emphasis."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Sizes and weights"), frame.page));
     frame.body->addWidget(toolkits(
         iconSizes(frame.page), quickView(QStringLiteral("IconGallery"), frame.page), frame.page));
@@ -277,7 +278,7 @@ QWidget* iconPage() {
 QWidget* buttonPage() {
     PageFrame frame = makePage(
         QStringLiteral("Button"),
-        QStringLiteral("ket::Button and KetButton draw ket::buttonRecipe. Each cell pins one "
+        QStringLiteral("faifo::Button and FaifoButton draw faifo::buttonRecipe. Each cell pins one "
                        "interaction state with setPreviewState() / previewState."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Medium · control-height-md"), frame.page));
     frame.body->addWidget(toolkits(buttonMatrix(ControlSize::Medium, frame.page),
@@ -299,9 +300,10 @@ QWidget* buttonPage() {
 QWidget* iconButtonPage() {
     PageFrame frame = makePage(
         QStringLiteral("Icon button"),
-        QStringLiteral("ket::IconButton and KetIconButton draw ket::iconButtonRecipe: a square, "
-                       "borderless button whose label is its accessible name and tooltip. Icons "
-                       "take the text colour in every button."));
+        QStringLiteral(
+            "faifo::IconButton and FaifoIconButton draw faifo::iconButtonRecipe: a square, "
+            "borderless button whose label is its accessible name and tooltip. Icons "
+            "take the text colour in every button."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Sizes and states"), frame.page));
     frame.body->addWidget(toolkits(iconButtonMatrix(frame.page),
                                    quickView(QStringLiteral("IconButtonMatrix"), frame.page),
@@ -317,9 +319,10 @@ QWidget* iconButtonPage() {
 QWidget* tagPage() {
     PageFrame frame = makePage(
         QStringLiteral("Tag"),
-        QStringLiteral("ket::Tag and KetTag draw ket::tagRecipe: a label-only chip tinted with a "
-                       "colour the app owns. Filterable tags tint more on hover; long labels "
-                       "elide; the overflow chip counts hidden tags."));
+        QStringLiteral(
+            "faifo::Tag and FaifoTag draw faifo::tagRecipe: a label-only chip tinted with a "
+            "colour the app owns. Filterable tags tint more on hover; long labels "
+            "elide; the overflow chip counts hidden tags."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Rest"), frame.page));
     auto* restQuick = quickView(QStringLiteral("TagSamples"), frame.page);
     frame.body->addWidget(toolkits(tagRow(frame.page, false), restQuick, frame.page));
@@ -337,9 +340,10 @@ QWidget* tagPage() {
 }
 
 QWidget* badgePage() {
-    PageFrame frame = makePage(QStringLiteral("Badge"),
-                               QStringLiteral("ket::Badge and KetBadge draw ket::badgeRecipe in "
-                                              "every tone. Badges are labels, never buttons."));
+    PageFrame frame =
+        makePage(QStringLiteral("Badge"),
+                 QStringLiteral("faifo::Badge and FaifoBadge draw faifo::badgeRecipe in "
+                                "every tone. Badges are labels, never buttons."));
     auto* widgets = new QWidget(frame.page);
     auto* row = new QHBoxLayout(widgets);
     row->setContentsMargins(0, 0, 0, 0);
@@ -358,4 +362,4 @@ QWidget* badgePage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

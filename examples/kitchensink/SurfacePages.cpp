@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "SurfacePages.h"
 
-#include "KetAppearance.h"
-#include "KetBadge.h"
-#include "KetButton.h"
-#include "KetChangedFiles.h"
-#include "KetCommandPalette.h"
-#include "KetDiffView.h"
-#include "KetFileRow.h"
-#include "KetTaskBar.h"
-#include "KetThemeCard.h"
-#include "KetUpdateCard.h"
+#include "FaifoAppearance.h"
+#include "FaifoBadge.h"
+#include "FaifoButton.h"
+#include "FaifoChangedFiles.h"
+#include "FaifoCommandPalette.h"
+#include "FaifoDiffView.h"
+#include "FaifoFileRow.h"
+#include "FaifoTaskBar.h"
+#include "FaifoThemeCard.h"
+#include "FaifoUpdateCard.h"
 #include "KitchenSinkCommon.h"
 
 #include <QBoxLayout>
 #include <QButtonGroup>
 #include <QQuickWidget>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 // The diff both toolkits show.
@@ -28,14 +28,14 @@ const char* const kSampleDiff = R"(diff --git a/src/NavigationRail.qml b/src/Nav
      id: rail
      property bool compact: false
 -    width: compact ? 48 : 220
-+    width: compact ? KetTheme.px(48) : KetTheme.px(220)
++    width: compact ? FaifoTheme.px(48) : FaifoTheme.px(220)
 +    clip: true
  
      Column {
          spacing: 4
 @@ -40,3 +41,3 @@ Item {
 -        color: "#f4f4f5"
-+        color: KetTheme.t.sidebarBg
++        color: FaifoTheme.t.sidebarBg
      }
 )";
 
@@ -214,7 +214,7 @@ QWidget* surfacePage() {
         QStringLiteral("Surfaces"),
         QStringLiteral("The command palette, file explorer rows, changed files and diff lines, "
                        "background tasks, update cards and the theme picker, from "
-                       "ket::commandPaletteRecipe, fileRowRecipe, changedFilesRecipe, "
+                       "faifo::commandPaletteRecipe, fileRowRecipe, changedFilesRecipe, "
                        "diffRecipe, taskRowRecipe, updateCardRecipe and themeCardRecipe."));
     const auto section = [&](const char* title, QWidget* widgets, const char* mode) {
         frame.body->addWidget(sectionTitle(QString::fromUtf8(title), frame.page));
@@ -231,4 +231,4 @@ QWidget* surfacePage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

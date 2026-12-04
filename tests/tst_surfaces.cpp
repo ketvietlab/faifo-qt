@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: MPL-2.0
 // Surfaces: the recipes and the Qt Widgets command palette, file rows, changed files, diff
 // view, background tasks, update cards, theme cards and accent swatch.
-#include "KetAppearance.h"
-#include "KetButton.h"
-#include "KetChangedFiles.h"
-#include "KetCommandPalette.h"
-#include "KetDiffView.h"
-#include "KetFileRow.h"
-#include "KetTaskBar.h"
-#include "KetThemeCard.h"
-#include "KetUpdateCard.h"
+#include "FaifoAppearance.h"
+#include "FaifoButton.h"
+#include "FaifoChangedFiles.h"
+#include "FaifoCommandPalette.h"
+#include "FaifoDiffView.h"
+#include "FaifoFileRow.h"
+#include "FaifoTaskBar.h"
+#include "FaifoThemeCard.h"
+#include "FaifoUpdateCard.h"
 
 #include <QApplication>
 #include <QButtonGroup>
@@ -18,7 +18,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 

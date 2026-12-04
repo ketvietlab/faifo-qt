@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
-import Ket
+import Faifo
 
-// Live KetButtons: hover, press and Tab through them.
+// Live FaifoButtons: hover, press and Tab through them.
 Row {
-    spacing: KetTheme.px(KetTheme.t.space2, KetTheme.zoom)
+    spacing: FaifoTheme.px(FaifoTheme.t.space2, FaifoTheme.zoom)
 
-    KetButton { text: "Primary"; variant: KetTheme.ButtonVariant.Primary }
-    KetButton { text: "Secondary" }
-    KetButton { text: "Ghost"; variant: KetTheme.ButtonVariant.Ghost }
-    KetButton { text: "Danger"; variant: KetTheme.ButtonVariant.Danger }
-    KetButton { text: "Ghost danger"; variant: KetTheme.ButtonVariant.GhostDanger }
+    FaifoButton { text: "Primary"; variant: FaifoTheme.ButtonVariant.Primary }
+    FaifoButton { text: "Secondary" }
+    FaifoButton { text: "Ghost"; variant: FaifoTheme.ButtonVariant.Ghost }
+    FaifoButton { text: "Danger"; variant: FaifoTheme.ButtonVariant.Danger }
+    FaifoButton { text: "Ghost danger"; variant: FaifoTheme.ButtonVariant.GhostDanger }
 }

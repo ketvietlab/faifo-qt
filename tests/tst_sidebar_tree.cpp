@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 // The sidebar tree in both layers, against the same recipes: a repository header, a team
 // branch, a section label and one-line rows share their text and mark edges at every zoom.
-#include "KetAppearance.h"
-#include "KetButton.h"
-#include "KetProfile.h"
-#include "KetSidebarTree.h"
-#include "KetTokens.h"
+#include "FaifoAppearance.h"
+#include "FaifoButton.h"
+#include "FaifoProfile.h"
+#include "FaifoSidebarTree.h"
+#include "FaifoTokens.h"
 
 #include <QAccessible>
 #include <QApplication>
@@ -18,9 +18,9 @@
 #include <QTest>
 #include <QtQml/qqmlextensionplugin.h>
 
-Q_IMPORT_QML_PLUGIN(KetPlugin)
+Q_IMPORT_QML_PLUGIN(FaifoPlugin)
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 
@@ -475,7 +475,7 @@ class SidebarTreeTest final : public QObject {
         QQmlComponent component(&engine_);
         component.setData(
             QByteArrayLiteral(
-                "import QtQuick\nimport Ket\n"
+                "import QtQuick\nimport Faifo\n"
                 "Window { width: 280; height: 400; visible: true\n"
                 "  property alias repository: repository; property alias section: section\n"
                 "  property alias row: row; property alias team: team\n"
@@ -484,19 +484,20 @@ class SidebarTreeTest final : public QObject {
                 "  property alias repositoryGuide: repositoryGuide\n"
                 "  property int opened: 0; property int rowClicks: 0\n"
                 "  Column { width: parent.width\n"
-                "    KetSidebarRepositoryHeader { id: repository; width: parent.width\n"
+                "    FaifoSidebarRepositoryHeader { id: repository; width: parent.width\n"
                 "      name: \"ketplus\"; conversationCount: 3; waitingCount: 1 }\n"
-                "    KetSidebarTreeGuide { id: repositoryGuide; width: parent.width\n"
-                "      KetSidebarSectionLabel { id: section; text: \"Conversations\"; count: 1 }\n"
-                "      KetSidebarRow { id: row; text: \"Fix the sidebar\"; number: \"3651\" }\n"
-                "      KetSidebarTeamBranch { id: team; name: \"Mobile Refactor\"\n"
+                "    FaifoSidebarTreeGuide { id: repositoryGuide; width: parent.width\n"
+                "      FaifoSidebarSectionLabel { id: section; text: \"Conversations\"; count: 1 "
+                "}\n"
+                "      FaifoSidebarRow { id: row; text: \"Fix the sidebar\"; number: \"3651\" }\n"
+                "      FaifoSidebarTeamBranch { id: team; name: \"Mobile Refactor\"\n"
                 "        memberCount: 2; decisionCount: 1; onActivated: opened++ }\n"
-                "      KetSidebarTreeGuide { id: members; level: 1; visible: team.expanded\n"
-                "        KetSidebarRow { id: leader; level: 1; text: \"Lead Mobile Refactor\"\n"
+                "      FaifoSidebarTreeGuide { id: members; level: 1; visible: team.expanded\n"
+                "        FaifoSidebarRow { id: leader; level: 1; text: \"Lead Mobile Refactor\"\n"
                 "          number: \"9692\"; role: \"Leader\" }\n"
-                "        KetSidebarRow { id: developer; level: 1\n"
+                "        FaifoSidebarRow { id: developer; level: 1\n"
                 "          text: \"Sidebar tree parts in ket-qt\"; number: \"3651\"\n"
-                "          status: KetTheme.ConversationStatus.Completed; unread: true\n"
+                "          status: FaifoTheme.ConversationStatus.Completed; unread: true\n"
                 "          role: \"Developer\"; worktree: \"team/3/t-2\"\n"
                 "          onClicked: rowClicks++ } } } } }\n"),
             QUrl());

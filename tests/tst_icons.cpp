@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-#include "KetIcons.h"
+#include "FaifoIcons.h"
 
 #include <QFile>
 #include <QGuiApplication>
@@ -7,7 +7,7 @@
 #include <QSvgRenderer>
 #include <QTest>
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 

@@ -1,30 +1,30 @@
 // SPDX-License-Identifier: MPL-2.0
-#include "KetActivityIndicator.h"
-#include "KetActivityRow.h"
-#include "KetAnimationClock.h"
-#include "KetAppearance.h"
-#include "KetBadge.h"
-#include "KetBanner.h"
-#include "KetButton.h"
-#include "KetChoice.h"
-#include "KetComposer.h"
-#include "KetConversationRow.h"
-#include "KetDialog.h"
-#include "KetEmptyState.h"
-#include "KetFieldRow.h"
-#include "KetIcon.h"
-#include "KetIcons.h"
-#include "KetMenuPainter.h"
-#include "KetNavItem.h"
-#include "KetSegmentedControl.h"
-#include "KetSelect.h"
+#include "FaifoActivityIndicator.h"
+#include "FaifoActivityRow.h"
+#include "FaifoAnimationClock.h"
+#include "FaifoAppearance.h"
+#include "FaifoBadge.h"
+#include "FaifoBanner.h"
+#include "FaifoButton.h"
+#include "FaifoChoice.h"
+#include "FaifoComposer.h"
+#include "FaifoConversationRow.h"
+#include "FaifoDialog.h"
+#include "FaifoEmptyState.h"
+#include "FaifoFieldRow.h"
+#include "FaifoIcon.h"
+#include "FaifoIcons.h"
+#include "FaifoMenuPainter.h"
+#include "FaifoNavItem.h"
+#include "FaifoSegmentedControl.h"
+#include "FaifoSelect.h"
 
-#include "KetStyle.h"
-#include "KetTag.h"
-#include "KetTextField.h"
-#include "KetToast.h"
-#include "KetToggle.h"
-#include "KetTranscript.h"
+#include "FaifoStyle.h"
+#include "FaifoTag.h"
+#include "FaifoTextField.h"
+#include "FaifoToast.h"
+#include "FaifoToggle.h"
+#include "FaifoTranscript.h"
 #include <QLineEdit>
 
 #include <QAction>
@@ -45,7 +45,7 @@
 #include <QVBoxLayout>
 #include <QWindow>
 
-using namespace ket;
+using namespace faifo;
 
 class WidgetsTest final : public QObject {
     Q_OBJECT
@@ -330,7 +330,7 @@ class WidgetsTest final : public QObject {
         toast.popup(0);
         const QRect original = toast.geometry();
         const auto capture = [&](const QString& name) {
-            const QString directory = qEnvironmentVariable("KETQT_TEST_CAPTURE_DIR");
+            const QString directory = qEnvironmentVariable("FAIFOQT_TEST_CAPTURE_DIR");
             if (!directory.isEmpty()) {
                 QVERIFY(QDir().mkpath(directory));
                 QVERIFY(

@@ -1,36 +1,36 @@
 # SPDX-License-Identifier: MPL-2.0
 cmake_minimum_required(VERSION 3.21)
-project(KetQt VERSION 0.1.0 DESCRIPTION "Két Design System components for Qt" LANGUAGES CXX)
+project(FaifoQt VERSION 0.1.0 DESCRIPTION "Két Design System components for Qt" LANGUAGES CXX)
 
-option(KETQT_BUILD_WIDGETS "Build KetQt::Widgets" ON)
-option(KETQT_BUILD_QUICK "Build the Ket QML module (KetQt::Quick)" ON)
-option(KETQT_BUILD_TESTS "Build KetQt tests" ${PROJECT_IS_TOP_LEVEL})
-option(KETQT_BUILD_EXAMPLES "Build the KetQt kitchensink" ${PROJECT_IS_TOP_LEVEL})
+option(FAIFOQT_BUILD_WIDGETS "Build FaifoQt::Widgets" ON)
+option(FAIFOQT_BUILD_QUICK "Build the Faifo QML module (FaifoQt::Quick)" ON)
+option(FAIFOQT_BUILD_TESTS "Build FaifoQt tests" ${PROJECT_IS_TOP_LEVEL})
+option(FAIFOQT_BUILD_EXAMPLES "Build the FaifoQt kitchensink" ${PROJECT_IS_TOP_LEVEL})
 # An app that builds the kit with FetchContent or add_subdirectory links it statically and must
 # not install its headers, archives and CMake package into the app's install tree.
-option(KETQT_INSTALL "Install KetQt as a CMake package" ${PROJECT_IS_TOP_LEVEL})
+option(FAIFOQT_INSTALL "Install FaifoQt as a CMake package" ${PROJECT_IS_TOP_LEVEL})
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Qt 6.8 is the oldest Qt a consumer ships (KétChat); KetPlus uses 6.11.
-set(ketqt_qt_components Core Gui Svg)
-if(KETQT_BUILD_WIDGETS)
-    list(APPEND ketqt_qt_components Widgets PrintSupport)
+set(faifoqt_qt_components Core Gui Svg)
+if(FAIFOQT_BUILD_WIDGETS)
+    list(APPEND faifoqt_qt_components Widgets PrintSupport)
 endif()
-if(KETQT_BUILD_QUICK)
-    list(APPEND ketqt_qt_components Qml Quick QuickControls2)
+if(FAIFOQT_BUILD_QUICK)
+    list(APPEND faifoqt_qt_components Qml Quick QuickControls2)
 endif()
-if(KETQT_BUILD_TESTS)
-    list(APPEND ketqt_qt_components Test)
+if(FAIFOQT_BUILD_TESTS)
+    list(APPEND faifoqt_qt_components Test)
 endif()
-if(KETQT_BUILD_EXAMPLES AND KETQT_BUILD_WIDGETS AND KETQT_BUILD_QUICK)
-    list(APPEND ketqt_qt_components QuickWidgets)
+if(FAIFOQT_BUILD_EXAMPLES AND FAIFOQT_BUILD_WIDGETS AND FAIFOQT_BUILD_QUICK)
+    list(APPEND faifoqt_qt_components QuickWidgets)
 endif()
-find_package(Qt6 6.8 REQUIRED COMPONENTS ${ketqt_qt_components})
+find_package(Qt6 6.8 REQUIRED COMPONENTS ${faifoqt_qt_components})
 qt_standard_project_setup(REQUIRES 6.8)
 
-function(ketqt_warnings target)
+function(faifoqt_warnings target)
     if(MSVC)
         target_compile_options(${target} PRIVATE /W4 /permissive-)
     else()
@@ -38,299 +38,299 @@ function(ketqt_warnings target)
     endif()
 endfunction()
 
-# Tokens: generated design-system values, ket::Appearance and the shared component recipes.
-add_library(ketqt_tokens STATIC
-    src/tokens/KetTokens.h src/tokens/KetTokens.cpp
-    src/tokens/KetAppearance.h src/tokens/KetAppearance.cpp
-    src/tokens/KetRecipes.h src/tokens/KetRecipes.cpp
-    src/tokens/KetOverlayRecipes.cpp
-    src/tokens/KetNavigationRecipes.cpp
-    src/tokens/KetConversationRecipes.h src/tokens/KetConversationRecipes.cpp
-    src/tokens/KetSidebarTreeRecipes.h src/tokens/KetSidebarTreeRecipes.cpp
-    src/tokens/KetRichRecipes.h src/tokens/KetRichRecipes.cpp
-    src/tokens/KetMarkdown.h src/tokens/KetMarkdown.cpp
-    src/tokens/KetSyntax.h src/tokens/KetSyntax.cpp
-    src/tokens/KetTextRecipes.h src/tokens/KetTextRecipes.cpp
-    src/tokens/KetMentionTokens.h src/tokens/KetMentionTokens.cpp
-    src/tokens/KetChatRecipes.h src/tokens/KetChatRecipes.cpp
-    src/tokens/KetControlRecipes.h src/tokens/KetControlRecipes.cpp
-    src/tokens/KetSurfaceRecipes.h src/tokens/KetSurfaceRecipes.cpp
-    src/tokens/KetLightboxRecipes.h src/tokens/KetLightboxRecipes.cpp
-    src/tokens/KetProfile.h src/tokens/KetProfile.cpp
-    src/tokens/KetProfileDesignSystem.cpp src/tokens/KetProfileKetPlus.cpp
-    src/tokens/KetSidebarTreeProfile.h src/tokens/KetSidebarTreeProfile.cpp
+# Tokens: generated design-system values, faifo::Appearance and the shared component recipes.
+add_library(faifoqt_tokens STATIC
+    src/tokens/FaifoTokens.h src/tokens/FaifoTokens.cpp
+    src/tokens/FaifoAppearance.h src/tokens/FaifoAppearance.cpp
+    src/tokens/FaifoRecipes.h src/tokens/FaifoRecipes.cpp
+    src/tokens/FaifoOverlayRecipes.cpp
+    src/tokens/FaifoNavigationRecipes.cpp
+    src/tokens/FaifoConversationRecipes.h src/tokens/FaifoConversationRecipes.cpp
+    src/tokens/FaifoSidebarTreeRecipes.h src/tokens/FaifoSidebarTreeRecipes.cpp
+    src/tokens/FaifoRichRecipes.h src/tokens/FaifoRichRecipes.cpp
+    src/tokens/FaifoMarkdown.h src/tokens/FaifoMarkdown.cpp
+    src/tokens/FaifoSyntax.h src/tokens/FaifoSyntax.cpp
+    src/tokens/FaifoTextRecipes.h src/tokens/FaifoTextRecipes.cpp
+    src/tokens/FaifoMentionTokens.h src/tokens/FaifoMentionTokens.cpp
+    src/tokens/FaifoChatRecipes.h src/tokens/FaifoChatRecipes.cpp
+    src/tokens/FaifoControlRecipes.h src/tokens/FaifoControlRecipes.cpp
+    src/tokens/FaifoSurfaceRecipes.h src/tokens/FaifoSurfaceRecipes.cpp
+    src/tokens/FaifoLightboxRecipes.h src/tokens/FaifoLightboxRecipes.cpp
+    src/tokens/FaifoProfile.h src/tokens/FaifoProfile.cpp
+    src/tokens/FaifoProfileDesignSystem.cpp src/tokens/FaifoProfileKetPlus.cpp
+    src/tokens/FaifoSidebarTreeProfile.h src/tokens/FaifoSidebarTreeProfile.cpp
 )
-add_library(KetQt::Tokens ALIAS ketqt_tokens)
-target_include_directories(ketqt_tokens PUBLIC
+add_library(FaifoQt::Tokens ALIAS faifoqt_tokens)
+target_include_directories(faifoqt_tokens PUBLIC
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/tokens>"
-    "$<INSTALL_INTERFACE:include/KetQt>"
+    "$<INSTALL_INTERFACE:include/FaifoQt>"
 )
-target_link_libraries(ketqt_tokens PUBLIC Qt6::Core Qt6::Gui)
-set_target_properties(ketqt_tokens PROPERTIES EXPORT_NAME Tokens)
-ketqt_warnings(ketqt_tokens)
+target_link_libraries(faifoqt_tokens PUBLIC Qt6::Core Qt6::Gui)
+set_target_properties(faifoqt_tokens PROPERTIES EXPORT_NAME Tokens)
+faifoqt_warnings(faifoqt_tokens)
 
 # Icons: Két Symbol SVGs (CC BY 4.0) compiled in, with the size and weight rules.
-qt_add_resources(ketqt_icon_resources src/icons/generated/ket-symbol.qrc)
-add_library(ketqt_icons STATIC
-    src/icons/KetIcons.h src/icons/KetIcons.cpp ${ketqt_icon_resources}
+qt_add_resources(faifoqt_icon_resources src/icons/generated/ket-symbol.qrc)
+add_library(faifoqt_icons STATIC
+    src/icons/FaifoIcons.h src/icons/FaifoIcons.cpp ${faifoqt_icon_resources}
 )
-add_library(KetQt::Icons ALIAS ketqt_icons)
-target_include_directories(ketqt_icons PUBLIC
+add_library(FaifoQt::Icons ALIAS faifoqt_icons)
+target_include_directories(faifoqt_icons PUBLIC
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/icons>"
-    "$<INSTALL_INTERFACE:include/KetQt>"
+    "$<INSTALL_INTERFACE:include/FaifoQt>"
 )
-target_link_libraries(ketqt_icons PUBLIC Qt6::Gui PRIVATE Qt6::Svg)
-set_target_properties(ketqt_icons PROPERTIES EXPORT_NAME Icons)
-ketqt_warnings(ketqt_icons)
+target_link_libraries(faifoqt_icons PUBLIC Qt6::Gui PRIVATE Qt6::Svg)
+set_target_properties(faifoqt_icons PROPERTIES EXPORT_NAME Icons)
+faifoqt_warnings(faifoqt_icons)
 
-if(KETQT_BUILD_WIDGETS)
-    add_library(ketqt_widgets STATIC
-        src/widgets/KetStyle.h src/widgets/KetStyle.cpp
-        src/widgets/KetButton.h src/widgets/KetButton.cpp
-        src/widgets/KetBadge.h src/widgets/KetBadge.cpp
-        src/widgets/KetTag.h src/widgets/KetTag.cpp
-        src/widgets/KetIcon.h src/widgets/KetIcon.cpp
-        src/widgets/KetTextField.h src/widgets/KetTextField.cpp
-        src/widgets/KetSelect.h src/widgets/KetSelect.cpp
-        src/widgets/KetToggle.h src/widgets/KetToggle.cpp
-        src/widgets/KetChoice.h src/widgets/KetChoice.cpp
-        src/widgets/KetFieldRow.h src/widgets/KetFieldRow.cpp
-        src/widgets/KetBanner.h src/widgets/KetBanner.cpp
-        src/widgets/KetToast.h src/widgets/KetToast.cpp
-        src/widgets/KetDialog.h src/widgets/KetDialog.cpp
-        src/widgets/KetMenuPainter.h src/widgets/KetMenuPainter.cpp
-        src/widgets/KetShadow.h
-        src/widgets/KetNativeOverlay.h
-        src/widgets/KetNavItem.h src/widgets/KetNavItem.cpp
-        src/widgets/KetSegmentedControl.h src/widgets/KetSegmentedControl.cpp
-        src/widgets/KetAnimationClock.h src/widgets/KetAnimationClock.cpp
-        src/widgets/KetSpinnerFrames.h src/widgets/KetSpinnerFrames.cpp
-        src/widgets/KetActivityIndicator.h src/widgets/KetActivityIndicator.cpp
-        src/widgets/KetEmptyState.h src/widgets/KetEmptyState.cpp
-        src/widgets/KetBarPainter.h src/widgets/KetBarPainter.cpp
-        src/widgets/KetParagraph.h
-        src/widgets/KetConversationRow.h src/widgets/KetConversationRow.cpp
-        src/widgets/KetComposer.h src/widgets/KetComposer.cpp
-        src/widgets/KetTranscript.h src/widgets/KetTranscript.cpp
-        src/widgets/KetActivityRow.h src/widgets/KetActivityRow.cpp
-        src/widgets/KetMarkdownView.h src/widgets/KetMarkdownView.cpp
-        src/widgets/KetMentionPicker.h src/widgets/KetMentionPicker.cpp
-        src/widgets/KetTextArea.h src/widgets/KetTextArea.cpp
-        src/widgets/KetExpandableText.h src/widgets/KetExpandableText.cpp
-        src/widgets/KetThemeCard.h src/widgets/KetThemeCard.cpp
-        src/widgets/KetUpdateCard.h src/widgets/KetUpdateCard.cpp
-        src/widgets/KetTaskBar.h src/widgets/KetTaskBar.cpp
-        src/widgets/KetDiffView.h src/widgets/KetDiffView.cpp
-        src/widgets/KetChangedFiles.h src/widgets/KetChangedFiles.cpp
-        src/widgets/KetFileRow.h src/widgets/KetFileRow.cpp
-        src/widgets/KetCommandPalette.h src/widgets/KetCommandPalette.cpp
-        src/widgets/KetChrome.h src/widgets/KetChrome.cpp
-        src/widgets/KetRouteTabs.h src/widgets/KetRouteTabs.cpp
-        src/widgets/KetTreeItem.h src/widgets/KetTreeItem.cpp
-        src/widgets/KetSidebarTree.h src/widgets/KetSidebarTreeDetail.h
-        src/widgets/KetSidebarTreeHeaders.cpp src/widgets/KetSidebarTeamBranch.cpp
-        src/widgets/KetSidebarRow.cpp
-        src/widgets/KetAvatar.h src/widgets/KetAvatar.cpp
-        src/widgets/KetStepSlider.h src/widgets/KetStepSlider.cpp
-        src/widgets/KetSliderPainter.h src/widgets/KetSliderPainter.cpp
-        src/widgets/KetGallery.h src/widgets/KetGallery.cpp
-        src/widgets/KetActivityGroup.h src/widgets/KetActivityGroup.cpp
-        src/widgets/KetQuestionCard.h src/widgets/KetQuestionCard.cpp
-        src/widgets/KetSuggestion.h src/widgets/KetSuggestion.cpp
-        src/widgets/KetAttachmentChip.h src/widgets/KetAttachmentChip.cpp
-        src/widgets/KetMeter.h src/widgets/KetMeter.cpp
-        src/widgets/KetPopover.h src/widgets/KetPopover.cpp
-        src/widgets/KetLightboxButton.h src/widgets/KetLightboxButton.cpp
-        src/widgets/KetLightboxThumb.h src/widgets/KetLightboxThumb.cpp
-        src/widgets/KetLightbox.h src/widgets/KetLightbox.cpp src/widgets/KetLightboxInput.cpp
-        src/widgets/KetPrint.h src/widgets/KetPrint.cpp
+if(FAIFOQT_BUILD_WIDGETS)
+    add_library(faifoqt_widgets STATIC
+        src/widgets/FaifoStyle.h src/widgets/FaifoStyle.cpp
+        src/widgets/FaifoButton.h src/widgets/FaifoButton.cpp
+        src/widgets/FaifoBadge.h src/widgets/FaifoBadge.cpp
+        src/widgets/FaifoTag.h src/widgets/FaifoTag.cpp
+        src/widgets/FaifoIcon.h src/widgets/FaifoIcon.cpp
+        src/widgets/FaifoTextField.h src/widgets/FaifoTextField.cpp
+        src/widgets/FaifoSelect.h src/widgets/FaifoSelect.cpp
+        src/widgets/FaifoToggle.h src/widgets/FaifoToggle.cpp
+        src/widgets/FaifoChoice.h src/widgets/FaifoChoice.cpp
+        src/widgets/FaifoFieldRow.h src/widgets/FaifoFieldRow.cpp
+        src/widgets/FaifoBanner.h src/widgets/FaifoBanner.cpp
+        src/widgets/FaifoToast.h src/widgets/FaifoToast.cpp
+        src/widgets/FaifoDialog.h src/widgets/FaifoDialog.cpp
+        src/widgets/FaifoMenuPainter.h src/widgets/FaifoMenuPainter.cpp
+        src/widgets/FaifoShadow.h
+        src/widgets/FaifoNativeOverlay.h
+        src/widgets/FaifoNavItem.h src/widgets/FaifoNavItem.cpp
+        src/widgets/FaifoSegmentedControl.h src/widgets/FaifoSegmentedControl.cpp
+        src/widgets/FaifoAnimationClock.h src/widgets/FaifoAnimationClock.cpp
+        src/widgets/FaifoSpinnerFrames.h src/widgets/FaifoSpinnerFrames.cpp
+        src/widgets/FaifoActivityIndicator.h src/widgets/FaifoActivityIndicator.cpp
+        src/widgets/FaifoEmptyState.h src/widgets/FaifoEmptyState.cpp
+        src/widgets/FaifoBarPainter.h src/widgets/FaifoBarPainter.cpp
+        src/widgets/FaifoParagraph.h
+        src/widgets/FaifoConversationRow.h src/widgets/FaifoConversationRow.cpp
+        src/widgets/FaifoComposer.h src/widgets/FaifoComposer.cpp
+        src/widgets/FaifoTranscript.h src/widgets/FaifoTranscript.cpp
+        src/widgets/FaifoActivityRow.h src/widgets/FaifoActivityRow.cpp
+        src/widgets/FaifoMarkdownView.h src/widgets/FaifoMarkdownView.cpp
+        src/widgets/FaifoMentionPicker.h src/widgets/FaifoMentionPicker.cpp
+        src/widgets/FaifoTextArea.h src/widgets/FaifoTextArea.cpp
+        src/widgets/FaifoExpandableText.h src/widgets/FaifoExpandableText.cpp
+        src/widgets/FaifoThemeCard.h src/widgets/FaifoThemeCard.cpp
+        src/widgets/FaifoUpdateCard.h src/widgets/FaifoUpdateCard.cpp
+        src/widgets/FaifoTaskBar.h src/widgets/FaifoTaskBar.cpp
+        src/widgets/FaifoDiffView.h src/widgets/FaifoDiffView.cpp
+        src/widgets/FaifoChangedFiles.h src/widgets/FaifoChangedFiles.cpp
+        src/widgets/FaifoFileRow.h src/widgets/FaifoFileRow.cpp
+        src/widgets/FaifoCommandPalette.h src/widgets/FaifoCommandPalette.cpp
+        src/widgets/FaifoChrome.h src/widgets/FaifoChrome.cpp
+        src/widgets/FaifoRouteTabs.h src/widgets/FaifoRouteTabs.cpp
+        src/widgets/FaifoTreeItem.h src/widgets/FaifoTreeItem.cpp
+        src/widgets/FaifoSidebarTree.h src/widgets/FaifoSidebarTreeDetail.h
+        src/widgets/FaifoSidebarTreeHeaders.cpp src/widgets/FaifoSidebarTeamBranch.cpp
+        src/widgets/FaifoSidebarRow.cpp
+        src/widgets/FaifoAvatar.h src/widgets/FaifoAvatar.cpp
+        src/widgets/FaifoStepSlider.h src/widgets/FaifoStepSlider.cpp
+        src/widgets/FaifoSliderPainter.h src/widgets/FaifoSliderPainter.cpp
+        src/widgets/FaifoGallery.h src/widgets/FaifoGallery.cpp
+        src/widgets/FaifoActivityGroup.h src/widgets/FaifoActivityGroup.cpp
+        src/widgets/FaifoQuestionCard.h src/widgets/FaifoQuestionCard.cpp
+        src/widgets/FaifoSuggestion.h src/widgets/FaifoSuggestion.cpp
+        src/widgets/FaifoAttachmentChip.h src/widgets/FaifoAttachmentChip.cpp
+        src/widgets/FaifoMeter.h src/widgets/FaifoMeter.cpp
+        src/widgets/FaifoPopover.h src/widgets/FaifoPopover.cpp
+        src/widgets/FaifoLightboxButton.h src/widgets/FaifoLightboxButton.cpp
+        src/widgets/FaifoLightboxThumb.h src/widgets/FaifoLightboxThumb.cpp
+        src/widgets/FaifoLightbox.h src/widgets/FaifoLightbox.cpp src/widgets/FaifoLightboxInput.cpp
+        src/widgets/FaifoPrint.h src/widgets/FaifoPrint.cpp
     )
-    add_library(KetQt::Widgets ALIAS ketqt_widgets)
-    target_include_directories(ketqt_widgets PUBLIC
+    add_library(FaifoQt::Widgets ALIAS faifoqt_widgets)
+    target_include_directories(faifoqt_widgets PUBLIC
         "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/widgets>"
-        "$<INSTALL_INTERFACE:include/KetQt>"
+        "$<INSTALL_INTERFACE:include/FaifoQt>"
     )
-    target_link_libraries(ketqt_widgets PUBLIC KetQt::Tokens KetQt::Icons Qt6::Widgets
+    target_link_libraries(faifoqt_widgets PUBLIC FaifoQt::Tokens FaifoQt::Icons Qt6::Widgets
                                             Qt6::PrintSupport)
-    set_target_properties(ketqt_widgets PROPERTIES EXPORT_NAME Widgets)
-    ketqt_warnings(ketqt_widgets)
+    set_target_properties(faifoqt_widgets PROPERTIES EXPORT_NAME Widgets)
+    faifoqt_warnings(faifoqt_widgets)
 endif()
 
-if(KETQT_BUILD_QUICK)
-    # Static QML module `Ket`. A consumer links KetQt::Quick and KetQt::QuickPlugin and adds
-    # Q_IMPORT_QML_PLUGIN(KetPlugin) once.
-    qt_add_library(ketqt_quick STATIC)
-    qt_add_qml_module(ketqt_quick
-        URI Ket
+if(FAIFOQT_BUILD_QUICK)
+    # Static QML module `Faifo`. A consumer links FaifoQt::Quick and FaifoQt::QuickPlugin and adds
+    # Q_IMPORT_QML_PLUGIN(FaifoPlugin) once.
+    qt_add_library(faifoqt_quick STATIC)
+    qt_add_qml_module(faifoqt_quick
+        URI Faifo
         VERSION 1.0
-        PLUGIN_TARGET ketqt_quickplugin
-        OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/qml/Ket
-        CLASS_NAME KetPlugin
-        SOURCES src/quick/KetTheme.h src/quick/KetTheme.cpp src/quick/KetThemeDetail.h src/quick/KetThemeSurfaces.cpp src/quick/KetThemeControls.cpp src/quick/KetThemeChat.cpp src/quick/KetThemeLightbox.cpp src/quick/KetThemeSidebar.cpp
-                src/quick/KetThemeText.cpp src/quick/KetMentionTokensItem.h src/quick/KetMentionTokensItem.cpp
-        QML_FILES src/quick/qml/KetButton.qml src/quick/qml/KetIconButton.qml
-                  src/quick/qml/KetBadge.qml src/quick/qml/KetTag.qml src/quick/qml/KetIcon.qml
-                  src/quick/qml/KetTextField.qml src/quick/qml/KetSelect.qml
-                  src/quick/qml/KetToggleIndicator.qml src/quick/qml/KetCheckbox.qml
-                  src/quick/qml/KetRadio.qml src/quick/qml/KetChoice.qml
-                  src/quick/qml/KetFieldRow.qml src/quick/qml/KetShadow.qml
-                  src/quick/qml/KetBanner.qml src/quick/qml/KetToast.qml
-                  src/quick/qml/KetDialog.qml src/quick/qml/KetMenu.qml
-                  src/quick/qml/KetMenuItem.qml src/quick/qml/KetMenuSeparator.qml
-                  src/quick/qml/KetMenuSection.qml
-                  src/quick/qml/KetToolTip.qml src/quick/qml/KetNavItem.qml
-                  src/quick/qml/KetKbd.qml src/quick/qml/KetSegmentedControl.qml
-                  src/quick/qml/KetTabBar.qml src/quick/qml/KetTabButton.qml
-                  src/quick/qml/KetProgressBar.qml src/quick/qml/KetActivityIndicator.qml
-                  src/quick/qml/KetEmptyState.qml src/quick/qml/KetConversationRow.qml
-                  src/quick/qml/KetComposer.qml src/quick/qml/KetReadingText.qml
-                  src/quick/qml/KetUserMessage.qml src/quick/qml/KetAssistantMessage.qml
-                  src/quick/qml/KetDayDivider.qml src/quick/qml/KetActivityRow.qml
-                  src/quick/qml/KetMarkdownText.qml src/quick/qml/KetCodeBlock.qml
-                  src/quick/qml/KetMarkdown.qml src/quick/qml/KetMentionPicker.qml
-                  src/quick/qml/KetUsageRing.qml
-                  src/quick/qml/KetTextArea.qml src/quick/qml/KetExpandableText.qml
-                  src/quick/qml/KetCommandPalette.qml
-                  src/quick/qml/KetCommandResult.qml
-                  src/quick/qml/KetFileRow.qml
-                  src/quick/qml/KetChangedFiles.qml
-                  src/quick/qml/KetDiffView.qml
-                  src/quick/qml/KetTaskRow.qml
-                  src/quick/qml/KetTaskBar.qml
-                  src/quick/qml/KetUpdateCard.qml
-                  src/quick/qml/KetUpdatePill.qml
-                  src/quick/qml/KetThemeCard.qml
-                  src/quick/qml/KetAccentSwatch.qml
-                  src/quick/qml/KetPaneHeader.qml
-                  src/quick/qml/KetBreadcrumb.qml
-                  src/quick/qml/KetStatusBar.qml
-                  src/quick/qml/KetStatusItem.qml
-                  src/quick/qml/KetRouteTabs.qml
-                  src/quick/qml/KetGroupHeader.qml
-                  src/quick/qml/KetTreeItem.qml
-                  src/quick/qml/KetSidebarRepositoryHeader.qml
-                  src/quick/qml/KetSidebarTeamBranch.qml
-                  src/quick/qml/KetSidebarSectionLabel.qml
-                  src/quick/qml/KetSidebarRow.qml
-                  src/quick/qml/KetSidebarTreeGuide.qml
-                  src/quick/qml/KetAvatar.qml
-                  src/quick/qml/KetStepSlider.qml
-                  src/quick/qml/KetSlider.qml
-                  src/quick/qml/KetGallery.qml
-                  src/quick/qml/KetActivityGroup.qml
-                  src/quick/qml/KetQuestionCard.qml
-                  src/quick/qml/KetSuggestion.qml
-                  src/quick/qml/KetAttachmentChip.qml
-                  src/quick/qml/KetMeter.qml
-                  src/quick/qml/KetPopoverDivider.qml
-                  src/quick/qml/KetPopoverText.qml
-                  src/quick/qml/KetPopover.qml
-                  src/quick/qml/KetLightboxButton.qml
-                  src/quick/qml/KetLightboxThumb.qml
-                  src/quick/qml/KetLightbox.qml
+        PLUGIN_TARGET faifoqt_quickplugin
+        OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/qml/Faifo
+        CLASS_NAME FaifoPlugin
+        SOURCES src/quick/FaifoTheme.h src/quick/FaifoTheme.cpp src/quick/FaifoThemeDetail.h src/quick/FaifoThemeSurfaces.cpp src/quick/FaifoThemeControls.cpp src/quick/FaifoThemeChat.cpp src/quick/FaifoThemeLightbox.cpp src/quick/FaifoThemeSidebar.cpp
+                src/quick/FaifoThemeText.cpp src/quick/FaifoMentionTokensItem.h src/quick/FaifoMentionTokensItem.cpp
+        QML_FILES src/quick/qml/FaifoButton.qml src/quick/qml/FaifoIconButton.qml
+                  src/quick/qml/FaifoBadge.qml src/quick/qml/FaifoTag.qml src/quick/qml/FaifoIcon.qml
+                  src/quick/qml/FaifoTextField.qml src/quick/qml/FaifoSelect.qml
+                  src/quick/qml/FaifoToggleIndicator.qml src/quick/qml/FaifoCheckbox.qml
+                  src/quick/qml/FaifoRadio.qml src/quick/qml/FaifoChoice.qml
+                  src/quick/qml/FaifoFieldRow.qml src/quick/qml/FaifoShadow.qml
+                  src/quick/qml/FaifoBanner.qml src/quick/qml/FaifoToast.qml
+                  src/quick/qml/FaifoDialog.qml src/quick/qml/FaifoMenu.qml
+                  src/quick/qml/FaifoMenuItem.qml src/quick/qml/FaifoMenuSeparator.qml
+                  src/quick/qml/FaifoMenuSection.qml
+                  src/quick/qml/FaifoToolTip.qml src/quick/qml/FaifoNavItem.qml
+                  src/quick/qml/FaifoKbd.qml src/quick/qml/FaifoSegmentedControl.qml
+                  src/quick/qml/FaifoTabBar.qml src/quick/qml/FaifoTabButton.qml
+                  src/quick/qml/FaifoProgressBar.qml src/quick/qml/FaifoActivityIndicator.qml
+                  src/quick/qml/FaifoEmptyState.qml src/quick/qml/FaifoConversationRow.qml
+                  src/quick/qml/FaifoComposer.qml src/quick/qml/FaifoReadingText.qml
+                  src/quick/qml/FaifoUserMessage.qml src/quick/qml/FaifoAssistantMessage.qml
+                  src/quick/qml/FaifoDayDivider.qml src/quick/qml/FaifoActivityRow.qml
+                  src/quick/qml/FaifoMarkdownText.qml src/quick/qml/FaifoCodeBlock.qml
+                  src/quick/qml/FaifoMarkdown.qml src/quick/qml/FaifoMentionPicker.qml
+                  src/quick/qml/FaifoUsageRing.qml
+                  src/quick/qml/FaifoTextArea.qml src/quick/qml/FaifoExpandableText.qml
+                  src/quick/qml/FaifoCommandPalette.qml
+                  src/quick/qml/FaifoCommandResult.qml
+                  src/quick/qml/FaifoFileRow.qml
+                  src/quick/qml/FaifoChangedFiles.qml
+                  src/quick/qml/FaifoDiffView.qml
+                  src/quick/qml/FaifoTaskRow.qml
+                  src/quick/qml/FaifoTaskBar.qml
+                  src/quick/qml/FaifoUpdateCard.qml
+                  src/quick/qml/FaifoUpdatePill.qml
+                  src/quick/qml/FaifoThemeCard.qml
+                  src/quick/qml/FaifoAccentSwatch.qml
+                  src/quick/qml/FaifoPaneHeader.qml
+                  src/quick/qml/FaifoBreadcrumb.qml
+                  src/quick/qml/FaifoStatusBar.qml
+                  src/quick/qml/FaifoStatusItem.qml
+                  src/quick/qml/FaifoRouteTabs.qml
+                  src/quick/qml/FaifoGroupHeader.qml
+                  src/quick/qml/FaifoTreeItem.qml
+                  src/quick/qml/FaifoSidebarRepositoryHeader.qml
+                  src/quick/qml/FaifoSidebarTeamBranch.qml
+                  src/quick/qml/FaifoSidebarSectionLabel.qml
+                  src/quick/qml/FaifoSidebarRow.qml
+                  src/quick/qml/FaifoSidebarTreeGuide.qml
+                  src/quick/qml/FaifoAvatar.qml
+                  src/quick/qml/FaifoStepSlider.qml
+                  src/quick/qml/FaifoSlider.qml
+                  src/quick/qml/FaifoGallery.qml
+                  src/quick/qml/FaifoActivityGroup.qml
+                  src/quick/qml/FaifoQuestionCard.qml
+                  src/quick/qml/FaifoSuggestion.qml
+                  src/quick/qml/FaifoAttachmentChip.qml
+                  src/quick/qml/FaifoMeter.qml
+                  src/quick/qml/FaifoPopoverDivider.qml
+                  src/quick/qml/FaifoPopoverText.qml
+                  src/quick/qml/FaifoPopover.qml
+                  src/quick/qml/FaifoLightboxButton.qml
+                  src/quick/qml/FaifoLightboxThumb.qml
+                  src/quick/qml/FaifoLightbox.qml
         RESOURCE_PREFIX /qt/qml
     )
-    foreach(file KetButton KetIconButton KetBadge KetTag KetIcon KetTextField KetSelect
-                 KetToggleIndicator KetCheckbox KetRadio KetChoice KetFieldRow KetShadow
-                 KetBanner KetToast KetDialog KetMenu KetMenuItem KetMenuSeparator KetMenuSection KetToolTip
-                 KetNavItem KetKbd KetSegmentedControl KetTabBar KetTabButton KetProgressBar
-                 KetActivityIndicator KetEmptyState KetConversationRow KetComposer
-                 KetReadingText KetUserMessage KetAssistantMessage KetDayDivider KetActivityRow
-                 KetMarkdownText KetCodeBlock KetMarkdown KetMentionPicker KetUsageRing KetCommandPalette KetCommandResult KetFileRow KetChangedFiles KetDiffView KetTaskRow KetTaskBar KetUpdateCard KetUpdatePill KetThemeCard KetAccentSwatch KetPaneHeader KetBreadcrumb KetStatusBar KetStatusItem KetRouteTabs KetGroupHeader KetTreeItem KetSidebarRepositoryHeader KetSidebarTeamBranch KetSidebarSectionLabel KetSidebarRow KetSidebarTreeGuide KetAvatar KetStepSlider KetSlider KetGallery KetActivityGroup KetQuestionCard KetSuggestion KetAttachmentChip KetMeter KetPopoverDivider KetPopoverText KetPopover KetLightboxButton KetLightboxThumb KetLightbox)
+    foreach(file FaifoButton FaifoIconButton FaifoBadge FaifoTag FaifoIcon FaifoTextField FaifoSelect
+                 FaifoToggleIndicator FaifoCheckbox FaifoRadio FaifoChoice FaifoFieldRow FaifoShadow
+                 FaifoBanner FaifoToast FaifoDialog FaifoMenu FaifoMenuItem FaifoMenuSeparator FaifoMenuSection FaifoToolTip
+                 FaifoNavItem FaifoKbd FaifoSegmentedControl FaifoTabBar FaifoTabButton FaifoProgressBar
+                 FaifoActivityIndicator FaifoEmptyState FaifoConversationRow FaifoComposer
+                 FaifoReadingText FaifoUserMessage FaifoAssistantMessage FaifoDayDivider FaifoActivityRow
+                 FaifoMarkdownText FaifoCodeBlock FaifoMarkdown FaifoMentionPicker FaifoUsageRing FaifoCommandPalette FaifoCommandResult FaifoFileRow FaifoChangedFiles FaifoDiffView FaifoTaskRow FaifoTaskBar FaifoUpdateCard FaifoUpdatePill FaifoThemeCard FaifoAccentSwatch FaifoPaneHeader FaifoBreadcrumb FaifoStatusBar FaifoStatusItem FaifoRouteTabs FaifoGroupHeader FaifoTreeItem FaifoSidebarRepositoryHeader FaifoSidebarTeamBranch FaifoSidebarSectionLabel FaifoSidebarRow FaifoSidebarTreeGuide FaifoAvatar FaifoStepSlider FaifoSlider FaifoGallery FaifoActivityGroup FaifoQuestionCard FaifoSuggestion FaifoAttachmentChip FaifoMeter FaifoPopoverDivider FaifoPopoverText FaifoPopover FaifoLightboxButton FaifoLightboxThumb FaifoLightbox)
         set_source_files_properties(src/quick/qml/${file}.qml PROPERTIES QT_RESOURCE_ALIAS ${file}.qml)
     endforeach()
-    add_library(KetQt::Quick ALIAS ketqt_quick)
-    add_library(KetQt::QuickPlugin ALIAS ketqt_quickplugin)
-    target_include_directories(ketqt_quick PUBLIC
+    add_library(FaifoQt::Quick ALIAS faifoqt_quick)
+    add_library(FaifoQt::QuickPlugin ALIAS faifoqt_quickplugin)
+    target_include_directories(faifoqt_quick PUBLIC
         "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/quick>"
     )
-    target_link_libraries(ketqt_quick PUBLIC KetQt::Tokens KetQt::Icons Qt6::Qml Qt6::Quick Qt6::QuickControls2)
-    ketqt_warnings(ketqt_quick)
+    target_link_libraries(faifoqt_quick PUBLIC FaifoQt::Tokens FaifoQt::Icons Qt6::Qml Qt6::Quick Qt6::QuickControls2)
+    faifoqt_warnings(faifoqt_quick)
 endif()
 
-if(KETQT_BUILD_TESTS)
+if(FAIFOQT_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()
 
-if(KETQT_BUILD_EXAMPLES AND KETQT_BUILD_WIDGETS AND KETQT_BUILD_QUICK)
+if(FAIFOQT_BUILD_EXAMPLES AND FAIFOQT_BUILD_WIDGETS AND FAIFOQT_BUILD_QUICK)
     add_subdirectory(examples/kitchensink)
 endif()
 
-if(KETQT_INSTALL)
+if(FAIFOQT_INSTALL)
     # Install Tokens and Widgets as a CMake package. The static QML module is consumed with
-    # add_subdirectory for now (docs/architecture.md, "Consuming KetQt").
+    # add_subdirectory for now (docs/architecture.md, "Consuming FaifoQt").
     include(GNUInstallDirs)
     include(CMakePackageConfigHelpers)
-    set(ketqt_install_targets ketqt_tokens ketqt_icons)
-    if(KETQT_BUILD_WIDGETS)
-        list(APPEND ketqt_install_targets ketqt_widgets)
+    set(faifoqt_install_targets faifoqt_tokens faifoqt_icons)
+    if(FAIFOQT_BUILD_WIDGETS)
+        list(APPEND faifoqt_install_targets faifoqt_widgets)
     endif()
-    install(TARGETS ${ketqt_install_targets} EXPORT KetQtTargets
+    install(TARGETS ${faifoqt_install_targets} EXPORT FaifoQtTargets
         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-        INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/KetQt
+        INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/FaifoQt
     )
-    install(FILES src/tokens/KetTokens.h src/tokens/KetAppearance.h src/tokens/KetRecipes.h
-                  src/tokens/KetProfile.h src/tokens/KetConversationRecipes.h
-                  src/tokens/KetSidebarTreeProfile.h src/tokens/KetSidebarTreeRecipes.h
-                  src/tokens/KetRichRecipes.h src/tokens/KetMarkdown.h src/tokens/KetSyntax.h
-                  src/tokens/KetSurfaceRecipes.h
-                  src/tokens/KetControlRecipes.h
-                  src/tokens/KetChatRecipes.h
-                  src/tokens/KetLightboxRecipes.h
-                  src/icons/KetIcons.h
-        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/KetQt)
-    if(KETQT_BUILD_WIDGETS)
-        install(FILES src/widgets/KetStyle.h src/widgets/KetButton.h src/widgets/KetBadge.h
-                      src/widgets/KetTag.h src/widgets/KetIcon.h src/widgets/KetTextField.h
-                      src/widgets/KetSelect.h src/widgets/KetToggle.h src/widgets/KetChoice.h
-                      src/widgets/KetFieldRow.h src/widgets/KetBanner.h src/widgets/KetToast.h
-                      src/widgets/KetDialog.h src/widgets/KetNavItem.h
-                      src/widgets/KetSegmentedControl.h src/widgets/KetActivityIndicator.h
-                      src/widgets/KetAnimationClock.h
-                      src/widgets/KetEmptyState.h src/widgets/KetConversationRow.h
-                      src/widgets/KetComposer.h src/widgets/KetTranscript.h
-                      src/widgets/KetActivityRow.h src/widgets/KetMarkdownView.h
-                      src/widgets/KetMentionPicker.h
-                      src/widgets/KetThemeCard.h
-                      src/widgets/KetUpdateCard.h
-                      src/widgets/KetTaskBar.h
-                      src/widgets/KetDiffView.h
-                      src/widgets/KetChangedFiles.h
-                      src/widgets/KetFileRow.h
-                      src/widgets/KetCommandPalette.h
-                      src/widgets/KetChrome.h
-                      src/widgets/KetRouteTabs.h
-                      src/widgets/KetTreeItem.h src/widgets/KetSidebarTree.h
-                      src/widgets/KetAvatar.h
-                      src/widgets/KetStepSlider.h
-                      src/widgets/KetGallery.h
-                      src/widgets/KetActivityGroup.h
-                      src/widgets/KetQuestionCard.h
-                      src/widgets/KetSuggestion.h
-                      src/widgets/KetAttachmentChip.h
-                      src/widgets/KetMeter.h
-                      src/widgets/KetPopover.h
-                      src/widgets/KetLightboxButton.h
-                      src/widgets/KetLightboxThumb.h
-                      src/widgets/KetLightbox.h
-                      src/widgets/KetPrint.h
-            DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/KetQt)
+    install(FILES src/tokens/FaifoTokens.h src/tokens/FaifoAppearance.h src/tokens/FaifoRecipes.h
+                  src/tokens/FaifoProfile.h src/tokens/FaifoConversationRecipes.h
+                  src/tokens/FaifoSidebarTreeProfile.h src/tokens/FaifoSidebarTreeRecipes.h
+                  src/tokens/FaifoRichRecipes.h src/tokens/FaifoMarkdown.h src/tokens/FaifoSyntax.h
+                  src/tokens/FaifoSurfaceRecipes.h
+                  src/tokens/FaifoControlRecipes.h
+                  src/tokens/FaifoChatRecipes.h
+                  src/tokens/FaifoLightboxRecipes.h
+                  src/icons/FaifoIcons.h
+        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/FaifoQt)
+    if(FAIFOQT_BUILD_WIDGETS)
+        install(FILES src/widgets/FaifoStyle.h src/widgets/FaifoButton.h src/widgets/FaifoBadge.h
+                      src/widgets/FaifoTag.h src/widgets/FaifoIcon.h src/widgets/FaifoTextField.h
+                      src/widgets/FaifoSelect.h src/widgets/FaifoToggle.h src/widgets/FaifoChoice.h
+                      src/widgets/FaifoFieldRow.h src/widgets/FaifoBanner.h src/widgets/FaifoToast.h
+                      src/widgets/FaifoDialog.h src/widgets/FaifoNavItem.h
+                      src/widgets/FaifoSegmentedControl.h src/widgets/FaifoActivityIndicator.h
+                      src/widgets/FaifoAnimationClock.h
+                      src/widgets/FaifoEmptyState.h src/widgets/FaifoConversationRow.h
+                      src/widgets/FaifoComposer.h src/widgets/FaifoTranscript.h
+                      src/widgets/FaifoActivityRow.h src/widgets/FaifoMarkdownView.h
+                      src/widgets/FaifoMentionPicker.h
+                      src/widgets/FaifoThemeCard.h
+                      src/widgets/FaifoUpdateCard.h
+                      src/widgets/FaifoTaskBar.h
+                      src/widgets/FaifoDiffView.h
+                      src/widgets/FaifoChangedFiles.h
+                      src/widgets/FaifoFileRow.h
+                      src/widgets/FaifoCommandPalette.h
+                      src/widgets/FaifoChrome.h
+                      src/widgets/FaifoRouteTabs.h
+                      src/widgets/FaifoTreeItem.h src/widgets/FaifoSidebarTree.h
+                      src/widgets/FaifoAvatar.h
+                      src/widgets/FaifoStepSlider.h
+                      src/widgets/FaifoGallery.h
+                      src/widgets/FaifoActivityGroup.h
+                      src/widgets/FaifoQuestionCard.h
+                      src/widgets/FaifoSuggestion.h
+                      src/widgets/FaifoAttachmentChip.h
+                      src/widgets/FaifoMeter.h
+                      src/widgets/FaifoPopover.h
+                      src/widgets/FaifoLightboxButton.h
+                      src/widgets/FaifoLightboxThumb.h
+                      src/widgets/FaifoLightbox.h
+                      src/widgets/FaifoPrint.h
+            DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/FaifoQt)
     endif()
-    install(EXPORT KetQtTargets NAMESPACE KetQt:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/KetQt)
-    configure_package_config_file(cmake/KetQtConfig.cmake.in
-        "${CMAKE_CURRENT_BINARY_DIR}/KetQtConfig.cmake"
-        INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/KetQt)
-    write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/KetQtConfigVersion.cmake"
+    install(EXPORT FaifoQtTargets NAMESPACE FaifoQt:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/FaifoQt)
+    configure_package_config_file(cmake/FaifoQtConfig.cmake.in
+        "${CMAKE_CURRENT_BINARY_DIR}/FaifoQtConfig.cmake"
+        INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/FaifoQt)
+    write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/FaifoQtConfigVersion.cmake"
         COMPATIBILITY SameMinorVersion)
-    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/KetQtConfig.cmake"
-        "${CMAKE_CURRENT_BINARY_DIR}/KetQtConfigVersion.cmake"
-        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/KetQt)
-    install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/KetQt)
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/FaifoQtConfig.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}/FaifoQtConfigVersion.cmake"
+        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/FaifoQt)
+    install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt)
     install(FILES third_party/ket-design-system/LICENSE
-        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/KetQt RENAME LICENSE.ket-design-system)
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME LICENSE.ket-design-system)
     install(FILES third_party/ket-symbol/NOTICE
-        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/KetQt RENAME NOTICE.ket-symbol)
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME NOTICE.ket-symbol)
     install(FILES third_party/ket-symbol/LICENSES/CC-BY-4.0.txt
-        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/KetQt RENAME LICENSE.ket-symbol)
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME LICENSE.ket-symbol)
 endif()

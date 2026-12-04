@@ -2,9 +2,9 @@
 """Generate Qt token tables from the pinned Két Design System tokens.css.
 
 Reads third_party/ket-design-system/tokens.css and writes:
-  tokens/ket-tokens.json                  resolved light and dark values (review artefact)
-  src/tokens/generated/KetTokenTable.inc  the C++ table KetQt::Tokens compiles in
-  src/tokens/generated/KetTokenSource.inc the source label, as a string literal
+  tokens/faifo-tokens.json                  resolved light and dark values (review artefact)
+  src/tokens/generated/FaifoTokenTable.inc  the C++ table FaifoQt::Tokens compiles in
+  src/tokens/generated/FaifoTokenSource.inc the source label, as a string literal
 
 Only desktop values are taken: the base `:root` block and the plain
 `[data-kv-design-system]` block of the `ket.theme` layer. Media queries, density
@@ -22,9 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "third_party/ket-design-system/tokens.css"
 SOURCE_INFO = ROOT / "third_party/ket-design-system/SOURCE.json"
-JSON_OUT = ROOT / "tokens/ket-tokens.json"
-INC_OUT = ROOT / "src/tokens/generated/KetTokenTable.inc"
-SOURCE_OUT = ROOT / "src/tokens/generated/KetTokenSource.inc"
+JSON_OUT = ROOT / "tokens/faifo-tokens.json"
+INC_OUT = ROOT / "src/tokens/generated/FaifoTokenTable.inc"
+SOURCE_OUT = ROOT / "src/tokens/generated/FaifoTokenSource.inc"
 ROOT_PX = 16.0
 THEMES = ("light", "dark")
 NAMED_COLORS = {"transparent": "#00000000", "white": "#ffffff", "black": "#000000"}

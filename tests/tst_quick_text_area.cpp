@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
-// KetTextArea, its drawn `@agent/` mentions and KetExpandableText in Qt Quick, against the
-// recipes ket::TextArea and ket::ExpandableText draw.
-#include "KetAppearance.h"
-#include "KetTextRecipes.h"
+// FaifoTextArea, its drawn `@agent/` mentions and FaifoExpandableText in Qt Quick, against the
+// recipes faifo::TextArea and faifo::ExpandableText draw.
+#include "FaifoAppearance.h"
+#include "FaifoTextRecipes.h"
 
 #include <QClipboard>
 #include <QGuiApplication>
@@ -21,9 +21,9 @@
 #include <cmath>
 #include <memory>
 
-Q_IMPORT_QML_PLUGIN(KetPlugin)
+Q_IMPORT_QML_PLUGIN(FaifoPlugin)
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 
@@ -42,7 +42,7 @@ QColor drawnColor(QQuickItem* input, int position) {
 
 const QByteArray kAreaWindow = QByteArrayLiteral(R"(
 import QtQuick
-import Ket
+import Faifo
 Item {
     width: 480; height: 600
     property alias area: area
@@ -55,25 +55,25 @@ Item {
     Shortcut { id: hostShortcut; sequence: "Ctrl+Return"; onActivated: shortcuts++ }
     Column {
         width: parent.width
-        KetTextArea {
+        FaifoTextArea {
             id: area; width: parent.width; focus: true
             Accessible.name: "Context"
             onMentionQuery: q => query = q
             onMentionClosed: closed++
         }
-        KetTextField { id: next; width: parent.width }
+        FaifoTextField { id: next; width: parent.width }
     }
 }
 )");
 
 const QByteArray kTextWindow = QByteArrayLiteral(R"(
 import QtQuick
-import Ket
+import Faifo
 Item {
     width: 360; height: 600
     property alias text: text
     property string activated
-    KetExpandableText {
+    FaifoExpandableText {
         id: text; width: parent.width
         mentionTitles: ({ "2035": "Refine navigation" })
         onMentionActivated: number => activated = number
@@ -221,7 +221,7 @@ class QuickTextAreaTest final : public QObject {
         QVERIFY(tokens->property("numbers").toStringList().isEmpty());
     }
 
-    // As ket::TextArea: the picker closes when the field loses the focus.
+    // As faifo::TextArea: the picker closes when the field loses the focus.
     void thePickerClosesWhenTheFieldLosesFocus() {
         QVERIFY(open(kAreaWindow));
         type(QStringLiteral("Ask @agent/4"));

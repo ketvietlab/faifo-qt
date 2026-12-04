@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
 import QtQuick.Controls.Basic as Basic
-import Ket
+import Faifo
 
 // Surfaces; `mode` is "palette", "explorer", "changes", "tasks", "updates" or "appearance"
 // and is set before loading. SurfacePages.cpp draws the Widgets twin.
@@ -22,17 +22,17 @@ Item {
     readonly property string sampleDiff: "diff --git a/src/NavigationRail.qml b/src/NavigationRail.qml\n"
         + "--- a/src/NavigationRail.qml\n+++ b/src/NavigationRail.qml\n"
         + "@@ -12,6 +12,7 @@ Item {\n     id: rail\n     property bool compact: false\n"
-        + "-    width: compact ? 48 : 220\n+    width: compact ? KetTheme.px(48) : KetTheme.px(220)\n"
+        + "-    width: compact ? 48 : 220\n+    width: compact ? FaifoTheme.px(48) : FaifoTheme.px(220)\n"
         + "+    clip: true\n \n     Column {\n         spacing: 4\n"
         + "@@ -40,3 +41,3 @@ Item {\n-        color: \"#f4f4f5\"\n"
-        + "+        color: KetTheme.t.sidebarBg\n     }\n"
+        + "+        color: FaifoTheme.t.sidebarBg\n     }\n"
 
     Component {
         id: palette
         Item {
             id: stage
-            implicitWidth: KetTheme.px(720, KetTheme.zoom)
-            implicitHeight: KetTheme.px(460, KetTheme.zoom)
+            implicitWidth: FaifoTheme.px(720, FaifoTheme.zoom)
+            implicitHeight: FaifoTheme.px(460, FaifoTheme.zoom)
             clip: true
 
             Rectangle {
@@ -40,7 +40,7 @@ Item {
                 color: spotlight.recipe.backdrop
             }
 
-            KetCommandPalette {
+            FaifoCommandPalette {
                 id: spotlight
                 parent: stage
                 modal: false
@@ -68,7 +68,7 @@ Item {
     Component {
         id: explorer
         Column {
-            width: KetTheme.px(280, KetTheme.zoom)
+            width: FaifoTheme.px(280, FaifoTheme.zoom)
             Repeater {
                 model: [
                     { name: "src", folder: true, depth: 0, status: "", open: true },
@@ -79,7 +79,7 @@ Item {
                     { name: "assets", folder: true, depth: 1, status: "", open: false },
                     { name: "README.md", folder: false, depth: 0, status: "" }
                 ]
-                KetFileRow {
+                FaifoFileRow {
                     required property var modelData
                     width: parent.width
                     text: modelData.name
@@ -96,9 +96,9 @@ Item {
     Component {
         id: changes
         Column {
-            width: KetTheme.px(560, KetTheme.zoom)
-            spacing: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
-            KetChangedFiles {
+            width: FaifoTheme.px(560, FaifoTheme.zoom)
+            spacing: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
+            FaifoChangedFiles {
                 width: parent.width
                 files: [
                     { name: "NavigationRail.qml", path: "src/components", added: 2, removed: 2 },
@@ -106,9 +106,9 @@ Item {
                     { name: "README.md", path: "", added: 3, removed: 1 }
                 ]
                 note: "Not committed"
-                footer: KetButton { text: "Review changes" }
+                footer: FaifoButton { text: "Review changes" }
             }
-            KetDiffView {
+            FaifoDiffView {
                 id: diff
                 width: parent.width
                 lines: parseUnified(page.sampleDiff)
@@ -118,21 +118,21 @@ Item {
 
     Component {
         id: tasks
-        KetTaskBar {
+        FaifoTaskBar {
             id: bar
-            width: KetTheme.px(560, KetTheme.zoom)
+            width: FaifoTheme.px(560, FaifoTheme.zoom)
             tasks: [
                 { title: "npm run dev", meta: "localhost:5173 · 2m 14s", current: true,
-                  status: KetTheme.TaskStatus.Running },
+                  status: FaifoTheme.TaskStatus.Running },
                 { title: "Review the diff", meta: "Completed in 48s", kindIcon: "bot",
-                  status: KetTheme.TaskStatus.Completed },
+                  status: FaifoTheme.TaskStatus.Completed },
                 { title: "ctest --test-dir build", meta: "2 tests failed",
-                  status: KetTheme.TaskStatus.Failed }
+                  status: FaifoTheme.TaskStatus.Failed }
             ]
             onStopRequested: index => {
                 const next = tasks.slice()
                 next[index] = Object.assign({}, next[index],
-                                            { status: KetTheme.TaskStatus.Stopped })
+                                            { status: FaifoTheme.TaskStatus.Stopped })
                 tasks = next
             }
             onDismissRequested: index => tasks = tasks.filter((task, i) => i !== index)
@@ -142,30 +142,30 @@ Item {
     Component {
         id: updates
         Column {
-            width: KetTheme.px(520, KetTheme.zoom)
-            spacing: KetTheme.px(KetTheme.t.space3, KetTheme.zoom)
-            KetUpdateCard {
+            width: FaifoTheme.px(520, FaifoTheme.zoom)
+            spacing: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom)
+            FaifoUpdateCard {
                 width: parent.width
                 title: "KetPlus 1.8.0"
-                badges: KetBadge { text: "Stable"; tone: KetTheme.BadgeTone.Accent }
+                badges: FaifoBadge { text: "Stable"; tone: FaifoTheme.BadgeTone.Accent }
                 detail: "Downloading · 42 MB of 96 MB"
                 progress: 44
             }
-            KetUpdateCard {
+            FaifoUpdateCard {
                 width: parent.width
                 title: "KetPlus 1.8.0"
                 ready: true
-                badges: KetBadge { text: "Ready"; tone: KetTheme.BadgeTone.Success }
+                badges: FaifoBadge { text: "Ready"; tone: FaifoTheme.BadgeTone.Success }
                 detail: "Restart to finish installing."
                 notes: ["Command palette searches conversations",
                         "Background tasks keep running after a restart"]
                 actions: [
-                    KetButton { text: "Restart now"; variant: KetTheme.ButtonVariant.Primary },
-                    KetButton { text: "Later"; variant: KetTheme.ButtonVariant.Ghost }
+                    FaifoButton { text: "Restart now"; variant: FaifoTheme.ButtonVariant.Primary },
+                    FaifoButton { text: "Later"; variant: FaifoTheme.ButtonVariant.Ghost }
                 ]
             }
-            KetUpdatePill {
-                width: KetTheme.px(240, KetTheme.zoom)
+            FaifoUpdatePill {
+                width: FaifoTheme.px(240, FaifoTheme.zoom)
                 text: "Update available"
                 detail: "KetPlus 1.8.0"
             }
@@ -175,19 +175,19 @@ Item {
     Component {
         id: appearance
         Column {
-            width: KetTheme.px(520, KetTheme.zoom)
-            spacing: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
+            width: FaifoTheme.px(520, FaifoTheme.zoom)
+            spacing: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
             Basic.ButtonGroup { id: themes }
             Row {
                 width: parent.width
-                spacing: KetTheme.px(KetTheme.t.space3, KetTheme.zoom)
-                KetThemeCard {
+                spacing: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom)
+                FaifoThemeCard {
                     width: (parent.width - parent.spacing) / 2
                     text: "Light"
                     checked: true
                     Basic.ButtonGroup.group: themes
                 }
-                KetThemeCard {
+                FaifoThemeCard {
                     width: (parent.width - parent.spacing) / 2
                     text: "Dark"
                     previewDark: true
@@ -195,14 +195,14 @@ Item {
                 }
             }
             Row {
-                spacing: KetTheme.px(KetTheme.t.space25, KetTheme.zoom)
-                KetAccentSwatch {}
+                spacing: FaifoTheme.px(FaifoTheme.t.space25, FaifoTheme.zoom)
+                FaifoAccentSwatch {}
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Indigo"
-                    color: KetTheme.t.textMain
-                    font.family: KetTheme.fontFamily
-                    font.pixelSize: KetTheme.px(KetTheme.t.textMd, KetTheme.zoom)
+                    color: FaifoTheme.t.textMain
+                    font.family: FaifoTheme.fontFamily
+                    font.pixelSize: FaifoTheme.px(FaifoTheme.t.textMd, FaifoTheme.zoom)
                     font.weight: Font.DemiBold
                 }
             }

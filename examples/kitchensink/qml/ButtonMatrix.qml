@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
 import QtQuick.Layouts
-import Ket
+import Faifo
 
-// KetButton in every variant and pinned state; ComponentPages.cpp draws the Widgets twin.
+// FaifoButton in every variant and pinned state; ComponentPages.cpp draws the Widgets twin.
 GridLayout {
     id: matrix
 
@@ -16,16 +16,16 @@ GridLayout {
         { label: "Disabled", state: { enabled: false } }
     ]
     readonly property var variants: [
-        { label: "Primary", value: KetTheme.ButtonVariant.Primary },
-        { label: "Secondary", value: KetTheme.ButtonVariant.Secondary },
-        { label: "Ghost", value: KetTheme.ButtonVariant.Ghost },
-        { label: "Danger", value: KetTheme.ButtonVariant.Danger },
-        { label: "Ghost danger", value: KetTheme.ButtonVariant.GhostDanger }
+        { label: "Primary", value: FaifoTheme.ButtonVariant.Primary },
+        { label: "Secondary", value: FaifoTheme.ButtonVariant.Secondary },
+        { label: "Ghost", value: FaifoTheme.ButtonVariant.Ghost },
+        { label: "Danger", value: FaifoTheme.ButtonVariant.Danger },
+        { label: "Ghost danger", value: FaifoTheme.ButtonVariant.GhostDanger }
     ]
 
     columns: states.length + 1
-    rowSpacing: KetTheme.px(KetTheme.t.space3, KetTheme.zoom)
-    columnSpacing: KetTheme.px(KetTheme.t.space3, KetTheme.zoom)
+    rowSpacing: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom)
+    columnSpacing: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom)
 
     Item { implicitWidth: 1; implicitHeight: 1 }
     Repeater {
@@ -46,7 +46,7 @@ GridLayout {
 
     Repeater {
         model: matrix.variants.length * matrix.states.length
-        delegate: KetButton {
+        delegate: FaifoButton {
             required property int index
             readonly property var variantEntry: matrix.variants[Math.floor(index / matrix.states.length)]
             readonly property var stateEntry: matrix.states[index % matrix.states.length]
@@ -54,16 +54,16 @@ GridLayout {
             Layout.column: index % matrix.states.length + 1
             text: variantEntry.label
             variant: variantEntry.value
-            controlSize: matrix.small ? KetTheme.ControlSize.Small : KetTheme.ControlSize.Medium
+            controlSize: matrix.small ? FaifoTheme.ControlSize.Small : FaifoTheme.ControlSize.Medium
             previewState: stateEntry.state
             enabled: stateEntry.state.enabled !== false
         }
     }
 
     component Caption: Text {
-        color: KetTheme.t.textMuted
-        font.family: KetTheme.fontFamily
-        font.pixelSize: KetTheme.px(KetTheme.t.textXs, KetTheme.zoom)
+        color: FaifoTheme.t.textMuted
+        font.family: FaifoTheme.fontFamily
+        font.pixelSize: FaifoTheme.px(FaifoTheme.t.textXs, FaifoTheme.zoom)
         font.weight: 500
         Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
     }
