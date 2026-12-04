@@ -88,6 +88,25 @@ Item {
                 FaifoSegmentedControl { options: ["On", "Off"]; enabled: false }
             }
 
+            // Icons before the labels, and icons alone (the text is the tooltip): resting,
+            // hovered and disabled.
+            Row {
+                spacing: page.gap
+                FaifoSegmentedControl { options: ["Files", "Changes"]; icons: ["folder", "branch"] }
+                FaifoSegmentedControl {
+                    options: ["Agent Workspace", "Connections"]; icons: ["chats", "network"]
+                    iconOnly: true
+                }
+                FaifoSegmentedControl {
+                    options: ["Agent Workspace", "Connections"]; icons: ["chats", "network"]
+                    iconOnly: true; previewHovered: 1
+                }
+                FaifoSegmentedControl {
+                    options: ["Agent Workspace", "Connections"]; icons: ["chats", "network"]
+                    iconOnly: true; enabled: false
+                }
+            }
+
             FaifoSegmentedControl {
                 width: FaifoTheme.px(460, FaifoTheme.zoom)
                 expanding: true

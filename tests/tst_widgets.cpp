@@ -44,6 +44,7 @@
 #include <QToolTip>
 #include <QVBoxLayout>
 #include <QWindow>
+#include <QtMath>
 
 using namespace faifo;
 
@@ -667,6 +668,31 @@ class WidgetsTest final : public QObject {
         QCOMPARE(control.currentIndex(), 0);
         QCOMPARE(changed.count(), 3);
         QVERIFY(control.segmentRect(1).left() > control.segmentRect(0).right());
+    }
+
+    void segmentedControlsDrawIcons() {
+        const QStringList options{QStringLiteral("Agent Workspace"), QStringLiteral("Connections")};
+        const SegmentRecipe r = segmentRecipe(false, {}, Theme::Light);
+        SegmentedControl text(options);
+        SegmentedControl labelled(options);
+        labelled.setIcons({QStringLiteral("chats"), QStringLiteral("network")});
+        SegmentedControl alone(options);
+        alone.setIcons({QStringLiteral("chats"), QStringLiteral("network")});
+        alone.setIconOnly(true);
+        for (auto* control : {&text, &labelled, &alone})
+            control->resize(control->sizeHint());
+        // A label grows by the icon and the gap; an icon alone is a square of padding around it.
+        QCOMPARE(labelled.segmentRect(0).width(),
+                 text.segmentRect(0).width() + qCeil(r.iconSize + r.iconGap));
+        QCOMPARE(alone.segmentRect(0).width(), qCeil(r.iconSize + 2 * r.paddingInline));
+        QCOMPARE(alone.segmentRect(1).width(), alone.segmentRect(0).width());
+        // Icons never change the control's height beside a text one.
+        QCOMPARE(alone.sizeHint().height(), text.sizeHint().height());
+        alone.setPreviewHovered(1);
+        QVERIFY(!alone.grab().isNull());
+        // Clicks still select, by segment.
+        QTest::mouseClick(&alone, Qt::LeftButton, {}, alone.segmentRect(1).center());
+        QCOMPARE(alone.currentIndex(), 1);
     }
 
     void tabBarsAndProgressBarsUseTheStyle() {

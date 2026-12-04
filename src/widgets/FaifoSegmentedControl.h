@@ -10,8 +10,10 @@
 namespace faifo {
 
 // Segmented control (`.pill-tabs`): one selected option on a subtle track. Arrow keys,
-// Home and End move the selection; clicks select. Colours and metrics come from
-// faifo::segmentedRecipe and faifo::segmentRecipe.
+// Home and End move the selection; clicks select. A segment can lead with a Két Symbol icon
+// (setIcons()), or show the icon alone (setIconOnly()), when its text is the tooltip and the
+// accessible name. Colours and metrics come from faifo::segmentedRecipe and
+// faifo::segmentRecipe.
 class SegmentedControl final : public QWidget {
     Q_OBJECT
     Q_PROPERTY(int currentIndex READ currentIndex WRITE setCurrentIndex NOTIFY currentChanged)
@@ -24,6 +26,13 @@ class SegmentedControl final : public QWidget {
     void setCurrentIndex(int index);
     // Stretches segments to share the width equally (`.provider-tabs .btn { flex: 1 }`).
     void setExpanding(bool expanding);
+    // Két Symbol codes, one per option in the same order; an empty code leaves that segment
+    // without an icon.
+    [[nodiscard]] QStringList icons() const { return icons_; }
+    void setIcons(const QStringList& codes);
+    // Segments with an icon show it alone; their text becomes the tooltip.
+    [[nodiscard]] bool iconOnly() const { return iconOnly_; }
+    void setIconOnly(bool iconOnly);
 
     // Pins the hovered segment for documentation pages; std::nullopt returns to live state.
     void setPreviewHovered(std::optional<int> index);
@@ -36,6 +45,7 @@ class SegmentedControl final : public QWidget {
     void currentChanged(int index);
 
   protected:
+    bool event(QEvent* event) override;
     void paintEvent(QPaintEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
     void mousePressEvent(QMouseEvent* event) override;
@@ -45,9 +55,13 @@ class SegmentedControl final : public QWidget {
   private:
     [[nodiscard]] QFont segmentFont() const;
     [[nodiscard]] qreal naturalWidth(int index) const;
+    [[nodiscard]] QString iconAt(int index) const { return icons_.value(index); }
+    [[nodiscard]] bool showsText(int index) const { return !iconOnly_ || iconAt(index).isEmpty(); }
     [[nodiscard]] int segmentAt(const QPoint& position) const;
 
     QStringList options_;
+    QStringList icons_;
+    bool iconOnly_ = false;
     int current_ = 0;
     int hovered_ = -1;
     bool expanding_ = false;

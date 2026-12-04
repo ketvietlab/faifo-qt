@@ -2,12 +2,17 @@
 #include "FaifoSegmentedControl.h"
 
 #include "FaifoAppearance.h"
+#include "FaifoIcons.h"
 #include "FaifoShadow.h"
 
 #include <QAccessible>
+#include <QHelpEvent>
 #include <QKeyEvent>
 #include <QPainter>
+#include <QToolTip>
 #include <QtMath>
+
+#include <algorithm>
 
 namespace faifo {
 
@@ -43,6 +48,18 @@ void SegmentedControl::setExpanding(bool expanding) {
     update();
 }
 
+void SegmentedControl::setIcons(const QStringList& codes) {
+    icons_ = codes;
+    updateGeometry();
+    update();
+}
+
+void SegmentedControl::setIconOnly(bool iconOnly) {
+    iconOnly_ = iconOnly;
+    updateGeometry();
+    update();
+}
+
 void SegmentedControl::setPreviewHovered(std::optional<int> index) {
     previewHovered_ = index;
     update();
@@ -56,9 +73,14 @@ QFont SegmentedControl::segmentFont() const {
 }
 
 qreal SegmentedControl::naturalWidth(int index) const {
-    const SegmentRecipe r = segmentRecipe(false, {}, Appearance::instance().theme());
-    return qCeil(QFontMetricsF(segmentFont()).horizontalAdvance(options_.at(index)) +
-                 2 * Appearance::instance().scaled(r.paddingInline));
+    const Appearance& a = Appearance::instance();
+    const SegmentRecipe r = segmentRecipe(false, {}, a.theme());
+    qreal content = 0;
+    if (!iconAt(index).isEmpty())
+        content += a.scaled(r.iconSize) + (showsText(index) ? a.scaled(r.iconGap) : 0);
+    if (showsText(index))
+        content += QFontMetricsF(segmentFont()).horizontalAdvance(options_.at(index));
+    return qCeil(content + 2 * a.scaled(r.paddingInline));
 }
 
 QSize SegmentedControl::sizeHint() const {
@@ -68,8 +90,12 @@ QSize SegmentedControl::sizeHint() const {
     qreal width = 2 * a.scaled(track.padding);
     for (int i = 0; i < options_.size(); ++i)
         width += naturalWidth(i) + (i ? a.scaled(track.spacing) : 0);
-    const qreal height = 2 * a.scaled(track.padding) + 2 * a.scaled(r.paddingBlock) +
-                         QFontMetricsF(segmentFont()).height();
+    // An icon never makes a segment shorter than a text one beside it, nor clips the icon.
+    const bool icons =
+        std::any_of(icons_.cbegin(), icons_.cend(), [](const QString& c) { return !c.isEmpty(); });
+    const qreal content =
+        qMax(QFontMetricsF(segmentFont()).height(), icons ? a.scaled(r.iconSize) : 0.0);
+    const qreal height = 2 * a.scaled(track.padding) + 2 * a.scaled(r.paddingBlock) + content;
     return {qCeil(width), qCeil(height)};
 }
 
@@ -124,9 +150,41 @@ void SegmentedControl::paintEvent(QPaintEvent*) {
             painter.setBrush(Qt::NoBrush);
             painter.drawRoundedRect(segment.adjusted(1, 1, -1, -1), radius, radius);
         }
-        painter.setPen(r.text);
-        painter.drawText(segment, Qt::AlignCenter, options_.at(i));
+        const QString code = iconAt(i);
+        if (code.isEmpty()) {
+            painter.setPen(r.text);
+            painter.drawText(segment, Qt::AlignCenter, options_.at(i));
+            continue;
+        }
+        // The icon and the label are centred together.
+        const qreal box = a.scaled(r.iconSize);
+        const bool text = showsText(i);
+        const qreal textWidth =
+            text ? QFontMetricsF(painter.font()).horizontalAdvance(options_.at(i)) : 0;
+        const qreal content = box + (text ? a.scaled(r.iconGap) + textWidth : 0);
+        const qreal x = segment.center().x() - content / 2;
+        painter.drawPixmap(QPointF(qRound(x), qRound(segment.center().y() - box / 2)),
+                           Icons::pixmap(code, box, devicePixelRatioF(), r.text));
+        if (text) {
+            painter.setPen(r.text);
+            painter.drawText(QRectF(x + box + a.scaled(r.iconGap), segment.top(), textWidth + 1,
+                                    segment.height()),
+                             Qt::AlignLeft | Qt::AlignVCenter, options_.at(i));
+        }
     }
+}
+
+bool SegmentedControl::event(QEvent* event) {
+    if (event->type() == QEvent::ToolTip) {
+        auto* help = static_cast<QHelpEvent*>(event);
+        const int index = segmentAt(help->pos());
+        if (index >= 0 && !showsText(index))
+            QToolTip::showText(help->globalPos(), options_.at(index), this, segmentRect(index));
+        else
+            QToolTip::hideText();
+        return true;
+    }
+    return QWidget::event(event);
 }
 
 void SegmentedControl::mouseMoveEvent(QMouseEvent* event) {
