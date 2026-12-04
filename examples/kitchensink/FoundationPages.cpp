@@ -166,7 +166,15 @@ class ShadowCard final : public Sample {
         font.setWeight(QFont::Normal);
         p.setFont(font);
         p.setPen(Tokens::color(u"text-muted", theme()));
-        p.drawText(rect().adjusted(8, 22, -8, 0), Qt::AlignCenter, Tokens::raw(token_, theme()));
+        // The layer the kit draws; the token's other layers would not fit the card.
+        const Shadow shadow = shadowToken(token_, theme());
+        const QString drawn = QStringLiteral("%1 %2px %3px %4px %5")
+                                  .arg(shadow.x)
+                                  .arg(shadow.y)
+                                  .arg(shadow.blur)
+                                  .arg(shadow.spread)
+                                  .arg(shadow.color.name(QColor::HexArgb));
+        p.drawText(rect().adjusted(8, 22, -8, 0), Qt::AlignCenter, drawn);
     }
 
   private:
