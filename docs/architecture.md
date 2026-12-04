@@ -278,13 +278,13 @@ otherwise the platform font. An app that ships Porto Faifo (SIL OFL 1.1) or Inte
 registers it with `QFontDatabase` before creating windows.
 
 Code (diffs, code blocks, inline code and paths) uses `Profile::monoFamilies`:
-the KetPlus profile follows the mock's mono stack (KÉT Sans Mono, SF Mono, Menlo,
-then the `font-mono` token), and the design-system profile uses the `font-mono` token alone.
+the KetPlus profile names Porto Faifo Mono, which KetPlus ships, then SF Mono, Menlo
+and the `font-mono` token, and the design-system profile uses the `font-mono` token alone.
 `Profile::monoFamily()` returns the first installed one.
 
 Family names match without regard to case or accents
-(`Tokens::installedFamily`), because the KÉT Sans font files register as "KET Sans" and
-"KET Sans Mono". Answers are cached per family list until `QGuiApplication::fontDatabaseChanged`,
+(`Tokens::installedFamily`), because some font files register a name without its accents
+(the KÉT Sans files register as "KET Sans"). Answers are cached per family list until `QGuiApplication::fontDatabaseChanged`,
 because font bindings and painters ask on every row they build. The kitchensink's `--fonts=<dir>` registers local font files for review
 screenshots; no font file is committed.
 
