@@ -97,7 +97,9 @@ QWidget* explorer(QWidget* parent) {
         const char* status;
         bool open;
         bool active;
+        bool icons = true;
     } rows[] = {
+        {"WORKSPACE", FileRow::Kind::Folder, 0, "", true, false, false},
         {"src", FileRow::Kind::Folder, 0, "", true, false},
         {"components", FileRow::Kind::Folder, 1, "", true, false},
         {"NavigationRail.qml", FileRow::Kind::File, 2, "M", false, true},
@@ -110,6 +112,7 @@ QWidget* explorer(QWidget* parent) {
         row->setChecked(spec.open);
         row->setStatus(QString::fromLatin1(spec.status));
         row->setActive(spec.active);
+        row->setIconsVisible(spec.icons);
         column->addWidget(row);
     }
     host->setFixedWidth(280);

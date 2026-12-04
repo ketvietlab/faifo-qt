@@ -282,6 +282,13 @@ class QuickChromeTest final : public QObject {
         auto* file = root->property("file").value<QQuickItem*>();
         QCOMPARE(file->implicitHeight(), 28.0);
         QVERIFY(file->property("checkable").toBool());
+        const qreal fileWidth = file->implicitWidth();
+        const QVariantMap fileRecipe = file->property("recipe").toMap();
+        file->setProperty("iconsVisible", false);
+        QCOMPARE(fileWidth - file->implicitWidth(),
+                 fileRecipe.value("chevronSize").toReal() + fileRecipe.value("iconSize").toReal() +
+                     2 * fileRecipe.value("folderSpacing").toReal());
+        QVERIFY(file->property("checkable").toBool());
         auto* changes = root->property("changes").value<QQuickItem*>();
         QCOMPARE(changes->property("addedTotal").toInt(), 5);
         QCOMPARE(changes->property("removedTotal").toInt(), 1);

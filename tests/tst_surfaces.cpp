@@ -133,6 +133,16 @@ class SurfacesTest final : public QObject {
         QVERIFY(folder.isCheckable());
         QCOMPARE(root.sizeHint().height(), 29);
         QCOMPARE(folder.sizeHint().height(), 28);
+        // A name-only folder (an explorer's workspace root) keeps its indent and fold.
+        const FileRowRecipe recipe = fileRowRecipe(false, {}, Theme::Light);
+        const int withIcons = folder.sizeHint().width();
+        QVERIFY(folder.iconsVisible());
+        folder.setIconsVisible(false);
+        QCOMPARE(
+            withIcons - folder.sizeHint().width(),
+            qRound(recipe.chevronSize + recipe.folderSpacing + recipe.iconSize + recipe.spacing));
+        QVERIFY(folder.isCheckable());
+        QCOMPARE(folder.indent(), 12.0);
         Appearance::instance().setZoom(1.25);
         QCOMPARE(root.sizeHint().height(), 36);
         root.setStatus(QStringLiteral("M"));

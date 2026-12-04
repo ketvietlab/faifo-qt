@@ -12,7 +12,9 @@ namespace faifo {
 // A file explorer row (`.file-row`) or folder (`.explorer-folder summary`): indented by
 // depth, a symbol icon and the name, a chevron on folders and an optional status letter on
 // files (such as "M"). Folders are checkable and checked while expanded; files take
-// setActive() for the open file. Colours and metrics come from faifo::fileRowRecipe.
+// setActive() for the open file. A row without icons shows only its name at its indent, as the
+// workspace folder above an explorer tree does. Colours and metrics come from
+// faifo::fileRowRecipe.
 class FileRow final : public QAbstractButton {
     Q_OBJECT
   public:
@@ -25,6 +27,9 @@ class FileRow final : public QAbstractButton {
     [[nodiscard]] int depth() const { return depth_; }
     void setDepth(int depth);
     void setIconCode(const QString& code); // default: file / folder / folder-open
+    // false drops the chevron and the symbol icon; the row stays checkable if it is a folder.
+    [[nodiscard]] bool iconsVisible() const { return iconsVisible_; }
+    void setIconsVisible(bool visible);
     void setStatus(const QString& status);
     [[nodiscard]] bool isActive() const { return active_; }
     void setActive(bool active);
@@ -47,6 +52,7 @@ class FileRow final : public QAbstractButton {
     QString iconCode_;
     QString status_;
     bool active_ = false;
+    bool iconsVisible_ = true;
     bool hovered_ = false;
     std::optional<InteractionState> preview_;
 };
