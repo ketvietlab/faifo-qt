@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
 import QtQuick.Layouts
-import Ket
+import Faifo
 
-// KetIcon in every box size and weight, or (`all`) every Két code at 17 px;
+// FaifoIcon in every box size and weight, or (`all`) every Két code at 17 px;
 // ComponentPages.cpp draws the Widgets twin.
 Item {
     id: gallery
@@ -11,8 +11,8 @@ Item {
     property bool all: false
     readonly property var sizes: [14, 16, 17, 20, 24]
     readonly property var weights: [
-        { label: "Light", value: KetTheme.IconWeight.Light },
-        { label: "Regular", value: KetTheme.IconWeight.Regular }
+        { label: "Light", value: FaifoTheme.IconWeight.Light },
+        { label: "Regular", value: FaifoTheme.IconWeight.Regular }
     ]
 
     implicitWidth: all ? everyIcon.implicitWidth : sizeGrid.implicitWidth
@@ -22,8 +22,8 @@ Item {
         id: sizeGrid
         visible: !gallery.all
         columns: gallery.sizes.length + 1
-        rowSpacing: KetTheme.px(KetTheme.t.space2, KetTheme.zoom)
-        columnSpacing: KetTheme.px(KetTheme.t.space6, KetTheme.zoom)
+        rowSpacing: FaifoTheme.px(FaifoTheme.t.space2, FaifoTheme.zoom)
+        columnSpacing: FaifoTheme.px(FaifoTheme.t.space6, FaifoTheme.zoom)
 
         Item { implicitWidth: 1; implicitHeight: 1 }
         Repeater {
@@ -42,7 +42,7 @@ Item {
         }
         Repeater {
             model: gallery.weights.length * gallery.sizes.length
-            delegate: KetIcon {
+            delegate: FaifoIcon {
                 required property int index
                 Layout.row: Math.floor(index / gallery.sizes.length) + 1
                 Layout.column: index % gallery.sizes.length + 1
@@ -58,31 +58,31 @@ Item {
         id: everyIcon
         visible: gallery.all
         columns: 6
-        rowSpacing: KetTheme.px(KetTheme.t.space2, KetTheme.zoom)
-        columnSpacing: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
+        rowSpacing: FaifoTheme.px(FaifoTheme.t.space2, FaifoTheme.zoom)
+        columnSpacing: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
 
         Repeater {
-            model: gallery.all ? KetTheme.iconCodes : []
+            model: gallery.all ? FaifoTheme.iconCodes : []
             delegate: Row {
                 required property string modelData
-                spacing: KetTheme.px(KetTheme.t.space2, KetTheme.zoom)
+                spacing: FaifoTheme.px(FaifoTheme.t.space2, FaifoTheme.zoom)
 
-                KetIcon { name: modelData; size: 17 }
+                FaifoIcon { name: modelData; size: 17 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData
-                    color: KetTheme.t.textSecondary
-                    font.family: KetTheme.fontFamily
-                    font.pixelSize: KetTheme.px(KetTheme.t.textXs, KetTheme.zoom)
+                    color: FaifoTheme.t.textSecondary
+                    font.family: FaifoTheme.fontFamily
+                    font.pixelSize: FaifoTheme.px(FaifoTheme.t.textXs, FaifoTheme.zoom)
                 }
             }
         }
     }
 
     component Caption: Text {
-        color: KetTheme.t.textMuted
-        font.family: KetTheme.fontFamily
-        font.pixelSize: KetTheme.px(KetTheme.t.textXs, KetTheme.zoom)
+        color: FaifoTheme.t.textMuted
+        font.family: FaifoTheme.fontFamily
+        font.pixelSize: FaifoTheme.px(FaifoTheme.t.textXs, FaifoTheme.zoom)
         font.weight: 500
         Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
     }

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 // The rich transcript in Qt Widgets: Markdown answers, code blocks, the @agent/ mention
 // picker and the usage ring.
-#include "KetAppearance.h"
-#include "KetButton.h"
-#include "KetComposer.h"
-#include "KetMarkdownView.h"
-#include "KetMentionPicker.h"
-#include "KetStyle.h"
+#include "FaifoAppearance.h"
+#include "FaifoButton.h"
+#include "FaifoComposer.h"
+#include "FaifoMarkdownView.h"
+#include "FaifoMentionPicker.h"
+#include "FaifoStyle.h"
 
 #include <QApplication>
 #include <QClipboard>
@@ -14,7 +14,7 @@
 #include <QTest>
 #include <QTextEdit>
 
-using namespace ket;
+using namespace faifo;
 
 class RichWidgetsTest final : public QObject {
     Q_OBJECT

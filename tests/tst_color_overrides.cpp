@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
-#include "KetAppearance.h"
-#include "KetButton.h"
-#include "KetRecipes.h"
-#include "KetStyle.h"
-#include "KetTokens.h"
+#include "FaifoAppearance.h"
+#include "FaifoButton.h"
+#include "FaifoRecipes.h"
+#include "FaifoStyle.h"
+#include "FaifoTokens.h"
 
 #include <QApplication>
 #include <QEvent>
@@ -18,8 +18,8 @@
 #include <atomic>
 #include <thread>
 
-Q_IMPORT_QML_PLUGIN(KetPlugin)
-using namespace ket;
+Q_IMPORT_QML_PLUGIN(FaifoPlugin)
+using namespace faifo;
 
 namespace {
 class PaintCounter final : public QObject {
@@ -49,7 +49,7 @@ class OverridesTest final : public QObject {
         Appearance::instance().clearColorOverrides(Theme::Dark);
     }
     void defaultAndClearMatchEveryPinnedToken() {
-        QFile file(QFINDTESTDATA("../tokens/ket-tokens.json"));
+        QFile file(QFINDTESTDATA("../tokens/faifo-tokens.json"));
         QVERIFY(file.open(QIODevice::ReadOnly));
         const auto tokens =
             QJsonDocument::fromJson(file.readAll()).object().value("tokens").toObject();
@@ -119,14 +119,14 @@ class OverridesTest final : public QObject {
         QQmlComponent component(&engine);
         component.setData(R"(
             import QtQuick
-            import Ket
+            import Faifo
             Item {
                 id: root
-                property color fill: KetTheme.t.pageBg
-                property color buttonFill: KetTheme.buttonRecipe(KetTheme.dark, KetTheme.zoom, 0, 1, false, false, true, false).background
+                property color fill: FaifoTheme.t.pageBg
+                property color buttonFill: FaifoTheme.buttonRecipe(FaifoTheme.dark, FaifoTheme.zoom, 0, 1, false, false, true, false).background
                 property int changes: 0
                 property string preservedState: "kept"
-                Connections { target: KetTheme; function onThemeChanged() { ++root.changes } }
+                Connections { target: FaifoTheme; function onThemeChanged() { ++root.changes } }
             }
         )",
                           QUrl("qrc:/overrides-test.qml"));

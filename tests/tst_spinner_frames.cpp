@@ -2,14 +2,14 @@
 // A working conversation's mark turns from frames drawn once: a clock step blits one frame
 // with no rotation and renders no SVG, the turn steps no coarser than the clock, and a theme
 // or zoom change draws the new recipe at once.
-#include "KetAnimationClock.h"
-#include "KetAppearance.h"
-#include "KetConversationRecipes.h"
-#include "KetConversationRow.h"
-#include "KetIcons.h"
-#include "KetProfile.h"
-#include "KetSidebarTree.h"
-#include "KetSpinnerFrames.h"
+#include "FaifoAnimationClock.h"
+#include "FaifoAppearance.h"
+#include "FaifoConversationRecipes.h"
+#include "FaifoConversationRow.h"
+#include "FaifoIcons.h"
+#include "FaifoProfile.h"
+#include "FaifoSidebarTree.h"
+#include "FaifoSpinnerFrames.h"
 
 #include <QApplication>
 #include <QPaintEngine>
@@ -17,7 +17,7 @@
 #include <QTest>
 #include <QtMath>
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 

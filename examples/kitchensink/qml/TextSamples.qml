@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
 import QtQuick.Layouts
-import Ket
+import Faifo
 
 // Multi-line text; `mode` is "states", "live" or "expandable" and is set before loading.
 // TextPages.cpp draws the Widgets twin.
@@ -41,15 +41,15 @@ Item {
         id: statesMatrix
         GridLayout {
             columns: page.states.length
-            columnSpacing: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
-            rowSpacing: KetTheme.px(KetTheme.t.space2, KetTheme.zoom)
+            columnSpacing: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
+            rowSpacing: FaifoTheme.px(FaifoTheme.t.space2, FaifoTheme.zoom)
             Repeater { model: page.states; Caption { text: modelData.label } }
             Repeater {
                 model: page.states
-                KetTextArea {
+                FaifoTextArea {
                     required property var modelData
                     required property int index
-                    Layout.preferredWidth: KetTheme.px(KetTheme.t.space16 * 3.5, KetTheme.zoom)
+                    Layout.preferredWidth: FaifoTheme.px(FaifoTheme.t.space16 * 3.5, FaifoTheme.zoom)
                     Layout.alignment: Qt.AlignTop
                     placeholderText: page.placeholder
                     previewState: modelData.state
@@ -64,9 +64,9 @@ Item {
     Component {
         id: live
         Column {
-            width: KetTheme.px(KetTheme.t.space16 * 9, KetTheme.zoom)
-            spacing: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
-            KetTextArea {
+            width: FaifoTheme.px(FaifoTheme.t.space16 * 9, FaifoTheme.zoom)
+            spacing: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
+            FaifoTextArea {
                 id: context
                 width: parent.width
                 Accessible.name: "Context"
@@ -80,7 +80,7 @@ Item {
                     item => item.number.startsWith(query)
                             || item.title.toLowerCase().indexOf(query) >= 0)
             }
-            KetTextArea {
+            FaifoTextArea {
                 width: parent.width
                 Accessible.name: "Summary"
                 minimumLines: 2
@@ -93,11 +93,11 @@ Item {
     Component {
         id: expandable
         Column {
-            width: KetTheme.px(KetTheme.t.space16 * 9, KetTheme.zoom)
-            spacing: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
+            width: FaifoTheme.px(FaifoTheme.t.space16 * 9, FaifoTheme.zoom)
+            spacing: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
             Repeater {
                 model: [false, true]
-                KetExpandableText {
+                FaifoExpandableText {
                     required property bool modelData
                     width: parent.width
                     text: page.longText
@@ -110,9 +110,9 @@ Item {
     }
 
     component Caption: Text {
-        color: KetTheme.t.textMuted
-        font.family: KetTheme.fontFamily
-        font.pixelSize: KetTheme.px(KetTheme.t.textXs, KetTheme.zoom)
+        color: FaifoTheme.t.textMuted
+        font.family: FaifoTheme.fontFamily
+        font.pixelSize: FaifoTheme.px(FaifoTheme.t.textXs, FaifoTheme.zoom)
         font.weight: 500
         Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
     }

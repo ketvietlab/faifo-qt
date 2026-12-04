@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
-#include "KetAppearance.h"
-#include "KetConversationRecipes.h"
-#include "KetMarkdown.h"
-#include "KetProfile.h"
-#include "KetRecipes.h"
-#include "KetSurfaceRecipes.h"
-#include "KetSyntax.h"
-#include "KetTokens.h"
+#include "FaifoAppearance.h"
+#include "FaifoConversationRecipes.h"
+#include "FaifoMarkdown.h"
+#include "FaifoProfile.h"
+#include "FaifoRecipes.h"
+#include "FaifoSurfaceRecipes.h"
+#include "FaifoSyntax.h"
+#include "FaifoTokens.h"
 
 #include <QFontDatabase>
 #include <QGuiApplication>
@@ -18,7 +18,7 @@
 
 #include <cmath>
 
-using namespace ket;
+using namespace faifo;
 
 class TokensTest final : public QObject {
     Q_OBJECT

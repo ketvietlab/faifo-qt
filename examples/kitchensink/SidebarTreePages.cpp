@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "SidebarTreePages.h"
 
-#include "KetAppearance.h"
-#include "KetSidebarTree.h"
+#include "FaifoAppearance.h"
+#include "FaifoSidebarTree.h"
 #include "KitchenSinkCommon.h"
 
 #include <QButtonGroup>
@@ -11,7 +11,7 @@
 #include <QQuickWidget>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 // The sidebar's surface, with its border.
@@ -211,8 +211,8 @@ QWidget* sidebarTreePage() {
         QStringLiteral("A repository header, a team branch, a section label and one-line "
                        "conversation rows, with guide lines under each chevron. Every part "
                        "places its mark and text in the columns of its level "
-                       "(ket::sidebarTreeColumns), so the text edges hold at every zoom. "
-                       "Colours and metrics come from ket::sidebar*Recipe and "
+                       "(faifo::sidebarTreeColumns), so the text edges hold at every zoom. "
+                       "Colours and metrics come from faifo::sidebar*Recipe and "
                        "Profile::sidebarTree."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Tree"), frame.page));
     frame.body->addWidget(
@@ -224,4 +224,4 @@ QWidget* sidebarTreePage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

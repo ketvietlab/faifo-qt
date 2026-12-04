@@ -7,7 +7,7 @@
 class QListWidget;
 class QStackedWidget;
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 
 // Page list on the left, the selected page on the right, theme and zoom controls above.
 class KitchenSinkWindow final : public QWidget {
@@ -25,4 +25,4 @@ class KitchenSinkWindow final : public QWidget {
     QStringList ids_;
 };
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

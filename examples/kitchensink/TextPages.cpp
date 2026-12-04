@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "TextPages.h"
 
-#include "KetExpandableText.h"
-#include "KetMentionTokens.h"
-#include "KetTextArea.h"
+#include "FaifoExpandableText.h"
+#include "FaifoMentionTokens.h"
+#include "FaifoTextArea.h"
 #include "KitchenSinkCommon.h"
 
 #include <QGridLayout>
 #include <QQuickWidget>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 const QString kPlaceholder = QStringLiteral("Add context, links or @agent/ mentions");
@@ -144,12 +144,12 @@ QWidget* quick(const QString& mode, QWidget* parent) {
 } // namespace
 
 QWidget* textPage() {
-    PageFrame frame =
-        makePage(QStringLiteral("Multi-line text"),
-                 QStringLiteral(
-                     "The multi-line field (ket::textAreaRecipe) with its character count and "
-                     "drawn @agent/ mentions (ket::mentionTokenRecipe), and the expandable text "
-                     "(ket::expandableTextRecipe). Type @agent/ in a live field for the picker."));
+    PageFrame frame = makePage(
+        QStringLiteral("Multi-line text"),
+        QStringLiteral(
+            "The multi-line field (faifo::textAreaRecipe) with its character count and "
+            "drawn @agent/ mentions (faifo::mentionTokenRecipe), and the expandable text "
+            "(faifo::expandableTextRecipe). Type @agent/ in a live field for the picker."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Multi-line field"), frame.page));
     frame.body->addWidget(
         toolkits(stateMatrix(frame.page), quick(QStringLiteral("states"), frame.page), frame.page));
@@ -163,4 +163,4 @@ QWidget* textPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "ConversationPages.h"
 
-#include "KetActivityRow.h"
-#include "KetAppearance.h"
-#include "KetButton.h"
-#include "KetComposer.h"
-#include "KetConversationRow.h"
-#include "KetIcons.h"
-#include "KetTranscript.h"
+#include "FaifoActivityRow.h"
+#include "FaifoAppearance.h"
+#include "FaifoButton.h"
+#include "FaifoComposer.h"
+#include "FaifoConversationRow.h"
+#include "FaifoIcons.h"
+#include "FaifoTranscript.h"
 #include "KitchenSinkCommon.h"
 
 #include <QButtonGroup>
@@ -16,7 +16,7 @@
 #include <QQuickWidget>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 QWidget* toolkits(QWidget* widgets, QWidget* quick, QWidget* parent) {
@@ -182,7 +182,7 @@ QWidget* conversationPage() {
     PageFrame frame = makePage(
         QStringLiteral("Conversation"),
         QStringLiteral("Sidebar conversation rows, the composer and transcript blocks, from "
-                       "ket::conversationRowRecipe, composerRecipe, userMessageRecipe, "
+                       "faifo::conversationRowRecipe, composerRecipe, userMessageRecipe, "
                        "assistantMessageRecipe, dayDividerRecipe and activityRowRecipe."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Conversation rows"), frame.page));
     frame.body->addWidget(
@@ -197,4 +197,4 @@ QWidget* conversationPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

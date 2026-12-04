@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MPL-2.0
 // Controls and chrome: the recipes and the Qt Widgets slider, avatar, tree items, group
 // headers, route tabs, status bar, breadcrumb and pane header.
-#include "KetAppearance.h"
-#include "KetAvatar.h"
-#include "KetButton.h"
-#include "KetChrome.h"
-#include "KetRouteTabs.h"
-#include "KetStepSlider.h"
-#include "KetStyle.h"
-#include "KetTreeItem.h"
+#include "FaifoAppearance.h"
+#include "FaifoAvatar.h"
+#include "FaifoButton.h"
+#include "FaifoChrome.h"
+#include "FaifoRouteTabs.h"
+#include "FaifoStepSlider.h"
+#include "FaifoStyle.h"
+#include "FaifoTreeItem.h"
 
 #include <QAccessible>
 #include <QApplication>
@@ -19,7 +19,7 @@
 #include <QStyleOptionSlider>
 #include <QTest>
 
-using namespace ket;
+using namespace faifo;
 
 namespace {
 

@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "ChatPages.h"
 
-#include "KetActivityGroup.h"
-#include "KetActivityRow.h"
-#include "KetAppearance.h"
-#include "KetAttachmentChip.h"
-#include "KetButton.h"
-#include "KetChoice.h"
-#include "KetComposer.h"
-#include "KetGallery.h"
-#include "KetIcons.h"
-#include "KetMentionPicker.h"
-#include "KetMeter.h"
-#include "KetPopover.h"
-#include "KetQuestionCard.h"
-#include "KetSuggestion.h"
-#include "KetTextField.h"
+#include "FaifoActivityGroup.h"
+#include "FaifoActivityRow.h"
+#include "FaifoAppearance.h"
+#include "FaifoAttachmentChip.h"
+#include "FaifoButton.h"
+#include "FaifoChoice.h"
+#include "FaifoComposer.h"
+#include "FaifoGallery.h"
+#include "FaifoIcons.h"
+#include "FaifoMentionPicker.h"
+#include "FaifoMeter.h"
+#include "FaifoPopover.h"
+#include "FaifoQuestionCard.h"
+#include "FaifoSuggestion.h"
+#include "FaifoTextField.h"
 #include "KitchenSinkCommon.h"
 
 #include <QBoxLayout>
@@ -24,7 +24,7 @@
 #include <QPainter>
 #include <QQuickWidget>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 QWidget* toolkits(QWidget* widgets, QWidget* quick, QWidget* parent) {
@@ -233,8 +233,8 @@ QWidget* activity(QWidget* parent) {
     open->setExpanded(true);
     column->addWidget(open);
     auto* closed = new ActivityGroup(QStringLiteral("Edited 2 files"), host);
-    closed->addRow(
-        new ActivityRow(QStringLiteral("Edited KetComposer.cpp"), QStringLiteral("edit"), closed));
+    closed->addRow(new ActivityRow(QStringLiteral("Edited FaifoComposer.cpp"),
+                                   QStringLiteral("edit"), closed));
     closed->setPreviewState(InteractionState{true, false, true, false});
     column->addWidget(closed);
     host->setFixedWidth(620);
@@ -248,7 +248,7 @@ QWidget* chatPage() {
         QStringLiteral("Chat extras"),
         QStringLiteral("The usage popover and meters, attachment chips, welcome suggestions, the "
                        "question card and activity groups with screenshots, from "
-                       "ket::popoverRecipe, meterRecipe, attachmentChipRecipe, suggestionRecipe, "
+                       "faifo::popoverRecipe, meterRecipe, attachmentChipRecipe, suggestionRecipe, "
                        "questionCardRecipe, activityGroupRecipe and galleryRecipe."));
     const auto section = [&](const char* title, QWidget* widgets, const char* mode) {
         frame.body->addWidget(sectionTitle(QString::fromUtf8(title), frame.page));
@@ -265,4 +265,4 @@ QWidget* chatPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

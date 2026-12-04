@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "FoundationPages.h"
 
-#include "KetAppearance.h"
+#include "FaifoAppearance.h"
 #include "KitchenSinkCommon.h"
 
 #include <QGraphicsDropShadowEffect>
@@ -13,7 +13,7 @@
 #include <QTableWidget>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 Theme theme() { return Appearance::instance().theme(); }
@@ -128,7 +128,7 @@ class TextSample final : public Sample {
         p.setFont(sample);
         p.setPen(Tokens::color(u"text-main", theme()));
         p.drawText(QRect(160, 0, width() - 160, height()), Qt::AlignLeft | Qt::AlignVCenter,
-                   mono_ ? QStringLiteral("const kết = ket::Tokens::px(u\"space-4\"); // 0O1lI")
+                   mono_ ? QStringLiteral("const kết = faifo::Tokens::px(u\"space-4\"); // 0O1lI")
                          : QStringLiteral("Két Việt — Tiếng Việt có dấu, 0123456789"));
     }
 
@@ -385,4 +385,4 @@ QWidget* tokensPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

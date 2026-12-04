@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
-import Ket
+import Faifo
 
-// Live KetIconButtons next to KetButtons with icons; hover them for tooltips.
+// Live FaifoIconButtons next to FaifoButtons with icons; hover them for tooltips.
 Row {
-    spacing: KetTheme.px(KetTheme.t.space1, KetTheme.zoom)
+    spacing: FaifoTheme.px(FaifoTheme.t.space1, FaifoTheme.zoom)
 
-    KetIconButton { text: "New conversation"; iconName: "plus" }
-    KetIconButton { text: "More actions"; iconName: "more" }
-    KetIconButton { text: "Close"; iconName: "close" }
-    Item { width: KetTheme.px(KetTheme.t.space3, KetTheme.zoom); height: 1 }
-    KetButton {
+    FaifoIconButton { text: "New conversation"; iconName: "plus" }
+    FaifoIconButton { text: "More actions"; iconName: "more" }
+    FaifoIconButton { text: "Close"; iconName: "close" }
+    Item { width: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom); height: 1 }
+    FaifoButton {
         text: "Save changes"
-        variant: KetTheme.ButtonVariant.Primary
+        variant: FaifoTheme.ButtonVariant.Primary
         iconName: "check"
     }
-    KetButton {
+    FaifoButton {
         text: "Tag this flow"
-        variant: KetTheme.ButtonVariant.Ghost
+        variant: FaifoTheme.ButtonVariant.Ghost
         iconName: "plus"
     }
 }

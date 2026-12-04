@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: MPL-2.0
 // Chat extras: the recipes and the Qt Widgets controls for the usage popover and meters,
 // attachment chips, suggestions, question cards, activity groups and galleries.
-#include "KetActivityGroup.h"
-#include "KetActivityRow.h"
-#include "KetAppearance.h"
-#include "KetAttachmentChip.h"
-#include "KetButton.h"
-#include "KetComposer.h"
-#include "KetGallery.h"
-#include "KetMeter.h"
-#include "KetPopover.h"
-#include "KetQuestionCard.h"
-#include "KetStyle.h"
-#include "KetSuggestion.h"
+#include "FaifoActivityGroup.h"
+#include "FaifoActivityRow.h"
+#include "FaifoAppearance.h"
+#include "FaifoAttachmentChip.h"
+#include "FaifoButton.h"
+#include "FaifoComposer.h"
+#include "FaifoGallery.h"
+#include "FaifoMeter.h"
+#include "FaifoPopover.h"
+#include "FaifoQuestionCard.h"
+#include "FaifoStyle.h"
+#include "FaifoSuggestion.h"
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -22,7 +22,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace ket;
+using namespace faifo;
 
 class ChatTest final : public QObject {
     Q_OBJECT

@@ -2,7 +2,7 @@
 import QtQuick
 import QtQuick.Controls.Basic as Basic
 import QtQuick.Layouts
-import Ket
+import Faifo
 
 // Feedback and overlays; `mode` is "banners", "previews" or "live" and is set before
 // loading. OverlayPages.cpp draws the Widgets twin.
@@ -10,7 +10,7 @@ Item {
     id: page
 
     property string mode: "banners"
-    readonly property real gap: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
+    readonly property real gap: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
 
     implicitWidth: loader.implicitWidth
     implicitHeight: loader.implicitHeight
@@ -21,43 +21,43 @@ Item {
                        : page.mode === "live" ? live : banners
     }
 
-    component SampleMenu: KetMenu {
-        KetMenuItem { text: "Open in Finder"; iconName: "folder-open" }
-        KetMenuItem { text: "Rename"; iconName: "edit"; shortcut: "F2" }
-        KetMenuItem {
+    component SampleMenu: FaifoMenu {
+        FaifoMenuItem { text: "Open in Finder"; iconName: "folder-open" }
+        FaifoMenuItem { text: "Rename"; iconName: "edit"; shortcut: "F2" }
+        FaifoMenuItem {
             text: "Pin to sidebar"
             checkable: true
             checked: true
             description: "Keep it above recent conversations."
         }
-        KetMenuItem { text: "Archive"; enabled: false }
-        KetMenuSection { text: "Mode" }
-        KetMenuItem {
+        FaifoMenuItem { text: "Archive"; enabled: false }
+        FaifoMenuSection { text: "Mode" }
+        FaifoMenuItem {
             text: "Full access"
             iconName: "shield"
             warning: true
             description: "Skip permission prompts"
         }
-        KetMenuSeparator {}
-        KetMenuItem { text: "Delete"; iconName: "trash"; danger: true }
+        FaifoMenuSeparator {}
+        FaifoMenuItem { text: "Delete"; iconName: "trash"; danger: true }
     }
 
-    component RenameDialog: KetDialog {
+    component RenameDialog: FaifoDialog {
         title: "Rename conversation"
 
-        KetFieldRow {
+        FaifoFieldRow {
             Layout.fillWidth: true
             label: "Name"
             help: "Shown in the sidebar and the window title."
 
-            KetTextField { text: "Release checklist" }
+            FaifoTextField { text: "Release checklist" }
         }
 
         actions: [
-            KetButton { text: "Cancel"; onClicked: self.reject() },
-            KetButton {
+            FaifoButton { text: "Cancel"; onClicked: self.reject() },
+            FaifoButton {
                 text: "Rename"
-                variant: KetTheme.ButtonVariant.Primary
+                variant: FaifoTheme.ButtonVariant.Primary
                 onClicked: self.accept()
             }
         ]
@@ -67,24 +67,24 @@ Item {
     Component {
         id: banners
         Column {
-            width: KetTheme.px(520, KetTheme.zoom)
-            spacing: KetTheme.px(KetTheme.t.space3, KetTheme.zoom)
+            width: FaifoTheme.px(520, FaifoTheme.zoom)
+            spacing: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom)
 
-            KetBanner {
+            FaifoBanner {
                 width: parent.width
-                tone: KetTheme.BannerTone.Info
+                tone: FaifoTheme.BannerTone.Info
                 title: "Update ready"
                 message: "KetPlus 2.4 installs when you restart."
             }
-            KetBanner {
+            FaifoBanner {
                 width: parent.width
-                tone: KetTheme.BannerTone.Warning
+                tone: FaifoTheme.BannerTone.Warning
                 title: "Router unavailable"
                 message: "Requests use the direct connection until it returns."
             }
-            KetBanner {
+            FaifoBanner {
                 width: parent.width
-                tone: KetTheme.BannerTone.Danger
+                tone: FaifoTheme.BannerTone.Danger
                 title: "Sync failed"
                 message: "Check your connection and try again."
                 actionText: "Retry"
@@ -100,7 +100,7 @@ Item {
             spacing: page.gap
 
             Row {
-                spacing: KetTheme.px(KetTheme.t.space6, KetTheme.zoom)
+                spacing: FaifoTheme.px(FaifoTheme.t.space6, FaifoTheme.zoom)
 
                 Item {
                     id: menuStage
@@ -120,7 +120,7 @@ Item {
                     implicitWidth: tip.width
                     implicitHeight: tip.height
 
-                    KetToolTip {
+                    FaifoToolTip {
                         id: tip
                         parent: tipStage
                         x: 0
@@ -136,8 +136,8 @@ Item {
 
             Item {
                 id: dialogStage
-                implicitWidth: KetTheme.px(620, KetTheme.zoom)
-                implicitHeight: KetTheme.px(400, KetTheme.zoom)
+                implicitWidth: FaifoTheme.px(620, FaifoTheme.zoom)
+                implicitHeight: FaifoTheme.px(400, FaifoTheme.zoom)
                 clip: true
 
                 RenameDialog {
@@ -150,16 +150,16 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     z: -1
-                    color: KetTheme.dialogRecipe(KetTheme.dark, KetTheme.zoom).backdrop
+                    color: FaifoTheme.dialogRecipe(FaifoTheme.dark, FaifoTheme.zoom).backdrop
                 }
             }
 
             Item {
                 id: toastStage
-                implicitWidth: KetTheme.px(420, KetTheme.zoom)
-                implicitHeight: KetTheme.px(96, KetTheme.zoom)
+                implicitWidth: FaifoTheme.px(420, FaifoTheme.zoom)
+                implicitHeight: FaifoTheme.px(96, FaifoTheme.zoom)
 
-                KetToast {
+                FaifoToast {
                     parent: toastStage
                     text: "Settings saved"
                     Component.onCompleted: open()
@@ -171,32 +171,32 @@ Item {
     Component {
         id: live
         Item {
-            implicitWidth: KetTheme.px(640, KetTheme.zoom)
-            implicitHeight: KetTheme.px(420, KetTheme.zoom)
+            implicitWidth: FaifoTheme.px(640, FaifoTheme.zoom)
+            implicitHeight: FaifoTheme.px(420, FaifoTheme.zoom)
 
             Row {
-                spacing: KetTheme.px(KetTheme.t.space2, KetTheme.zoom)
+                spacing: FaifoTheme.px(FaifoTheme.t.space2, FaifoTheme.zoom)
 
-                KetButton { text: "Show toast"; onClicked: toast.show("Settings saved") }
-                KetButton { text: "Open dialog"; onClicked: liveDialog.open() }
-                KetButton {
+                FaifoButton { text: "Show toast"; onClicked: toast.show("Settings saved") }
+                FaifoButton { text: "Open dialog"; onClicked: liveDialog.open() }
+                FaifoButton {
                     id: menuButton
                     text: "Context menu"
                     onClicked: liveMenu.popup(menuButton, 0, menuButton.height + 4)
                 }
-                KetButton {
+                FaifoButton {
                     id: tipButton
                     text: "Hover for tooltip"
-                    variant: KetTheme.ButtonVariant.Ghost
+                    variant: FaifoTheme.ButtonVariant.Ghost
 
-                    KetToolTip {
+                    FaifoToolTip {
                         visible: tipButton.hovered
                         text: "Tooltips use the accent background."
                     }
                 }
             }
 
-            KetToast { id: toast }
+            FaifoToast { id: toast }
             RenameDialog { id: liveDialog }
             SampleMenu { id: liveMenu }
         }

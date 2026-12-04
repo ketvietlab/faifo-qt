@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 import QtQuick
 import QtQuick.Layouts
-import Ket
+import Faifo
 
-// KetIconButton in each size and pinned state; ComponentPages.cpp draws the Widgets twin.
+// FaifoIconButton in each size and pinned state; ComponentPages.cpp draws the Widgets twin.
 Item {
     id: page
 
@@ -15,8 +15,8 @@ Item {
         { label: "Disabled", state: { enabled: false } }
     ]
     readonly property var sizes: [
-        { label: "Medium", value: KetTheme.ControlSize.Medium },
-        { label: "Small", value: KetTheme.ControlSize.Small }
+        { label: "Medium", value: FaifoTheme.ControlSize.Medium },
+        { label: "Small", value: FaifoTheme.ControlSize.Small }
     ]
 
     implicitWidth: matrix.implicitWidth
@@ -25,8 +25,8 @@ Item {
     GridLayout {
         id: matrix
         columns: page.states.length + 1
-        rowSpacing: KetTheme.px(KetTheme.t.space3, KetTheme.zoom)
-        columnSpacing: KetTheme.px(KetTheme.t.space4, KetTheme.zoom)
+        rowSpacing: FaifoTheme.px(FaifoTheme.t.space3, FaifoTheme.zoom)
+        columnSpacing: FaifoTheme.px(FaifoTheme.t.space4, FaifoTheme.zoom)
 
         Item { implicitWidth: 1; implicitHeight: 1 }
         Repeater {
@@ -45,7 +45,7 @@ Item {
         }
         Repeater {
             model: page.sizes.length * page.states.length
-            delegate: KetIconButton {
+            delegate: FaifoIconButton {
                 required property int index
                 readonly property var stateEntry: page.states[index % page.states.length]
                 Layout.row: Math.floor(index / page.states.length) + 1
@@ -61,9 +61,9 @@ Item {
     }
 
     component Caption: Text {
-        color: KetTheme.t.textMuted
-        font.family: KetTheme.fontFamily
-        font.pixelSize: KetTheme.px(KetTheme.t.textXs, KetTheme.zoom)
+        color: FaifoTheme.t.textMuted
+        font.family: FaifoTheme.fontFamily
+        font.pixelSize: FaifoTheme.px(FaifoTheme.t.textXs, FaifoTheme.zoom)
         font.weight: 500
         Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
     }

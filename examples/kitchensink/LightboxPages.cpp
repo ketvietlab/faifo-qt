@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "LightboxPages.h"
 
-#include "KetAppearance.h"
-#include "KetLightbox.h"
-#include "KetLightboxButton.h"
-#include "KetLightboxThumb.h"
+#include "FaifoAppearance.h"
+#include "FaifoLightbox.h"
+#include "FaifoLightboxButton.h"
+#include "FaifoLightboxThumb.h"
 #include "KitchenSinkCommon.h"
 
 #include <QHBoxLayout>
@@ -12,7 +12,7 @@
 #include <QQuickWidget>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 constexpr LightboxTools kAllTools =
@@ -175,4 +175,4 @@ QWidget* lightboxPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

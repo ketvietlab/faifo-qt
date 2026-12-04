@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "FormPages.h"
 
-#include "KetChoice.h"
-#include "KetFieldRow.h"
-#include "KetSelect.h"
-#include "KetTextField.h"
-#include "KetToggle.h"
+#include "FaifoChoice.h"
+#include "FaifoFieldRow.h"
+#include "FaifoSelect.h"
+#include "FaifoTextField.h"
+#include "FaifoToggle.h"
 #include "KitchenSinkCommon.h"
 
 #include <QButtonGroup>
@@ -14,7 +14,7 @@
 #include <QQuickWidget>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 struct StateColumn {
@@ -209,11 +209,12 @@ QWidget* quick(const QString& mode, QWidget* parent) {
 } // namespace
 
 QWidget* formPage() {
-    PageFrame frame = makePage(
-        QStringLiteral("Forms"),
-        QStringLiteral("Text fields, search, selects, checkboxes, radios, choice cards and field "
-                       "rows, from ket::fieldRecipe, ket::toggleRecipe, ket::choiceRecipe and "
-                       "ket::fieldRowRecipe. Pinned states use setPreviewState() / previewState."));
+    PageFrame frame =
+        makePage(QStringLiteral("Forms"),
+                 QStringLiteral(
+                     "Text fields, search, selects, checkboxes, radios, choice cards and field "
+                     "rows, from faifo::fieldRecipe, faifo::toggleRecipe, faifo::choiceRecipe and "
+                     "faifo::fieldRowRecipe. Pinned states use setPreviewState() / previewState."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Fields and selects"), frame.page));
     frame.body->addWidget(
         toolkits(fieldMatrix(frame.page), quick(QStringLiteral("fields"), frame.page), frame.page));
@@ -230,4 +231,4 @@ QWidget* formPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

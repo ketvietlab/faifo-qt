@@ -3,13 +3,13 @@
 
 class QWidget;
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 
-// Toolkit-independent design-system foundations, drawn with Qt Widgets from ket::Tokens.
+// Toolkit-independent design-system foundations, drawn with Qt Widgets from faifo::Tokens.
 QWidget* coloursPage();
 QWidget* typographyPage();
 QWidget* spacingPage();
 QWidget* elevationPage();
 QWidget* tokensPage();
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

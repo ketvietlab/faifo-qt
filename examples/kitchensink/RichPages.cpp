@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "RichPages.h"
 
-#include "KetComposer.h"
-#include "KetMarkdownView.h"
-#include "KetMentionPicker.h"
+#include "FaifoComposer.h"
+#include "FaifoMarkdownView.h"
+#include "FaifoMentionPicker.h"
 #include "KitchenSinkCommon.h"
 
 #include <QHBoxLayout>
 #include <QQuickWidget>
 #include <QVBoxLayout>
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 namespace {
 
 // The sample answer, shared with RichSamples.qml.
@@ -119,7 +119,7 @@ QWidget* richPage() {
     PageFrame frame = makePage(
         QStringLiteral("Rich transcript"),
         QStringLiteral("Markdown answers with code blocks, the @agent/ mention picker and the "
-                       "context usage ring, from ket::markdownRecipe, codeBlockRecipe, "
+                       "context usage ring, from faifo::markdownRecipe, codeBlockRecipe, "
                        "mentionPickerRecipe, mentionOptionRecipe and usageRingRecipe."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Markdown answer"), frame.page));
     frame.body->addWidget(
@@ -134,4 +134,4 @@ QWidget* richPage() {
     return frame.page;
 }
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink

@@ -3,8 +3,8 @@
 
 class QWidget;
 
-namespace ket::kitchensink {
+namespace faifo::kitchensink {
 
 QWidget* textPage();
 
-} // namespace ket::kitchensink
+} // namespace faifo::kitchensink
