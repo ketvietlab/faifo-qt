@@ -10,7 +10,7 @@
 namespace faifo {
 
 // Single-line text field (`input`); colours and metrics come from faifo::fieldRecipe. A
-// leading Két Symbol icon makes the search field (`.search-field`, icon "search").
+// leading Porto Faifo Symbols icon makes the search field (`.search-field`, icon "search").
 class TextField final : public QLineEdit {
     Q_OBJECT
   public:

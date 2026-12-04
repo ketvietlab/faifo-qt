@@ -152,7 +152,7 @@ struct BannerRecipe {
     QColor background;
     QColor border;
     QColor text;  // title, message and icon
-    QString icon; // Két Symbol code
+    QString icon; // Porto Faifo Symbols code
     qreal radius = 0;
     qreal paddingInline = 0;
     qreal paddingBlock = 0;
@@ -182,7 +182,7 @@ struct ToastRecipe {
     // wraps onto more lines.
     qreal maxWidth = 0;
     qreal sideMargin = 0;
-    // The Két symbol before the text.
+    // The Porto Faifo symbol before the text.
     QString iconName;
     int durationMs = 0;
 };

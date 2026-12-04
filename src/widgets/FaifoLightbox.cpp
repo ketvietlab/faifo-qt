@@ -32,7 +32,7 @@ QString toolCode(LightboxTool tool) {
     case LightboxTool::ZoomIn:
         return QStringLiteral("zoom-in");
     case LightboxTool::Rotate:
-        return QStringLiteral("restore"); // mirrored: Két Symbol draws it anticlockwise
+        return QStringLiteral("restore"); // mirrored: Porto Faifo Symbols draws it anticlockwise
     case LightboxTool::Copy:
         return QStringLiteral("copy");
     case LightboxTool::Download:

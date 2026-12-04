@@ -7,7 +7,7 @@
 
 namespace faifo {
 
-// A file attached to the composer (`.attachment-chip`): a Két icon, the elided name and a
+// A file attached to the composer (`.attachment-chip`): a symbol icon, the elided name and a
 // remove button. Clicking the × or pressing Delete or Backspace on the focused chip emits
 // removeRequested(). Colours and metrics come from faifo::attachmentChipRecipe.
 class AttachmentChip final : public QWidget {

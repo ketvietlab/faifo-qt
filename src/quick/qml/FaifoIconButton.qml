@@ -12,7 +12,7 @@ Basic.Button {
     property int controlSize: FaifoTheme.ControlSize.Medium
     property bool showToolTip: true
     property var previewState: null
-    // A Két Symbol code drawn by FaifoIcon; icon.source still takes any other monochrome icon.
+    // A Porto Faifo Symbols code drawn by FaifoIcon; icon.source still takes any other monochrome icon.
     property string iconName
     property int iconWeight: FaifoTheme.IconWeight.Light
     // Scaled glyph side; the default is the size recipe's icon.

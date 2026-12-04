@@ -12,8 +12,9 @@ namespace faifo {
 // action). A filled variant never marks selection.
 enum class IconWeight { Light, Regular };
 
-// Két Symbol icons (CC BY 4.0, third_party/ket-symbol) compiled into FaifoQt::Icons.
-// Icons are named by Két code; KetPlus' Lucide names map through codeForLucide().
+// Porto Faifo Symbols (SIL OFL 1.1, third_party/porto-faifo-symbols) compiled into
+// FaifoQt::Icons. Icons are named by symbol code; KetPlus' Lucide names map through
+// codeForLucide().
 //
 // Sizes follow the drawn masters (14, 16, 20 and 24 px): a box uses the nearest master, the
 // smaller one on a tie, so 14 px compact icons use their own drawing, 17-18 px boxes the
@@ -24,7 +25,7 @@ class Icons final {
   public:
     [[nodiscard]] static bool contains(QStringView code);
     [[nodiscard]] static QStringList codes();
-    // The Két code for a KetPlus Lucide name, or an empty string.
+    // The symbol code for a KetPlus Lucide name, or an empty string.
     [[nodiscard]] static QString codeForLucide(QStringView lucide);
 
     [[nodiscard]] static int masterSize(qreal box);
@@ -32,7 +33,7 @@ class Icons final {
     [[nodiscard]] static qreal drawSize(qreal box);
     // Offset of the drawing inside `box`, rounded down to whole device pixels.
     [[nodiscard]] static qreal offset(qreal box, qreal devicePixelRatio);
-    // `:/ket-symbol/<weight>/<size>/<code>.svg`; prefix "qrc" for QML URLs.
+    // `:/pf-symbols/<weight>/<size>/<code>.svg`; prefix "qrc" for QML URLs.
     [[nodiscard]] static QString resourcePath(QStringView code, qreal box,
                                               IconWeight weight = IconWeight::Light);
 

@@ -2,7 +2,7 @@
 import QtQuick
 import Faifo
 
-// One muted item in a FaifoStatusBar: an optional Két icon and its text.
+// One muted item in a FaifoStatusBar: an optional symbol icon and its text.
 Row {
     id: item
 

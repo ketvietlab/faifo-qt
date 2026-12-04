@@ -126,7 +126,7 @@ class WidgetsTest final : public QObject {
         QCOMPARE(button.sizeHint(), QSize(38, 38)); // the glyph grows, not the button
     }
 
-    void ketSymbolIconsFollowTheButtonRecipe() {
+    void symbolIconsFollowTheButtonRecipe() {
         IconButton button(Icons::icon(u"close"), QStringLiteral("Close"));
         button.resize(button.sizeHint());
         const QImage image = button.grab().toImage();

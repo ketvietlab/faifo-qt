@@ -34,6 +34,7 @@ The rename changes no token, recipe, metric or drawing. What does not change:
 
 - The Két Symbol icons keep their name, files and notice (`third_party/ket-symbol`,
   `KET_SYMBOL_*`, `KetSymbol*`): it is the icon set's published name and its credit.
+  Superseded for the icons by [decision 0007](0007-porto-faifo-symbols.md).
 - The token source stays the pinned Két DS `tokens.css` until a separate change moves it to
   a Faifo Design release, with its own review of the values that differ.
   Decision 0006 made that move.

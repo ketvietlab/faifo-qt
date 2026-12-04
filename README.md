@@ -6,7 +6,7 @@ app looks the same in both toolkits and on macOS, Windows and Linux.
 
 - `FaifoQt::Tokens`: design-system tokens generated from the pinned Faifo Design `tokens.css`,
   the shared theme state (`faifo::Appearance`) and component recipes.
-- `FaifoQt::Icons`: Két Symbol icons with their size and weight rules (`faifo::Icons`).
+- `FaifoQt::Icons`: Porto Faifo Symbols icons with their size and weight rules (`faifo::Icons`).
 - `FaifoQt::Widgets`: `faifo::Style` (Fusion-based), `faifo::Button`, `faifo::IconButton`,
   `faifo::Badge`, `faifo::Tag`, `faifo::Icon`, `faifo::TextField`, `faifo::Select`, `faifo::Checkbox`,
   `faifo::Radio`, `faifo::Choice`, `faifo::FieldRow`, `faifo::Banner`, `faifo::Toast`, `faifo::Dialog`,
@@ -100,10 +100,10 @@ FaifoButton { text: qsTr("Save"); variant: FaifoTheme.ButtonVariant.Primary }
 FaifoQt is licensed under the [Mozilla Public License 2.0](LICENSE). The pinned
 `third_party/faifo-design/tokens.css` comes from the faifo-design package and is
 MIT-licensed ([licence](third_party/faifo-design/LICENSE); its icon and font sections cover
-files that are not vendored here). The Két Symbol icons in
-`third_party/ket-symbol/` are separate files under CC BY 4.0
-([notice](third_party/ket-symbol/NOTICE)): "Két Symbol © 2026 Két Việt, CC BY 4.0".
-The names Két, Két Symbol and Lampion are trademarks and are not licensed. Run
+files that are not vendored here). The Porto Faifo Symbols icons in
+`third_party/porto-faifo-symbols/` are separate files under the SIL Open Font License 1.1
+([licence](third_party/porto-faifo-symbols/OFL.txt)), copied unedited from the Porto Faifo
+1.1.1 release: "Porto Faifo Symbols, Copyright 2026 The Porto Faifo Project Authors". Run
 `python3 tools/generate_icons.py` after changing them. Qt is used under its LGPL 3.0,
 GPL or commercial terms as the consuming app chooses.
 

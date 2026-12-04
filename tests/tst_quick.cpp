@@ -135,12 +135,12 @@ class QuickTest final : public QObject {
         auto* image = icon->childItems().value(0);
         QVERIFY(image);
         QCOMPARE(image->property("source").toUrl(),
-                 QUrl(QStringLiteral("qrc:/ket-symbol/light/16/close.svg")));
+                 QUrl(QStringLiteral("qrc:/pf-symbols/light/16/close.svg")));
         QCOMPARE(image->property("color").value<QColor>(),
                  Tokens::color(u"text-main", Theme::Light));
         Appearance::instance().setZoom(1.25); // 21 px box: the 20 px master
         QCOMPARE(image->property("source").toUrl(),
-                 QUrl(QStringLiteral("qrc:/ket-symbol/light/20/close.svg")));
+                 QUrl(QStringLiteral("qrc:/pf-symbols/light/20/close.svg")));
     }
 
     void formControlsMatchTheWidgetsRecipes() {

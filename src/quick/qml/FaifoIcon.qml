@@ -3,12 +3,12 @@ import QtQuick
 import QtQuick.Controls.impl as Impl
 import Faifo
 
-// A Két Symbol icon drawn as faifo::Icon draws it: the master for the box, at its own size,
+// A Porto Faifo Symbols icon drawn as faifo::Icon draws it: the master for the box, at its own size,
 // centred on whole device pixels and tinted with `color`.
 Item {
     id: icon
 
-    property string name // Két code; FaifoTheme.iconForLucide() maps a Lucide name
+    property string name // symbol code; FaifoTheme.iconForLucide() maps a Lucide name
     property real size: 16 // logical pixels at 100% zoom
     // The zoomed box; kit components set it from their recipe instead of `size`.
     property int weight: FaifoTheme.IconWeight.Light

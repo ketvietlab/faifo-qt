@@ -4,7 +4,7 @@ import QtQuick.Controls.Basic as Basic
 import Faifo
 
 // A round button over the image viewer's backdrop (`[data-ui="lightbox-tool"]`), as
-// faifo::LightboxButton draws it: a Két Symbol `code`, or with no code a pill with `text`
+// faifo::LightboxButton draws it: a Porto Faifo Symbols `code`, or with no code a pill with `text`
 // (the zoom percentage). `label` is the accessible name and the tooltip.
 Basic.AbstractButton {
     id: control

@@ -9,7 +9,7 @@
 
 namespace faifo {
 
-// Sidebar navigation row (`.nav-item`): a Két icon, a label and an optional trailing count
+// Sidebar navigation row (`.nav-item`): a symbol icon, a label and an optional trailing count
 // (`.nav-count`) or shortcut (`kbd`). It is checkable; put rows in a QButtonGroup to keep
 // one selected. Colours and metrics come from faifo::navItemRecipe. The focus ring follows
 // keyboard focus only (Tab, Backtab or a shortcut), as FaifoNavItem.qml's visualFocus does.

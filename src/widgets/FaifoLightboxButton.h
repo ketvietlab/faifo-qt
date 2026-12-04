@@ -9,7 +9,7 @@
 namespace faifo {
 
 // A round button over the image viewer's backdrop (`[data-ui="lightbox-tool"]` and
-// `[data-ui="lightbox-nav"]`): a Két Symbol glyph, or with no code a pill with its text
+// `[data-ui="lightbox-nav"]`): a Porto Faifo Symbols glyph, or with no code a pill with its text
 // (the zoom percentage). `label` is the accessible name and the tooltip.
 class LightboxButton final : public QAbstractButton {
     Q_OBJECT

@@ -4,7 +4,7 @@
 flowchart LR
   DS["Két DS tokens.css<br/>(pinned copy)"] --> GEN["generate_tokens.py"]
   GEN --> TOK["FaifoQt::Tokens<br/>table · Appearance · recipes"]
-  TOK --> ICN["FaifoQt::Icons<br/>Két Symbol"]
+  TOK --> ICN["FaifoQt::Icons<br/>Porto Faifo Symbols"]
   ICN --> WID
   ICN --> QK
   TOK --> WID["FaifoQt::Widgets<br/>faifo::Style · components"]
@@ -18,7 +18,7 @@ flowchart LR
 | Target | Contents | Qt modules |
 |---|---|---|
 | `FaifoQt::Tokens` | `faifo::Tokens` (generated table), `faifo::Appearance`, `faifo::Profile`, `faifo::*Recipe` | Core, Gui |
-| `FaifoQt::Icons` | `faifo::Icons`: Két Symbol resources, size and weight rules | Gui, Svg |
+| `FaifoQt::Icons` | `faifo::Icons`: Porto Faifo Symbols resources, size and weight rules | Gui, Svg |
 | `FaifoQt::Widgets` | `faifo::Style`, `faifo::Button`, `faifo::IconButton`, `faifo::Badge`, `faifo::Tag`, `faifo::Icon`, `faifo::TextField`, `faifo::TextArea`, `faifo::ExpandableText`, `faifo::Select`, `faifo::Checkbox`, `faifo::Radio`, `faifo::Choice`, `faifo::FieldRow` | Widgets |
 | `FaifoQt::Quick` + `FaifoQt::QuickPlugin` | QML module `Faifo`: `FaifoTheme`, `FaifoButton`, `FaifoIconButton`, `FaifoBadge`, `FaifoTag`, `FaifoIcon`, `FaifoTextField`, `FaifoTextArea`, `FaifoExpandableText`, `FaifoMentionTokens`, `FaifoSelect`, `FaifoCheckbox`, `FaifoRadio`, `FaifoChoice`, `FaifoFieldRow` | Qml, Quick, QuickControls2 |
 
@@ -111,10 +111,12 @@ pixel column at every zoom in both layers (`tests/tst_sidebar_tree.cpp`).
 Focus is drawn inside a control's bounds (a 2 px `focus-border` border on fields, a ring
 around toggles), not as the mock's outside outline, which Qt Widgets cannot paint.
 
-Icons are Két Symbol 0.11.0 (`third_party/ket-symbol`, CC BY 4.0, separate files with
-their own notice), compiled into `FaifoQt::Icons` by `tools/generate_icons.py`:
+Icons are Porto Faifo Symbols 1.1.1 (`third_party/porto-faifo-symbols`, SIL OFL 1.1, separate
+files with their licence; [decision 0007](decisions/0007-porto-faifo-symbols.md)), compiled into
+`FaifoQt::Icons` by `tools/generate_icons.py`. `ketplus-map.json` chooses the codes and maps
+KetPlus' Lucide names to them:
 
-- `faifo::Icons` names icons by Két code; `codeForLucide()` maps KetPlus' Lucide names.
+- `faifo::Icons` names icons by symbol code; `codeForLucide()` maps KetPlus' Lucide names.
 - A box draws the nearest master (14, 16, 20 or 24 px; the smaller on a tie): 14 px compact
   icons their own drawing, 17-18 px the 16 px master, 19-22 px the 20 px master and 23 px or
   more the 24 px master. The master is drawn at its own size and centred on whole device
@@ -124,7 +126,7 @@ their own notice), compiled into `FaifoQt::Icons` by `tools/generate_icons.py`:
 - `faifo::Icons::icon()` is a `QIcon` with those rules; `faifo::Icon` and `FaifoIcon` draw a
   standalone icon. Components draw icons in their text colour (the mock's `currentColor`):
   rendered at size × device pixel ratio and filled with `SourceIn`, which keeps the alpha.
-  `FaifoButton` and `FaifoIconButton` take a Két code as `iconName`; `icon.source` still takes
+  `FaifoButton` and `FaifoIconButton` take a symbol code as `iconName`; `icon.source` still takes
   any other monochrome icon.
 - `faifo::Icons::pixmap()` keeps up to `pixmapCacheLimit` tinted pixmaps, keyed by code, box,
   device pixel ratio, colour and weight, so a repaint does not parse the SVG again; a theme,
@@ -174,7 +176,7 @@ search logic. The app filters the palette's groups as its query changes.
   the keyframes, so both layers animate identically and screenshots can freeze a frame.
 - **Conversation blocks** follow the mock's `conversation-tags.css` and the
   desktop-alignment overrides. Conversation rows show whole tags only and count the rest
-  in `+N`. The assistant avatar defaults to a Két Symbol `bot` tile: the mock's Két mark is
+  in `+N`. The assistant avatar defaults to a Porto Faifo Symbols `bot` tile: the mock's Két mark is
   a trademark the kit does not license, so apps pass their own mark.
 - **Markdown answers** are split by `faifo::splitMarkdown()` into prose, fenced code and
   top-level quotes. Prose renders in a `QTextDocument` that `faifo::styleMarkdown()` restyles
@@ -263,7 +265,7 @@ search logic. The app filters the palette's groups as its query changes.
 - A QML app links `FaifoQt::Quick` and `FaifoQt::QuickPlugin`, adds
   `Q_IMPORT_QML_PLUGIN(FaifoPlugin)` once and writes `import Faifo`.
 - `cmake --install` also installs `FaifoQt::Tokens`, `FaifoQt::Icons` and `FaifoQt::Widgets`, with the
-  Két Symbol notice and licence, as a CMake package
+  Porto Faifo Symbols licence, as a CMake package
   (`find_package(FaifoQt)`). The static QML module is not installed yet.
 - `FAIFOQT_INSTALL` (on only when FaifoQt is the top-level project) controls those install
   rules. An app that builds the kit with FetchContent or `add_subdirectory()` links it

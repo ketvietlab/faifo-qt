@@ -52,7 +52,7 @@ Basic.Popup {
         { tool: FaifoTheme.LightboxTool.ZoomOut, code: "zoom-out", label: qsTr("Zoom out") },
         { tool: FaifoTheme.LightboxTool.ZoomLevel, code: "", label: qsTr("Fit or actual size") },
         { tool: FaifoTheme.LightboxTool.ZoomIn, code: "zoom-in", label: qsTr("Zoom in") },
-        // Két Symbol draws `restore` anticlockwise; mirrored it turns clockwise.
+        // Porto Faifo Symbols draws `restore` anticlockwise; mirrored it turns clockwise.
         { tool: FaifoTheme.LightboxTool.Rotate, code: "restore", label: qsTr("Rotate") },
         { tool: FaifoTheme.LightboxTool.Copy, code: "copy", label: qsTr("Copy image") },
         { tool: FaifoTheme.LightboxTool.Download, code: "download", label: qsTr("Download") },
