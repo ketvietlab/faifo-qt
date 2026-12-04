@@ -82,6 +82,7 @@ Basic.ComboBox {
                 shadowX: control.menuRecipe.shadowX
                 shadowY: control.menuRecipe.shadowY
                 shadowBlur: control.menuRecipe.shadowBlur
+                shadowSpread: control.menuRecipe.shadowSpread
                 shadowColor: control.menuRecipe.shadowColor
             }
 

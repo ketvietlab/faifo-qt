@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MPL-2.0
 cmake_minimum_required(VERSION 3.21)
-project(FaifoQt VERSION 0.1.0 DESCRIPTION "Két Design System components for Qt" LANGUAGES CXX)
+project(FaifoQt VERSION 0.1.0 DESCRIPTION "Faifo Design components for Qt" LANGUAGES CXX)
 
 option(FAIFOQT_BUILD_WIDGETS "Build FaifoQt::Widgets" ON)
 option(FAIFOQT_BUILD_QUICK "Build the Faifo QML module (FaifoQt::Quick)" ON)
@@ -327,8 +327,8 @@ if(FAIFOQT_INSTALL)
         "${CMAKE_CURRENT_BINARY_DIR}/FaifoQtConfigVersion.cmake"
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/FaifoQt)
     install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt)
-    install(FILES third_party/ket-design-system/LICENSE
-        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME LICENSE.ket-design-system)
+    install(FILES third_party/faifo-design/LICENSE
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME LICENSE.faifo-design)
     install(FILES third_party/ket-symbol/NOTICE
         DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME NOTICE.ket-symbol)
     install(FILES third_party/ket-symbol/LICENSES/CC-BY-4.0.txt

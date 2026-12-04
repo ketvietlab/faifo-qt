@@ -1,9 +1,9 @@
 {
   "source": {
-    "package": "@ketvietlab/design-system",
-    "version": "0.1.44",
-    "revision": "18609c971fe46fa706f1451be2401a4bfe1fab29",
-    "sha256": "ffcb1de26f70e65da025b377e9857950ea18d5750c17f64fcf2aed7435b35733"
+    "package": "faifo-design",
+    "version": "0.4.0",
+    "revision": "7bfed95e6a5e990b88d0430b1eb82846048ddca0",
+    "sha256": "b059766cf5b7631a622fcc36e4f3fc370554f22eabd908504c022312a855f360"
   },
   "tokens": {
     "accent": {
@@ -56,6 +56,16 @@
       "light": "20",
       "dark": "20"
     },
+    "action-logo-selection": {
+      "kind": "Color",
+      "light": "#1238db",
+      "dark": "#1238db"
+    },
+    "action-logo-stage": {
+      "kind": "Color",
+      "light": "#ffffff",
+      "dark": "#ffffff"
+    },
     "action-primary-active": {
       "kind": "Color",
       "light": "#2b46b7",
@@ -83,8 +93,13 @@
     },
     "app-bg": {
       "kind": "Color",
-      "light": "#f7f5f5",
-      "dark": "#15181d"
+      "light": "#f0eeee",
+      "dark": "#181b20"
+    },
+    "app-right-rail-width": {
+      "kind": "Length",
+      "light": "288",
+      "dark": "288"
     },
     "app-switcher-active": {
       "kind": "Color",
@@ -93,8 +108,8 @@
     },
     "app-switcher-bg": {
       "kind": "Color",
-      "light": "#15181d",
-      "dark": "#15181d"
+      "light": "#181b20",
+      "dark": "#181b20"
     },
     "app-switcher-hover": {
       "kind": "Color",
@@ -166,6 +181,21 @@
       "light": "#cccccd",
       "dark": "#21ffffff"
     },
+    "border-width-0": {
+      "kind": "Number",
+      "light": "0",
+      "dark": "0"
+    },
+    "border-width-1": {
+      "kind": "Length",
+      "light": "1",
+      "dark": "1"
+    },
+    "border-width-2": {
+      "kind": "Length",
+      "light": "2",
+      "dark": "2"
+    },
     "chart-1": {
       "kind": "Color",
       "light": "#1746ff",
@@ -218,13 +248,13 @@
     },
     "color-canvas": {
       "kind": "Color",
-      "light": "#f7f5f5",
-      "dark": "#1b1f24"
+      "light": "#f0eeee",
+      "dark": "#181b20"
     },
     "color-canvas-raised": {
       "kind": "Color",
-      "light": "#f7f5f5",
-      "dark": "#171b20"
+      "light": "#f4f2f2",
+      "dark": "#1a1e23"
     },
     "color-danger": {
       "kind": "Color",
@@ -298,8 +328,8 @@
     },
     "color-surface": {
       "kind": "Color",
-      "light": "#ffffff",
-      "dark": "#1d2228"
+      "light": "#faf9f9",
+      "dark": "#1e2227"
     },
     "color-surface-hover": {
       "kind": "Color",
@@ -308,7 +338,7 @@
     },
     "color-surface-subtle": {
       "kind": "Color",
-      "light": "#fbfafa",
+      "light": "#fcfbfb",
       "dark": "#23282f"
     },
     "color-warning": {
@@ -449,12 +479,17 @@
     "field-bg": {
       "kind": "Color",
       "light": "#ffffff",
-      "dark": "#20252b"
+      "dark": "#252a31"
     },
     "field-border": {
       "kind": "Color",
       "light": "#dddcde",
       "dark": "#1affffff"
+    },
+    "flat-bg": {
+      "kind": "Color",
+      "light": "#ffffff",
+      "dark": "#ffffff"
     },
     "focus-border": {
       "kind": "Color",
@@ -466,20 +501,25 @@
       "light": "0 0 0 3px #dde6ff",
       "dark": "0 0 0 3px #3d668cff"
     },
+    "focus-ring-danger": {
+      "kind": "Shadow",
+      "light": "0 0 0 3px #fde4e1",
+      "dark": "0 0 0 3px #42ef665c"
+    },
     "font-display": {
       "kind": "Font",
-      "light": "\"KÉT Sans\", \"Inter\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-      "dark": "\"KÉT Sans\", \"Inter\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+      "light": "\"Porto Faifo Sans\", \"Porto Faifo Sans Fallback\", \"Inter\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "dark": "\"Porto Faifo Sans\", \"Porto Faifo Sans Fallback\", \"Inter\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
     },
     "font-mono": {
       "kind": "Font",
-      "light": "\"SFMono-Regular\", Consolas, \"Liberation Mono\", monospace",
-      "dark": "\"SFMono-Regular\", Consolas, \"Liberation Mono\", monospace"
+      "light": "\"Porto Faifo Mono\", \"Porto Faifo Mono Fallback\", \"SFMono-Regular\", Consolas, \"Liberation Mono\", monospace",
+      "dark": "\"Porto Faifo Mono\", \"Porto Faifo Mono Fallback\", \"SFMono-Regular\", Consolas, \"Liberation Mono\", monospace"
     },
     "font-sans": {
       "kind": "Font",
-      "light": "\"KÉT Sans\", \"Inter\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
-      "dark": "\"KÉT Sans\", \"Inter\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+      "light": "\"Porto Faifo Sans\", \"Porto Faifo Sans Fallback\", \"Inter\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+      "dark": "\"Porto Faifo Sans\", \"Porto Faifo Sans Fallback\", \"Inter\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
     },
     "gap-control": {
       "kind": "Length",
@@ -506,6 +546,91 @@
       "light": "12",
       "dark": "12"
     },
+    "grouped-app-bg": {
+      "kind": "Color",
+      "light": "#efeff1",
+      "dark": "#181b20"
+    },
+    "grouped-input-bg-hover": {
+      "kind": "Color",
+      "light": "#fdfdfe",
+      "dark": "#292f36"
+    },
+    "grouped-interactive-active": {
+      "kind": "Color",
+      "light": "#f0f1f3",
+      "dark": "#313844"
+    },
+    "grouped-interactive-disabled": {
+      "kind": "Color",
+      "light": "#f0f1f3",
+      "dark": "#0fffffff"
+    },
+    "grouped-interactive-hover": {
+      "kind": "Color",
+      "light": "#f2f2f4",
+      "dark": "#292f37"
+    },
+    "grouped-nav-selected": {
+      "kind": "Color",
+      "light": "#edf2ff",
+      "dark": "#23315d"
+    },
+    "grouped-nav-selected-hover": {
+      "kind": "Color",
+      "light": "#dde6ff",
+      "dark": "#2d406c"
+    },
+    "grouped-page-bg": {
+      "kind": "Color",
+      "light": "#efeff1",
+      "dark": "#181b20"
+    },
+    "grouped-panel-bg": {
+      "kind": "Color",
+      "light": "#f9f9fa",
+      "dark": "#1e2227"
+    },
+    "grouped-panel-bg-subtle": {
+      "kind": "Color",
+      "light": "#f3f3f5",
+      "dark": "#1a1e23"
+    },
+    "grouped-panel-border": {
+      "kind": "Color",
+      "light": "#e2e4e8",
+      "dark": "#0effffff"
+    },
+    "grouped-sidebar-bg": {
+      "kind": "Color",
+      "light": "#f7f5f5",
+      "dark": "#1a1e23"
+    },
+    "grouped-sidebar-border": {
+      "kind": "Color",
+      "light": "#e9e7e8",
+      "dark": "#12ffffff"
+    },
+    "grouped-surface-hover": {
+      "kind": "Color",
+      "light": "#f0f1f3",
+      "dark": "#292f37"
+    },
+    "grouped-surface-raised": {
+      "kind": "Color",
+      "light": "#fcfcfd",
+      "dark": "#23282f"
+    },
+    "grouped-table-header-bg": {
+      "kind": "Color",
+      "light": "#f0f1f3",
+      "dark": "#282d34"
+    },
+    "grouped-table-row-hover": {
+      "kind": "Color",
+      "light": "#f2f2f4",
+      "dark": "#07ffffff"
+    },
     "help-width": {
       "kind": "Length",
       "light": "512",
@@ -529,17 +654,17 @@
     "input-bg": {
       "kind": "Color",
       "light": "#ffffff",
-      "dark": "#20252b"
+      "dark": "#252a31"
     },
     "input-bg-focus": {
       "kind": "Color",
       "light": "#ffffff",
-      "dark": "#222831"
+      "dark": "#262c35"
     },
     "input-bg-hover": {
       "kind": "Color",
-      "light": "#f7f5f5",
-      "dark": "#252b32"
+      "light": "#fdfcfc",
+      "dark": "#292f36"
     },
     "input-border": {
       "kind": "Color",
@@ -589,17 +714,22 @@
     "interactive-bg": {
       "kind": "Color",
       "light": "#ffffff",
-      "dark": "#20252c"
+      "dark": "#242930"
     },
     "interactive-disabled": {
       "kind": "Color",
       "light": "#efedee",
-      "dark": "#1d2126"
+      "dark": "#0fffffff"
     },
     "interactive-hover": {
       "kind": "Color",
-      "light": "#f7f5f5",
+      "light": "#f3f1f1",
       "dark": "#292f37"
+    },
+    "label-font-size": {
+      "kind": "Length",
+      "light": "12",
+      "dark": "12"
     },
     "layer-base": {
       "kind": "Number",
@@ -615,6 +745,26 @@
       "kind": "Number",
       "light": "150",
       "dark": "150"
+    },
+    "layer-local-below": {
+      "kind": "Number",
+      "light": "-1",
+      "dark": "-1"
+    },
+    "layer-local-edge": {
+      "kind": "Number",
+      "light": "3",
+      "dark": "3"
+    },
+    "layer-local-overlay": {
+      "kind": "Number",
+      "light": "2",
+      "dark": "2"
+    },
+    "layer-local-raised": {
+      "kind": "Number",
+      "light": "1",
+      "dark": "1"
     },
     "layer-menu": {
       "kind": "Number",
@@ -738,18 +888,18 @@
     },
     "page-bg": {
       "kind": "Color",
-      "light": "#f7f5f5",
-      "dark": "#1b1f24"
+      "light": "#f0eeee",
+      "dark": "#181b20"
     },
     "page-chrome-bg": {
       "kind": "Color",
-      "light": "#f7f5f5",
-      "dark": "#1d2228"
+      "light": "#f0eeee",
+      "dark": "#1e2227"
     },
     "page-content-bg": {
       "kind": "Color",
-      "light": "#f7f5f5",
-      "dark": "#1b1f24"
+      "light": "#f0eeee",
+      "dark": "#181b20"
     },
     "page-padding-x": {
       "kind": "Length",
@@ -773,13 +923,13 @@
     },
     "panel-bg": {
       "kind": "Color",
-      "light": "#ffffff",
-      "dark": "#1d2228"
+      "light": "#faf9f9",
+      "dark": "#1e2227"
     },
     "panel-bg-subtle": {
       "kind": "Color",
-      "light": "#f7f5f5",
-      "dark": "#171b20"
+      "light": "#f4f2f2",
+      "dark": "#1a1e23"
     },
     "panel-border": {
       "kind": "Color",
@@ -810,6 +960,16 @@
       "kind": "Color",
       "light": "#174b30",
       "dark": "#4dd487"
+    },
+    "qr-code-bg": {
+      "kind": "Color",
+      "light": "#ffffff",
+      "dark": "#ffffff"
+    },
+    "qr-code-ink": {
+      "kind": "Color",
+      "light": "#000000",
+      "dark": "#000000"
     },
     "radius-app-region": {
       "kind": "Number",
@@ -863,8 +1023,8 @@
     },
     "ref-bg-app": {
       "kind": "Color",
-      "light": "#15181d",
-      "dark": "#15181d"
+      "light": "#181b20",
+      "dark": "#181b20"
     },
     "ref-bg-main": {
       "kind": "Color",
@@ -873,13 +1033,13 @@
     },
     "ref-bg-rail": {
       "kind": "Color",
-      "light": "#181c21",
-      "dark": "#181c21"
+      "light": "#1b1f25",
+      "dark": "#1b1f25"
     },
     "ref-bg-sidebar": {
       "kind": "Color",
-      "light": "#171b20",
-      "dark": "#171b20"
+      "light": "#1a1e23",
+      "dark": "#1a1e23"
     },
     "ref-black": {
       "kind": "Color",
@@ -913,8 +1073,8 @@
     },
     "ref-control": {
       "kind": "Color",
-      "light": "#20252c",
-      "dark": "#20252c"
+      "light": "#242930",
+      "dark": "#242930"
     },
     "ref-control-active": {
       "kind": "Color",
@@ -923,8 +1083,8 @@
     },
     "ref-control-disabled": {
       "kind": "Color",
-      "light": "#1d2126",
-      "dark": "#1d2126"
+      "light": "#0fffffff",
+      "dark": "#0fffffff"
     },
     "ref-control-hover": {
       "kind": "Color",
@@ -1138,13 +1298,13 @@
     },
     "ref-surface-0": {
       "kind": "Color",
-      "light": "#171b20",
-      "dark": "#171b20"
+      "light": "#1a1e23",
+      "dark": "#1a1e23"
     },
     "ref-surface-1": {
       "kind": "Color",
-      "light": "#1d2228",
-      "dark": "#1d2228"
+      "light": "#1e2227",
+      "dark": "#1e2227"
     },
     "ref-surface-2": {
       "kind": "Color",
@@ -1163,8 +1323,8 @@
     },
     "ref-text-disabled": {
       "kind": "Color",
-      "light": "#505862",
-      "dark": "#505862"
+      "light": "#636b76",
+      "dark": "#636b76"
     },
     "ref-text-inverse": {
       "kind": "Color",
@@ -1219,7 +1379,7 @@
     "right-rail-bg": {
       "kind": "Color",
       "light": "#f7f5f5",
-      "dark": "#181c21"
+      "dark": "#1b1f25"
     },
     "right-rail-border": {
       "kind": "Color",
@@ -1236,35 +1396,60 @@
       "light": "40",
       "dark": "40"
     },
+    "scrollbar-thumb": {
+      "kind": "Color",
+      "light": "#42181a1f",
+      "dark": "#3dffffff"
+    },
+    "selection-bg": {
+      "kind": "Color",
+      "light": "#cfdcff",
+      "dark": "#5c668cff"
+    },
+    "shadow-control": {
+      "kind": "Shadow",
+      "light": "0 1px 1px #0f181a1f",
+      "dark": "0 1px 1px #42000000"
+    },
+    "shadow-control-highlight": {
+      "kind": "Shadow",
+      "light": "inset 0 1px 0 #24ffffff",
+      "dark": "inset 0 1px 0 #24ffffff"
+    },
+    "shadow-dialog": {
+      "kind": "Shadow",
+      "light": "0 4px 12px -4px #1f181a1f, 0 24px 56px -12px #4c181a1f",
+      "dark": "0 4px 12px -4px #6b000000, 0 24px 56px -12px #a3000000"
+    },
     "shadow-float": {
       "kind": "Shadow",
-      "light": "0 12px 32px #6b000000",
-      "dark": "0 12px 32px #6b000000"
+      "light": "0 2px 6px -2px #1a181a1f, 0 12px 32px -6px #33181a1f",
+      "dark": "0 2px 6px -2px #61000000, 0 12px 32px -6px #8a000000"
     },
     "shadow-md": {
       "kind": "Shadow",
-      "light": "0 8px 20px #47000000",
-      "dark": "0 8px 20px #47000000"
+      "light": "0 2px 4px -2px #14181a1f, 0 8px 20px -4px #24181a1f",
+      "dark": "0 2px 4px -2px #52000000, 0 8px 20px -4px #6b000000"
     },
     "shadow-popover": {
       "kind": "Shadow",
-      "light": "0 12px 32px #6b000000",
-      "dark": "0 12px 32px #6b000000"
+      "light": "0 2px 6px -2px #1a181a1f, 0 12px 32px -6px #33181a1f",
+      "dark": "0 2px 6px -2px #61000000, 0 12px 32px -6px #8a000000"
     },
     "shadow-sm": {
       "kind": "Shadow",
-      "light": "0 2px 6px #3d000000",
-      "dark": "0 2px 6px #3d000000"
+      "light": "0 1px 2px #12181a1f, 0 2px 6px -1px #17181a1f",
+      "dark": "0 1px 2px #4c000000, 0 2px 6px -1px #57000000"
     },
     "shadow-xs": {
       "kind": "Shadow",
-      "light": "0 1px 2px #38000000",
-      "dark": "0 1px 2px #38000000"
+      "light": "0 1px 2px #14181a1f",
+      "dark": "0 1px 2px #52000000"
     },
     "sidebar-bg": {
       "kind": "Color",
       "light": "#f7f5f5",
-      "dark": "#171b20"
+      "dark": "#1a1e23"
     },
     "sidebar-border": {
       "kind": "Color",
@@ -1413,7 +1598,7 @@
     },
     "surface-raised": {
       "kind": "Color",
-      "light": "#fbfafa",
+      "light": "#fcfbfb",
       "dark": "#23282f"
     },
     "tab-active-text": {
@@ -1423,7 +1608,7 @@
     },
     "table-bg": {
       "kind": "Color",
-      "light": "#ffffff",
+      "light": "#faf9f9",
       "dark": "#00000000"
     },
     "table-border": {
@@ -1458,7 +1643,7 @@
     },
     "table-row-hover": {
       "kind": "Color",
-      "light": "#f7f5f5",
+      "light": "#f3f1f1",
       "dark": "#07ffffff"
     },
     "table-row-selected": {
@@ -1589,7 +1774,7 @@
     "text-disabled": {
       "kind": "Color",
       "light": "#9a9ea2",
-      "dark": "#505862"
+      "dark": "#636b76"
     },
     "text-lg": {
       "kind": "Length",

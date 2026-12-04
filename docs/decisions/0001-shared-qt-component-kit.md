@@ -13,6 +13,7 @@ on Windows and Linux, where native styles differ again.
 
 The Két Design System (`@ketvietlab/design-system`, MIT) already defines the tokens as
 CSS custom properties (`tokens.css`, 325 desktop tokens with light and dark values).
+Decision 0006 moved the token source to Faifo Design.
 
 KétView is out of scope: its shells are SwiftUI and WinUI 3 (KétView decisions 0008 and
 0009), not Qt.

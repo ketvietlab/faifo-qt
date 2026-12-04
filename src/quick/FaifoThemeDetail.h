@@ -20,7 +20,7 @@ inline void scaleLengths(QVariantMap& recipe, qreal zoom, std::initializer_list<
     }
 }
 
-inline constexpr std::initializer_list<QStringView> kShadowLengths = {u"shadowX", u"shadowY",
-                                                                      u"shadowBlur"};
+inline constexpr std::initializer_list<QStringView> kShadowLengths = {
+    u"shadowX", u"shadowY", u"shadowBlur", u"shadowSpread"};
 
 } // namespace faifo::detail

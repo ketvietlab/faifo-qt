@@ -14,7 +14,7 @@ qreal px(QStringView token) { return Tokens::px(token); }
 
 Profile Profile::ketPlus() {
     Profile p;
-    // `--kv-font-mono` in the mock's fonts-inline.css, then the Két DS stack.
+    // The mono stack in the mock's fonts-inline.css, then the design-system stack.
     p.monoFamilies = QStringList{QStringLiteral("KÉT Sans Mono"), QStringLiteral("SF Mono"),
                                  QStringLiteral("Menlo")} +
                      Tokens::fontFamilies(u"font-mono");

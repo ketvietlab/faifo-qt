@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Generate Qt token tables from the pinned Két Design System tokens.css.
+"""Generate Qt token tables from the pinned Faifo Design tokens.css.
 
-Reads third_party/ket-design-system/tokens.css and writes:
+Reads third_party/faifo-design/tokens.css and writes:
   tokens/faifo-tokens.json                  resolved light and dark values (review artefact)
   src/tokens/generated/FaifoTokenTable.inc  the C++ table FaifoQt::Tokens compiles in
   src/tokens/generated/FaifoTokenSource.inc the source label, as a string literal
 
 Only desktop values are taken: the base `:root` block and the plain
-`[data-kv-design-system]` block of the `ket.theme` layer. Media queries, density
+`[data-faifo-design]` block of the `faifo.theme` layer. Media queries, density
 variants and data-theme selectors are ignored. `light-dark(a, b)` picks a branch per
-theme, `var()` is substituted, `rem` becomes px (16 px root) and `calc(a / b)` is
-evaluated. Run with --check to fail when the committed outputs are stale.
+theme, `var()` is substituted, `rem` becomes px (16 px root), and `calc(a / b)` on
+numbers and `calc(a - b)` on px lengths are evaluated. Run with --check to fail when
+the committed outputs are stale.
 """
 import argparse
 import hashlib
@@ -20,11 +21,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "third_party/ket-design-system/tokens.css"
-SOURCE_INFO = ROOT / "third_party/ket-design-system/SOURCE.json"
+SOURCE = ROOT / "third_party/faifo-design/tokens.css"
+SOURCE_INFO = ROOT / "third_party/faifo-design/SOURCE.json"
 JSON_OUT = ROOT / "tokens/faifo-tokens.json"
 INC_OUT = ROOT / "src/tokens/generated/FaifoTokenTable.inc"
 SOURCE_OUT = ROOT / "src/tokens/generated/FaifoTokenSource.inc"
+PREFIX = "--faifo-"
+SCOPE = "[data-faifo-design]"
 ROOT_PX = 16.0
 THEMES = ("light", "dark")
 NAMED_COLORS = {"transparent": "#00000000", "white": "#ffffff", "black": "#000000"}
@@ -56,9 +59,9 @@ def blocks(text):
 def declarations(text):
     decls = {}
     for selector, body, media in blocks(text):
-        if media or selector not in (":root", "[data-kv-design-system]"):
+        if media or selector not in (":root", SCOPE):
             continue
-        for name, value in re.findall(r"--kv-([a-z0-9-]+)\s*:\s*([^;]+);", body):
+        for name, value in re.findall(re.escape(PREFIX) + r"([a-z0-9-]+)\s*:\s*([^;]+);", body):
             decls[name] = " ".join(value.split())
     return decls
 
@@ -100,29 +103,35 @@ def replace_calls(value, function, handler):
 
 def resolve(name, theme, decls, seen=()):
     if name in seen:
-        raise ValueError(f"cycle at --kv-{name}")
+        raise ValueError(f"cycle at {PREFIX}{name}")
     value = decls[name]
     value = replace_calls(value, "light-dark", lambda a: a[0] if theme == "light" else a[1])
 
     def substitute(args):
-        ref = args[0].removeprefix("--kv-")
+        ref = args[0].removeprefix(PREFIX)
         if ref in decls:
             return resolve(ref, theme, decls, seen + (name,))
         if len(args) > 1:
             return args[1]
-        raise ValueError(f"--kv-{name} references unknown --kv-{ref}")
+        raise ValueError(f"{PREFIX}{name} references unknown {PREFIX}{ref}")
 
     value = replace_calls(value, "var", substitute)
     value = re.sub(r"(-?\d*\.?\d+)rem\b", lambda m: f"{float(m.group(1)) * ROOT_PX:g}px", value)
-    value = replace_calls(value, "calc", lambda a: f"{eval_division(a[0]):g}")
+    value = replace_calls(value, "calc", lambda a: eval_binary(a[0]))
     return normalize_colors(value)
 
 
-def eval_division(expression):
-    match = re.fullmatch(r"\s*(-?[\d.]+)\s*/\s*(-?[\d.]+)\s*", expression)
+def eval_binary(expression):
+    """Evaluate `a / b` on numbers, or `a + b` / `a - b` on px lengths."""
+    match = re.fullmatch(r"\s*(-?[\d.]+)(px)?\s*([-+/])\s*(-?[\d.]+)(px)?\s*", expression)
     if not match:
         raise ValueError(f"unsupported calc({expression})")
-    return round(float(match.group(1)) / float(match.group(2)), 6)
+    a, a_unit, op, b, b_unit = match.groups()
+    if op == "/" and not a_unit and not b_unit:
+        return f"{round(float(a) / float(b), 6):g}"
+    if op in "+-" and a_unit and b_unit:
+        return f"{float(a) + (float(b) if op == '+' else -float(b)):g}px"
+    raise ValueError(f"unsupported calc({expression})")
 
 
 def channel(text):

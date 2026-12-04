@@ -24,10 +24,10 @@ flowchart LR
 
 ## Tokens
 
-- Names are the CSS custom property without `--kv-`: `faifo::Tokens::color(u"page-bg", theme)`.
+- Names are the CSS custom property without `--faifo-`: `faifo::Tokens::color(u"page-bg", theme)`.
 - Lengths are logical pixels at 100% zoom (`1rem` = 16 px). Durations are milliseconds.
   Colours are `#RRGGBB` or `#AARRGGBB`.
-- Only the desktop values are generated: the base `:root` and `[data-kv-design-system]`
+- Only the desktop values are generated: the base `:root` and `[data-faifo-design]`
   blocks. Media queries, density variants and `prefers-reduced-motion` are ignored.
 - QML reads the same table as `FaifoTheme.t` with camelCase keys (`FaifoTheme.t.pageBg`).
 - A terminal draws the 16 ANSI colours from `terminal-ansi-0` … `terminal-ansi-15`
@@ -67,10 +67,13 @@ See [decision 0004](decisions/0004-runtime-color-overrides.md).
 
 ### Updating the design system
 
-1. Copy `tokens.css` from the new `@ketvietlab/design-system` revision into
-   `third_party/ket-design-system/`, and update `SOURCE.json` (version, revision, sha256).
+1. Copy `packages/faifo-design/src/foundations/tokens.css` from the new
+   [faifo-design](https://github.com/ketvietlab/faifo-design) release tag into
+   `third_party/faifo-design/`, and update `SOURCE.json` (version, revision, sha256).
 2. Run `python3 tools/generate_tokens.py` and review the diff of `tokens/faifo-tokens.json`.
 3. Run the tests and compare the kitchensink pages in light and dark.
+
+The source moved from Két DS to Faifo Design in [decision 0006](decisions/0006-faifo-design-token-source.md).
 
 ## Appearance and zoom
 
@@ -269,13 +272,14 @@ search logic. The app filters the palette's groups as its query changes.
 
 ## Fonts
 
-The kit does not bundle fonts. `font-sans` names KÉT Sans, then Inter. The first
-installed family is used, and otherwise the platform font. An app that is licensed to
-ship KÉT Sans or Inter registers it with `QFontDatabase` before creating windows.
+The kit does not bundle fonts. `font-sans` names Porto Faifo Sans, then Inter, and
+`font-mono` names Porto Faifo Mono, then SF Mono. The first installed family is used, and
+otherwise the platform font. An app that ships Porto Faifo (SIL OFL 1.1) or Inter
+registers it with `QFontDatabase` before creating windows.
 
 Code (diffs, code blocks, inline code and paths) uses `Profile::monoFamilies`:
-the KetPlus profile follows the mock's `--kv-font-mono` (KÉT Sans Mono, SF Mono, Menlo,
-then the `font-mono` token), and the Két DS profile uses the `font-mono` token alone.
+the KetPlus profile follows the mock's mono stack (KÉT Sans Mono, SF Mono, Menlo,
+then the `font-mono` token), and the design-system profile uses the `font-mono` token alone.
 `Profile::monoFamily()` returns the first installed one.
 
 Family names match without regard to case or accents

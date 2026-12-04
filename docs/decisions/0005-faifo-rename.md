@@ -36,6 +36,7 @@ The rename changes no token, recipe, metric or drawing. What does not change:
   `KET_SYMBOL_*`, `KetSymbol*`): it is the icon set's published name and its credit.
 - The token source stays the pinned Két DS `tokens.css` until a separate change moves it to
   a Faifo Design release, with its own review of the values that differ.
+  Decision 0006 made that move.
 - `Profile::ketPlus()` and other product names stay until those products are renamed.
 - The repository is renamed `faifo-qt` after this change lands; GitHub redirects the old
   address.

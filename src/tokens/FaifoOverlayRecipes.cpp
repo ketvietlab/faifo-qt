@@ -19,16 +19,25 @@ const Profile& profile() { return Profile::current(); }
 
 Shadow shadowToken(QStringView name, Theme theme) {
     static const QRegularExpression pattern(QStringLiteral(
-        R"(^(-?[\d.]+)(?:px)? (-?[\d.]+)(?:px)? ([\d.]+)(?:px)?(?: -?[\d.]+px)? (#[0-9a-fA-F]+))"));
-    Shadow shadow;
-    const QRegularExpressionMatch match = pattern.match(Tokens::raw(name, theme));
-    if (!match.hasMatch())
-        return shadow;
-    shadow.x = match.captured(1).toDouble();
-    shadow.y = match.captured(2).toDouble();
-    shadow.blur = match.captured(3).toDouble();
-    shadow.color = QColor::fromString(match.captured(4));
-    return shadow;
+        R"(^(-?[\d.]+)(?:px)? (-?[\d.]+)(?:px)? ([\d.]+)(?:px)?(?: (-?[\d.]+)px)? (#[0-9a-fA-F]+)$)"));
+    Shadow widest;
+    // Layers are separated by commas; colours are hex, so no layer holds one. Inset
+    // layers do not match and are skipped.
+    const QStringList layers = Tokens::raw(name, theme).split(u',');
+    for (const QString& layer : layers) {
+        const QRegularExpressionMatch match = pattern.match(layer.trimmed());
+        if (!match.hasMatch())
+            continue;
+        const qreal blur = match.captured(3).toDouble();
+        if (widest.color.isValid() && blur < widest.blur)
+            continue;
+        widest.x = match.captured(1).toDouble();
+        widest.y = match.captured(2).toDouble();
+        widest.blur = blur;
+        widest.spread = match.captured(4).toDouble();
+        widest.color = QColor::fromString(match.captured(5));
+    }
+    return widest;
 }
 
 BannerRecipe bannerRecipe(BannerTone tone, Theme theme) {
@@ -214,6 +223,7 @@ QVariantMap toVariantMap(const ToastRecipe& r) {
                   {"shadowX", r.shadow.x},
                   {"shadowY", r.shadow.y},
                   {"shadowBlur", r.shadow.blur},
+                  {"shadowSpread", r.shadow.spread},
                   {"shadowColor", r.shadow.color},
                   {"radius", r.radius},
                   {"paddingInline", r.paddingInline},
@@ -235,6 +245,7 @@ QVariantMap toVariantMap(const DialogRecipe& r) {
                   {"shadowX", r.shadow.x},
                   {"shadowY", r.shadow.y},
                   {"shadowBlur", r.shadow.blur},
+                  {"shadowSpread", r.shadow.spread},
                   {"shadowColor", r.shadow.color},
                   {"width", r.width},
                   {"radius", r.radius},
@@ -255,6 +266,7 @@ QVariantMap toVariantMap(const MenuRecipe& r) {
                   {"shadowX", r.shadow.x},
                   {"shadowY", r.shadow.y},
                   {"shadowBlur", r.shadow.blur},
+                  {"shadowSpread", r.shadow.spread},
                   {"shadowColor", r.shadow.color},
                   {"minWidth", r.minWidth},
                   {"maxWidth", r.maxWidth},

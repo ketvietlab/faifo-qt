@@ -314,6 +314,7 @@ QVariantMap toVariantMap(const ComposerRecipe& r) {
                   {"shadowX", r.shadow.x},
                   {"shadowY", r.shadow.y},
                   {"shadowBlur", r.shadow.blur},
+                  {"shadowSpread", r.shadow.spread},
                   {"shadowColor", r.shadow.color},
                   {"radius", r.radius},
                   {"padding", r.padding},

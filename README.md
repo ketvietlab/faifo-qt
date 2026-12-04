@@ -1,10 +1,10 @@
 # FaifoQt
 
-Két Design System components for Qt 6.8 or later, shared by KetPlus, KétChat and Lampion
+Faifo Design components for Qt 6.8 or later, shared by KetPlus, KétChat and Lampion
 OS. Qt Widgets and Qt Quick draw the same components from the same tokens and recipes, so an
 app looks the same in both toolkits and on macOS, Windows and Linux.
 
-- `FaifoQt::Tokens`: design-system tokens generated from the pinned Két DS `tokens.css`,
+- `FaifoQt::Tokens`: design-system tokens generated from the pinned Faifo Design `tokens.css`,
   the shared theme state (`faifo::Appearance`) and component recipes.
 - `FaifoQt::Icons`: Két Symbol icons with their size and weight rules (`faifo::Icons`).
 - `FaifoQt::Widgets`: `faifo::Style` (Fusion-based), `faifo::Button`, `faifo::IconButton`,
@@ -98,8 +98,9 @@ FaifoButton { text: qsTr("Save"); variant: FaifoTheme.ButtonVariant.Primary }
 ## Licence
 
 FaifoQt is licensed under the [Mozilla Public License 2.0](LICENSE). The pinned
-`third_party/ket-design-system/tokens.css` is MIT-licensed
-([licence](third_party/ket-design-system/LICENSE)). The Két Symbol icons in
+`third_party/faifo-design/tokens.css` comes from the faifo-design package and is
+MIT-licensed ([licence](third_party/faifo-design/LICENSE); its icon and font sections cover
+files that are not vendored here). The Két Symbol icons in
 `third_party/ket-symbol/` are separate files under CC BY 4.0
 ([notice](third_party/ket-symbol/NOTICE)): "Két Symbol © 2026 Két Việt, CC BY 4.0".
 The names Két, Két Symbol and Lampion are trademarks and are not licensed. Run

@@ -25,8 +25,8 @@ class TokensTest final : public QObject {
   private slots:
     void resolvesThemeBranches() {
         // light-dark() picks a branch per theme; var() chains resolve to the final value.
-        QCOMPARE(Tokens::color(u"page-bg", Theme::Light), QColor(QStringLiteral("#f7f5f5")));
-        QCOMPARE(Tokens::color(u"page-bg", Theme::Dark), QColor(QStringLiteral("#1b1f24")));
+        QCOMPARE(Tokens::color(u"page-bg", Theme::Light), QColor(QStringLiteral("#f0eeee")));
+        QCOMPARE(Tokens::color(u"page-bg", Theme::Dark), QColor(QStringLiteral("#181b20")));
         QCOMPARE(Tokens::color(u"action-primary-bg", Theme::Light),
                  QColor(QStringLiteral("#365fd6")));
     }
@@ -121,7 +121,7 @@ class TokensTest final : public QObject {
 
     void fontStacksDropGenericFamilies() {
         const QStringList families = Tokens::fontFamilies(u"font-sans");
-        QCOMPARE(families.value(0), QStringLiteral("KÉT Sans"));
+        QCOMPARE(families.value(0), QStringLiteral("Porto Faifo Sans"));
         QVERIFY(!families.contains(QStringLiteral("sans-serif")));
     }
 
@@ -162,10 +162,10 @@ class TokensTest final : public QObject {
     void mapsUseCamelCase() {
         const QVariantMap map = Tokens::map(Theme::Dark);
         QCOMPARE(map.value(QStringLiteral("pageBg")).value<QColor>(),
-                 QColor(QStringLiteral("#1b1f24")));
+                 QColor(QStringLiteral("#181b20")));
         QCOMPARE(map.value(QStringLiteral("controlHeightMd")).toReal(), 32.0);
         QCOMPARE(Tokens::camelCase(u"space-0-5"), QStringLiteral("space05"));
-        QVERIFY(Tokens::source().startsWith(QStringLiteral("@ketvietlab/design-system ")));
+        QVERIFY(Tokens::source().startsWith(QStringLiteral("faifo-design ")));
     }
 
     void buttonRecipesFollowState() {
@@ -356,11 +356,18 @@ class TokensTest final : public QObject {
     }
 
     void shadowTokensParse() {
+        // shadow-md has two layers; the kit draws the widest, with its negative spread.
+        QVERIFY(Tokens::raw(u"shadow-md", Theme::Light).contains(u','));
         const Shadow shadow = shadowToken(u"shadow-md", Theme::Light);
         QCOMPARE(shadow.x, 0.0);
         QCOMPARE(shadow.y, 8.0);
         QCOMPARE(shadow.blur, 20.0);
+        QCOMPARE(shadow.spread, -4.0);
         QVERIFY(shadow.color.isValid() && shadow.color.alpha() > 0);
+        const Shadow single = shadowToken(u"shadow-xs", Theme::Dark);
+        QCOMPARE(single.y, 1.0);
+        QCOMPARE(single.blur, 2.0);
+        QCOMPARE(single.spread, 0.0);
         QVERIFY(!shadowToken(u"no-such-shadow", Theme::Light).color.isValid());
     }
 

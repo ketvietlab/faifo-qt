@@ -10,7 +10,7 @@ class QApplication;
 
 namespace faifo {
 
-// Fusion-based style that renders Qt Widgets from Két Design System tokens, so a
+// Fusion-based style that renders Qt Widgets from Faifo Design tokens, so a
 // window looks the same on macOS, Windows and Linux. install() also keeps the
 // application palette and font in step with faifo::Appearance.
 class Style final : public QProxyStyle {

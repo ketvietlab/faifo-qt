@@ -185,7 +185,7 @@ KitchenSinkWindow::KitchenSinkWindow(QWidget* parent) : QWidget(parent) {
     const int inset = qRound(Tokens::px(u"space-4"));
     bar->setContentsMargins(inset, qRound(Tokens::px(u"space-2")), inset,
                             qRound(Tokens::px(u"space-2")));
-    bar->addWidget(new TokenLabel(QStringLiteral("Két Design System for Qt · ") + Tokens::source(),
+    bar->addWidget(new TokenLabel(QStringLiteral("Faifo Design for Qt · ") + Tokens::source(),
                                   QStringLiteral("text-muted"), QStringLiteral("text-sm"), 400,
                                   this, false));
     bar->addStretch();

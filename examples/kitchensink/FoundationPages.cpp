@@ -2,6 +2,7 @@
 #include "FoundationPages.h"
 
 #include "FaifoAppearance.h"
+#include "FaifoRecipes.h"
 #include "KitchenSinkCommon.h"
 
 #include <QGraphicsDropShadowEffect>
@@ -9,7 +10,6 @@
 #include <QHeaderView>
 #include <QLineEdit>
 #include <QPainter>
-#include <QRegularExpression>
 #include <QTableWidget>
 #include <QVBoxLayout>
 
@@ -31,7 +31,7 @@ class Swatch final : public Sample {
   public:
     Swatch(QString token, QWidget* parent) : Sample(parent), token_(std::move(token)) {
         setFixedSize(176, 76);
-        setToolTip(QStringLiteral("--kv-") + token_);
+        setToolTip(QStringLiteral("--faifo-") + token_);
     }
 
   protected:
@@ -143,7 +143,7 @@ class TextSample final : public Sample {
 class ShadowCard final : public Sample {
   public:
     ShadowCard(QString token, QWidget* parent) : Sample(parent), token_(std::move(token)) {
-        setFixedSize(180, 96);
+        setFixedSize(200, 96);
         connect(&Appearance::instance(), &Appearance::themeChanged, this, &ShadowCard::applyShadow);
         applyShadow();
     }
@@ -166,19 +166,26 @@ class ShadowCard final : public Sample {
         font.setWeight(QFont::Normal);
         p.setFont(font);
         p.setPen(Tokens::color(u"text-muted", theme()));
-        p.drawText(rect().adjusted(8, 22, -8, 0), Qt::AlignCenter, Tokens::raw(token_, theme()));
+        // The layer the kit draws; the token's other layers would not fit the card.
+        const Shadow shadow = shadowToken(token_, theme());
+        const QString drawn = QStringLiteral("%1 %2px %3px %4px %5")
+                                  .arg(shadow.x)
+                                  .arg(shadow.y)
+                                  .arg(shadow.blur)
+                                  .arg(shadow.spread)
+                                  .arg(shadow.color.name(QColor::HexArgb));
+        p.drawText(rect().adjusted(8, 22, -8, 0), Qt::AlignCenter, drawn);
     }
 
   private:
     void applyShadow() {
-        static const QRegularExpression shadow(QStringLiteral(
-            R"(^(-?[\d.]+)(?:px)? (-?[\d.]+)(?:px)? ([\d.]+)px(?: [\d.]+px)? (#[0-9a-f]+))"));
-        const QRegularExpressionMatch m = shadow.match(Tokens::raw(token_, theme()));
+        // The token's widest layer, as the kit draws it; the effect cannot show a spread.
+        const Shadow shadow = shadowToken(token_, theme());
         auto* effect = new QGraphicsDropShadowEffect(this);
-        if (m.hasMatch()) {
-            effect->setOffset(m.captured(1).toDouble(), m.captured(2).toDouble());
-            effect->setBlurRadius(m.captured(3).toDouble());
-            effect->setColor(QColor::fromString(m.captured(4)));
+        if (shadow.color.isValid()) {
+            effect->setOffset(shadow.x, shadow.y);
+            effect->setBlurRadius(shadow.blur);
+            effect->setColor(shadow.color);
         }
         setGraphicsEffect(effect); // replaces and deletes the previous effect
     }
@@ -240,7 +247,9 @@ QWidget* coloursPage() {
     const ColourGroup groups[] = {
         {"Surfaces",
          {QStringLiteral("page"), QStringLiteral("panel"), QStringLiteral("surface"),
-          QStringLiteral("sidebar"), QStringLiteral("right-rail"), QStringLiteral("app")}},
+          QStringLiteral("sidebar"), QStringLiteral("right-rail"), QStringLiteral("app"),
+          QStringLiteral("flat")}},
+        {"Grouped surfaces", {QStringLiteral("grouped")}},
         {"Text",
          {QStringLiteral("text"), QStringLiteral("on-accent"), QStringLiteral("tab"),
           QStringLiteral("nav")}},
@@ -253,7 +262,9 @@ QWidget* coloursPage() {
          {QStringLiteral("info"), QStringLiteral("success"), QStringLiteral("positive"),
           QStringLiteral("warning"), QStringLiteral("danger"), QStringLiteral("badge")}},
         {"Data", {QStringLiteral("chart"), QStringLiteral("table")}},
-        {"Compatibility aliases (--kv-color-*)", {QStringLiteral("color")}},
+        {"Selection and utilities",
+         {QStringLiteral("selection"), QStringLiteral("scrollbar"), QStringLiteral("qr-code")}},
+        {"Compatibility aliases (--faifo-color-*)", {QStringLiteral("color")}},
         {"Reference palette", {QStringLiteral("ref")}},
     };
     for (const ColourGroup& group : groups) {
@@ -270,8 +281,9 @@ QWidget* coloursPage() {
 QWidget* typographyPage() {
     PageFrame frame = makePage(
         QStringLiteral("Typography"),
-        QStringLiteral("Type scale with its line heights, weights and the monospace stack. "
-                       "KÉT Sans is used when installed, then Inter, then the platform font."));
+        QStringLiteral(
+            "Type scale with its line heights, weights and the monospace stack. "
+            "Porto Faifo Sans is used when installed, then Inter, then the platform font."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Scale"), frame.page));
     const QStringList sizes{QStringLiteral("2xs"), QStringLiteral("xs"),  QStringLiteral("sm"),
                             QStringLiteral("md"),  QStringLiteral("lg"),  QStringLiteral("xl"),
@@ -324,11 +336,11 @@ QWidget* spacingPage() {
 QWidget* elevationPage() {
     PageFrame frame =
         makePage(QStringLiteral("Elevation"),
-                 QStringLiteral("Shadow tokens on a panel surface. Qt draws the first "
-                                "layer of each CSS shadow without spread."));
+                 QStringLiteral("Shadow tokens on a panel surface. The kit draws the widest "
+                                "layer of each CSS shadow; this preview leaves out its spread."));
     QList<QWidget*> cards;
-    for (const char* name :
-         {"shadow-xs", "shadow-sm", "shadow-md", "shadow-popover", "shadow-float"})
+    for (const char* name : {"shadow-control", "shadow-xs", "shadow-sm", "shadow-md",
+                             "shadow-popover", "shadow-float", "shadow-dialog"})
         cards.append(new ShadowCard(QString::fromLatin1(name), frame.page));
     frame.body->addSpacing(qRound(Tokens::px(u"space-4")));
     // Room around the cards so their shadows are not clipped by the page.

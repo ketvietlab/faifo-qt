@@ -162,6 +162,7 @@ QVariantMap toVariantMap(const MentionPickerRecipe& r) {
                   {"shadowX", r.shadow.x},
                   {"shadowY", r.shadow.y},
                   {"shadowBlur", r.shadow.blur},
+                  {"shadowSpread", r.shadow.spread},
                   {"shadowColor", r.shadow.color},
                   {"maxWidth", r.maxWidth},
                   {"padding", r.padding},
