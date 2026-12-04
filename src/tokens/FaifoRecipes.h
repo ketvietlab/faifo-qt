@@ -133,11 +133,13 @@ struct FieldRowRecipe {
     qreal rowGap = 0;
 };
 
-// One parsed shadow token layer ("x y blur colour"; spread is ignored).
+// One parsed shadow token layer ("x y blur [spread] colour"). A token with several
+// layers yields its widest one, which carries most of the shadow.
 struct Shadow {
     qreal x = 0;
     qreal y = 0;
     qreal blur = 0;
+    qreal spread = 0;
     QColor color;
 };
 

@@ -116,6 +116,7 @@ Basic.Popup {
             shadowX: picker.recipe.shadowX
             shadowY: picker.recipe.shadowY
             shadowBlur: picker.recipe.shadowBlur
+            shadowSpread: picker.recipe.shadowSpread
             shadowColor: picker.recipe.shadowColor
         }
 

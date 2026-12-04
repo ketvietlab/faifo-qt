@@ -1,1 +1,1 @@
-u"@ketvietlab/design-system 0.1.44 (18609c97)"
+u"faifo-design 0.4.0 (7bfed95e)"

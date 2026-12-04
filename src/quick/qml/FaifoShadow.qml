@@ -2,7 +2,8 @@
 import QtQuick
 
 // A CSS-like box shadow under a rounded rectangle, drawn with concentric translucent
-// layers as the Widgets layer does, so it needs no shader effect. Fill the shadowed item.
+// layers as the Widgets layer does, so it needs no shader effect. The spread grows (or,
+// when negative, shrinks) the item before the blur. Fill the shadowed item.
 Item {
     id: shadow
 
@@ -10,6 +11,7 @@ Item {
     property real shadowX
     property real shadowY
     property real shadowBlur
+    property real shadowSpread
     property color shadowColor: "transparent"
     readonly property int layers: Math.max(4, Math.min(16, Math.round(shadowBlur / 2)))
 
@@ -19,7 +21,7 @@ Item {
         // Equal layers from half the blur inside the edge to half outside it, as
         // faifo::detail::paintShadow draws them.
         Rectangle {
-            readonly property real grow: shadow.shadowBlur / 2
+            readonly property real grow: shadow.shadowSpread + shadow.shadowBlur / 2
                                          * (2 * (index + 0.5) / shadow.layers - 1)
             x: shadow.shadowX - grow
             y: shadow.shadowY - grow

@@ -114,6 +114,7 @@ Basic.Dialog {
             shadowX: dialog.recipe.shadowX
             shadowY: dialog.recipe.shadowY
             shadowBlur: dialog.recipe.shadowBlur
+            shadowSpread: dialog.recipe.shadowSpread
             shadowColor: dialog.recipe.shadowColor
         }
 

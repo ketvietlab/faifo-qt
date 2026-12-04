@@ -94,6 +94,7 @@ Basic.Popup {
             shadowX: popover.recipe.shadowX
             shadowY: popover.recipe.shadowY
             shadowBlur: popover.recipe.shadowBlur
+            shadowSpread: popover.recipe.shadowSpread
             shadowColor: popover.recipe.shadowColor
         }
 

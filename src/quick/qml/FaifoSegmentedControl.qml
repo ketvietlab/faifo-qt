@@ -72,6 +72,7 @@ Basic.Control {
                     shadowX: segment.recipe.shadowX
                     shadowY: segment.recipe.shadowY
                     shadowBlur: segment.recipe.shadowBlur
+                    shadowSpread: segment.recipe.shadowSpread
                     shadowColor: segment.recipe.shadowColor
                 }
 

@@ -121,7 +121,7 @@ class TokensTest final : public QObject {
 
     void fontStacksDropGenericFamilies() {
         const QStringList families = Tokens::fontFamilies(u"font-sans");
-        QCOMPARE(families.value(0), QStringLiteral("KÉT Sans"));
+        QCOMPARE(families.value(0), QStringLiteral("Porto Faifo Sans"));
         QVERIFY(!families.contains(QStringLiteral("sans-serif")));
     }
 
@@ -356,11 +356,18 @@ class TokensTest final : public QObject {
     }
 
     void shadowTokensParse() {
+        // shadow-md has two layers; the kit draws the widest, with its negative spread.
+        QVERIFY(Tokens::raw(u"shadow-md", Theme::Light).contains(u','));
         const Shadow shadow = shadowToken(u"shadow-md", Theme::Light);
         QCOMPARE(shadow.x, 0.0);
         QCOMPARE(shadow.y, 8.0);
         QCOMPARE(shadow.blur, 20.0);
+        QCOMPARE(shadow.spread, -4.0);
         QVERIFY(shadow.color.isValid() && shadow.color.alpha() > 0);
+        const Shadow single = shadowToken(u"shadow-xs", Theme::Dark);
+        QCOMPARE(single.y, 1.0);
+        QCOMPARE(single.blur, 2.0);
+        QCOMPARE(single.spread, 0.0);
         QVERIFY(!shadowToken(u"no-such-shadow", Theme::Light).color.isValid());
     }
 

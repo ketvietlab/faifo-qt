@@ -15,9 +15,9 @@ enum class Theme { Light, Dark };
 
 enum class TokenKind { Color, Length, Number, Duration, Easing, Shadow, Font, Other };
 
-// Access to the Két Design System tokens compiled into FaifoQt::Tokens.
+// Access to the Faifo Design tokens compiled into FaifoQt::Tokens.
 // Appearance can override existing color values; names, kinds and metrics stay fixed.
-// Names are the CSS custom property without the `--kv-` prefix, e.g. "page-bg".
+// Names are the CSS custom property without the `--faifo-` prefix, e.g. "page-bg".
 // Lengths are logical pixels at 100% zoom; durations are milliseconds.
 class Tokens final {
   public:
@@ -46,7 +46,7 @@ class Tokens final {
     [[nodiscard]] static QVariantMap map(Theme theme);
     [[nodiscard]] static QString camelCase(QStringView name);
 
-    // Source of the compiled table, e.g. "@ketvietlab/design-system 0.1.44 (e8adee2d)".
+    // Source of the compiled table, e.g. "faifo-design 0.4.0 (7bfed95e)".
     [[nodiscard]] static QString source();
 
   private:

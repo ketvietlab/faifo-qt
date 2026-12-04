@@ -47,6 +47,7 @@ Basic.Menu {
             shadowX: menu.recipe.shadowX
             shadowY: menu.recipe.shadowY
             shadowBlur: menu.recipe.shadowBlur
+            shadowSpread: menu.recipe.shadowSpread
             shadowColor: menu.recipe.shadowColor
         }
 

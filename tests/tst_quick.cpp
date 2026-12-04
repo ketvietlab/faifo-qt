@@ -248,7 +248,7 @@ class QuickTest final : public QObject {
                                      "string source: FaifoTheme.source }\n"));
         QVERIFY(root);
         QCOMPARE(root->property("page").value<QColor>(), Tokens::color(u"page-bg", Theme::Light));
-        QVERIFY(root->property("source").toString().contains(QStringLiteral("0.1.44")));
+        QVERIFY(root->property("source").toString().contains(QStringLiteral("0.4.0")));
         Appearance::instance().setMode(Appearance::Mode::Dark);
         QCOMPARE(root->property("page").value<QColor>(), Tokens::color(u"page-bg", Theme::Dark));
     }

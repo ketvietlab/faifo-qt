@@ -69,6 +69,7 @@ Basic.Popup {
             shadowX: toast.recipe.shadowX
             shadowY: toast.recipe.shadowY
             shadowBlur: toast.recipe.shadowBlur
+            shadowSpread: toast.recipe.shadowSpread
             shadowColor: toast.recipe.shadowColor
         }
 

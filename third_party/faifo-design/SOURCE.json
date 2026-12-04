@@ -1,0 +1,9 @@
+{
+  "package": "faifo-design",
+  "version": "0.4.0",
+  "repository": "https://github.com/ketvietlab/faifo-design",
+  "path": "packages/faifo-design/src/foundations/tokens.css",
+  "revision": "7bfed95e6a5e990b88d0430b1eb82846048ddca0",
+  "license": "MIT AND ISC AND OFL-1.1",
+  "sha256": "b059766cf5b7631a622fcc36e4f3fc370554f22eabd908504c022312a855f360"
+}

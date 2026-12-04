@@ -64,6 +64,7 @@ QVariantMap toVariantMap(const PopoverRecipe& r) {
                   {"shadowX", r.shadow.x},
                   {"shadowY", r.shadow.y},
                   {"shadowBlur", r.shadow.blur},
+                  {"shadowSpread", r.shadow.spread},
                   {"shadowColor", r.shadow.color},
                   {"width", r.width},
                   {"padding", r.padding},

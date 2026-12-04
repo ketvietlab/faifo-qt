@@ -8,7 +8,7 @@ Read `docs/architecture.md` and `docs/decisions/` before changing code.
 
 ## Rules
 
-- Tokens come only from the pinned Két Design System `tokens.css`. Never edit
+- Tokens come only from the pinned Faifo Design `tokens.css`. Never edit
   `src/tokens/generated/` or `tokens/faifo-tokens.json` by hand; run
   `python3 tools/generate_tokens.py`.
 - A component is a recipe first (`src/tokens/FaifoRecipes.*`). The Widgets and Qt Quick

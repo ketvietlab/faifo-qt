@@ -265,6 +265,7 @@ Basic.Popup {
             shadowX: spotlight.recipe.shadowX
             shadowY: spotlight.recipe.shadowY
             shadowBlur: spotlight.recipe.shadowBlur
+            shadowSpread: spotlight.recipe.shadowSpread
             shadowColor: spotlight.recipe.shadowColor
         }
 
