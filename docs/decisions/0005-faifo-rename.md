@@ -18,6 +18,7 @@ Every kit name moves to Faifo in one change, with no aliases for the old names:
 | Before | After |
 |---|---|
 | `namespace ket`, `ket::Button` | `namespace faifo`, `faifo::Button` |
+| Style sheet selector `ket--Button` | `faifo--Button` |
 | `KetTheme`, `KetButton`, every `Ket*` type and file | `FaifoTheme`, `FaifoButton`, `Faifo*` |
 | QML module `Ket`, `import Ket`, `qrc:/qt/qml/Ket/` | `Faifo`, `import Faifo`, `qrc:/qt/qml/Faifo/` |
 | `KetQt::Tokens`, `find_package(KetQt)`, `KETQT_*` options, `ketqt_*` targets | `FaifoQt::Tokens`, `find_package(FaifoQt)`, `FAIFOQT_*`, `faifoqt_*` |
