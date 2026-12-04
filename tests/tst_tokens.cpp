@@ -437,6 +437,8 @@ class TokensTest final : public QObject {
         QVERIFY(on.shadow.color.isValid());
         QCOMPARE(segmentRecipe(false, {}, Theme::Light).text,
                  Tokens::color(u"text-muted", Theme::Light));
+        QCOMPARE(on.iconSize, 16.0);
+        QCOMPARE(on.iconGap, 7.0);
 
         QCOMPARE(tabBarRecipe(Theme::Light).height, 41.0);
         const TabRecipe tab = tabRecipe(true, {}, Theme::Light);

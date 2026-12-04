@@ -102,6 +102,8 @@ Profile Profile::ketPlus() {
     p.segmentPaddingInline = 12;
     p.segmentPaddingBlock = 5;
     p.segmentFontPixels = px(u"text-sm"); // kp-text-md, 13 px
+    p.segmentIconSize = 16;               // the sidebar's Agent Workspace | Connections switch
+    p.segmentIconGap = 7;                 // as `.btn`
     p.tabHeight = 41;                     // `.file-tabs`
     p.tabPaddingInline = 15;
     p.tabGap = 8;

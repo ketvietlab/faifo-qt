@@ -255,7 +255,9 @@ QVariantMap QuickTheme::segmentRecipe(bool dark, qreal zoom, bool selected, bool
                                       bool enabled, bool focused) const {
     const InteractionState state{hovered, false, enabled, focused};
     QVariantMap recipe = toVariantMap(faifo::segmentRecipe(selected, state, themeOf(dark)));
-    scaleLengths(recipe, zoom, {u"radius", u"paddingInline", u"paddingBlock", u"fontPixels"});
+    scaleLengths(
+        recipe, zoom,
+        {u"radius", u"paddingInline", u"paddingBlock", u"fontPixels", u"iconSize", u"iconGap"});
     scaleLengths(recipe, zoom, kShadowLengths);
     return recipe;
 }

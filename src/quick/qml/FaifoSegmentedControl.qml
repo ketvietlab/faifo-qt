@@ -4,11 +4,17 @@ import QtQuick.Controls.Basic as Basic
 import Faifo
 
 // Segmented control (`.pill-tabs`); it draws faifo::segmentedRecipe and faifo::segmentRecipe,
-// as faifo::SegmentedControl does. Arrow keys, Home and End move the selection.
+// as faifo::SegmentedControl does. Arrow keys, Home and End move the selection. `icons` gives
+// segments a leading Két Symbol icon; with `iconOnly` they show the icon alone, and their text
+// becomes the tooltip and stays the accessible name.
 Basic.Control {
     id: control
 
     property var options: []
+    // Két Symbol codes, one per option in the same order; "" leaves that segment without one.
+    property var icons: []
+    property bool iconOnly: false
+    readonly property bool hasIcons: icons.some(code => !!code)
     property int currentIndex: 0
     property bool expanding: false
     property int previewHovered: -1
@@ -52,10 +58,16 @@ Basic.Control {
                     FaifoTheme.dark, FaifoTheme.zoom, selected,
                     area.containsMouse || control.previewHovered === index, control.enabled,
                     control.visualFocus && selected)
-                readonly property real natural: label.implicitWidth + 2 * recipe.paddingInline
+                readonly property string iconName: control.icons[index] || ""
+                readonly property bool showText: !control.iconOnly || iconName === ""
+                readonly property real natural: (iconName !== "" ? recipe.iconSize : 0)
+                    + (iconName !== "" && showText ? recipe.iconGap : 0)
+                    + (showText ? label.implicitWidth : 0) + 2 * recipe.paddingInline
 
                 implicitWidth: natural
-                implicitHeight: label.implicitHeight + 2 * recipe.paddingBlock
+                // An icon never makes a segment shorter than a text one beside it.
+                implicitHeight: Math.max(label.implicitHeight, control.hasIcons ? recipe.iconSize : 0)
+                                + 2 * recipe.paddingBlock
                 width: control.expanding && control.options.length > 0
                        ? (control.availableWidth - (control.options.length - 1) * control.recipe.spacing)
                          / control.options.length
@@ -84,13 +96,27 @@ Basic.Control {
                     border.color: segment.recipe.focusRing
                 }
 
-                Text {
-                    id: label
+                Row {
                     anchors.centerIn: parent
-                    text: segment.modelData
-                    color: segment.recipe.text
-                    font.family: FaifoTheme.fontFamily
-                    font.pixelSize: segment.recipe.fontPixels
+                    spacing: segment.recipe.iconGap
+
+                    FaifoIcon {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: segment.iconName !== ""
+                        name: segment.iconName
+                        box: segment.recipe.iconSize
+                        color: segment.recipe.text
+                    }
+
+                    Text {
+                        id: label
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: segment.showText
+                        text: segment.modelData
+                        color: segment.recipe.text
+                        font.family: FaifoTheme.fontFamily
+                        font.pixelSize: segment.recipe.fontPixels
+                    }
                 }
 
                 MouseArea {
@@ -98,6 +124,11 @@ Basic.Control {
                     anchors.fill: parent
                     hoverEnabled: true
                     onClicked: { control.forceActiveFocus(Qt.MouseFocusReason); control.select(segment.index) }
+                }
+
+                FaifoToolTip {
+                    visible: !segment.showText && area.containsMouse
+                    text: segment.modelData
                 }
             }
         }

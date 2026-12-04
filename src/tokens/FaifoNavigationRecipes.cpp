@@ -84,6 +84,8 @@ SegmentRecipe segmentRecipe(bool selected, const InteractionState& state, Theme 
     recipe.paddingInline = profile().segmentPaddingInline;
     recipe.paddingBlock = profile().segmentPaddingBlock;
     recipe.fontPixels = profile().segmentFontPixels;
+    recipe.iconSize = profile().segmentIconSize;
+    recipe.iconGap = profile().segmentIconGap;
     recipe.opacity = state.enabled ? 1.0 : profile().disabledOpacity;
     return recipe;
 }
@@ -213,6 +215,8 @@ QVariantMap toVariantMap(const SegmentRecipe& r) {
                   {"paddingInline", r.paddingInline},
                   {"paddingBlock", r.paddingBlock},
                   {"fontPixels", r.fontPixels},
+                  {"iconSize", r.iconSize},
+                  {"iconGap", r.iconGap},
                   {"opacity", r.opacity}});
 }
 

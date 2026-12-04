@@ -108,6 +108,34 @@ QWidget* tabs(QWidget* parent) {
     row->addStretch();
     column->addLayout(row);
 
+    // Icons before the labels, and icons alone (the text is the tooltip): resting, hovered and
+    // disabled.
+    auto* iconRow = new QHBoxLayout;
+    iconRow->setSpacing(qRound(Tokens::px(u"space-4")));
+    auto* labelled =
+        new SegmentedControl({QStringLiteral("Files"), QStringLiteral("Changes")}, host);
+    labelled->setIcons({QStringLiteral("folder"), QStringLiteral("branch")});
+    iconRow->addWidget(labelled);
+    const QStringList destinations{QStringLiteral("Agent Workspace"),
+                                   QStringLiteral("Connections")};
+    const QStringList destinationIcons{QStringLiteral("chats"), QStringLiteral("network")};
+    auto* iconsOnly = new SegmentedControl(destinations, host);
+    iconsOnly->setIcons(destinationIcons);
+    iconsOnly->setIconOnly(true);
+    iconRow->addWidget(iconsOnly);
+    auto* iconsHovered = new SegmentedControl(destinations, host);
+    iconsHovered->setIcons(destinationIcons);
+    iconsHovered->setIconOnly(true);
+    iconsHovered->setPreviewHovered(1);
+    iconRow->addWidget(iconsHovered);
+    auto* iconsDisabled = new SegmentedControl(destinations, host);
+    iconsDisabled->setIcons(destinationIcons);
+    iconsDisabled->setIconOnly(true);
+    iconsDisabled->setEnabled(false);
+    iconRow->addWidget(iconsDisabled);
+    iconRow->addStretch();
+    column->addLayout(iconRow);
+
     auto* expanding = new SegmentedControl({QStringLiteral("Claude"), QStringLiteral("Codex"),
                                             QStringLiteral("Cursor"), QStringLiteral("Gemini")},
                                            host);

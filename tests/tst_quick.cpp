@@ -310,12 +310,16 @@ class QuickTest final : public QObject {
             "import QtQuick\nimport Faifo\n"
             "Item { width: 800; height: 600\n"
             "  property alias nav: nav; property alias segments: segments\n"
+            "  property alias iconSegments: iconSegments\n"
             "  property alias tabs: tabs; property alias progress: progress\n"
             "  property alias activity: activity; property alias empty: empty\n"
             "  FaifoNavItem { id: nav; text: \"Files\"; iconName: \"folder\"; count: 3;"
             "               checked: true }\n"
             "  FaifoKbd { text: \"⌘K\" }\n"
             "  FaifoSegmentedControl { id: segments; options: [\"Claude\", \"Codex\"] }\n"
+            "  FaifoSegmentedControl { id: iconSegments; iconOnly: true\n"
+            "    options: [\"Agent Workspace\", \"Connections\"]; icons: [\"chats\", \"network\"] "
+            "}\n"
             "  FaifoTabBar { id: tabs\n"
             "    FaifoTabButton { text: \"README.md\"; iconName: \"file\"; closable: true }\n"
             "    FaifoTabButton { text: \"main.cpp\" } }\n"
@@ -333,6 +337,14 @@ class QuickTest final : public QObject {
         auto* segments = root->property("segments").value<QQuickItem*>();
         QMetaObject::invokeMethod(segments, "select", Q_ARG(QVariant, 1));
         QCOMPARE(segments->property("currentIndex").toInt(), 1);
+        // Icons alone: square segments of the recipe's padding around the icon, as
+        // faifo::SegmentedControl draws them.
+        auto* iconSegments = root->property("iconSegments").value<QQuickItem*>();
+        const SegmentedRecipe track = segmentedRecipe(Theme::Light);
+        const SegmentRecipe segment = segmentRecipe(false, {}, Theme::Light);
+        QCOMPARE(iconSegments->implicitWidth(),
+                 2 * track.padding + track.spacing +
+                     2 * (segment.iconSize + 2 * segment.paddingInline));
         QCOMPARE(root->property("tabs").value<QQuickItem*>()->implicitHeight(), 41.0);
         // Overflowing tabs scroll inside the bar instead of drawing over the tools beside it.
         auto* tabList = root->property("tabs")

@@ -304,6 +304,8 @@ struct SegmentRecipe {
     qreal paddingInline = 0;
     qreal paddingBlock = 0;
     qreal fontPixels = 0;
+    qreal iconSize = 0; // an icon segment: the icon alone, or before the label
+    qreal iconGap = 0;
     qreal opacity = 1.0;
 };
 

@@ -134,6 +134,8 @@ struct Profile {
     qreal segmentPaddingInline = 0;
     qreal segmentPaddingBlock = 0;
     qreal segmentFontPixels = 0;
+    qreal segmentIconSize = 0; // a segment's icon, alone or before its label
+    qreal segmentIconGap = 0;  // icon to label
 
     // Underlined tab strip (file tabs; every QTabBar).
     qreal tabHeight = 0;

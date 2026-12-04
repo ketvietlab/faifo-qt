@@ -95,6 +95,8 @@ Profile Profile::designSystem() {
     p.segmentPaddingInline = px(u"space-3");
     p.segmentPaddingBlock = px(u"space-1");
     p.segmentFontPixels = px(u"text-sm");
+    p.segmentIconSize = 16;
+    p.segmentIconGap = px(u"space-1-5");
     p.tabHeight = px(u"space-10");
     p.tabPaddingInline = px(u"space-4");
     p.tabGap = px(u"space-2");
