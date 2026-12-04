@@ -382,6 +382,11 @@
       "status": "exact"
     },
     {
+      "lucide": "shrink",
+      "code": "shrink",
+      "status": "exact"
+    },
+    {
       "lucide": "slash",
       "code": "slash",
       "status": "exact"
