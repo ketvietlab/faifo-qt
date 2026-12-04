@@ -29,17 +29,24 @@ SegmentedControl::SegmentedControl(const QStringList& options, QWidget* parent)
 
 void SegmentedControl::setOptions(const QStringList& options) {
     options_ = options;
-    current_ = qBound(0, current_, qMax(0, int(options_.size()) - 1));
+    current_ = current_ < 0 ? -1 : qBound(0, current_, qMax(0, int(options_.size()) - 1));
     updateGeometry();
     update();
 }
 
 void SegmentedControl::setCurrentIndex(int index) {
-    if (index < 0 || index >= options_.size() || index == current_)
+    if (index < -1 || index >= options_.size() || index == current_)
         return;
     current_ = index;
     update();
     emit currentChanged(index);
+}
+
+void SegmentedControl::activate(const int index) {
+    if (index < 0 || index >= options_.size())
+        return;
+    setCurrentIndex(index);
+    emit activated(index);
 }
 
 void SegmentedControl::setExpanding(bool expanding) {
@@ -198,8 +205,7 @@ void SegmentedControl::mouseMoveEvent(QMouseEvent* event) {
 
 void SegmentedControl::mousePressEvent(QMouseEvent* event) {
     if (event->button() == Qt::LeftButton) {
-        if (const int index = segmentAt(event->position().toPoint()); index >= 0)
-            setCurrentIndex(index);
+        activate(segmentAt(event->position().toPoint()));
         event->accept();
         return;
     }
@@ -215,23 +221,27 @@ void SegmentedControl::leaveEvent(QEvent* event) {
 void SegmentedControl::keyPressEvent(QKeyEvent* event) {
     const int last = int(options_.size()) - 1;
     const bool rtl = layoutDirection() == Qt::RightToLeft;
+    // With nothing selected, either arrow starts at the first option.
+    int target = current_;
     switch (event->key()) {
     case Qt::Key_Left:
-        setCurrentIndex(qMax(0, current_ + (rtl ? 1 : -1)));
+        target = current_ < 0 ? 0 : qMax(0, current_ + (rtl ? 1 : -1));
         break;
     case Qt::Key_Right:
-        setCurrentIndex(qMin(last, current_ + (rtl ? -1 : 1)));
+        target = current_ < 0 ? 0 : qMin(last, current_ + (rtl ? -1 : 1));
         break;
     case Qt::Key_Home:
-        setCurrentIndex(0);
+        target = 0;
         break;
     case Qt::Key_End:
-        setCurrentIndex(last);
+        target = last;
         break;
     default:
         QWidget::keyPressEvent(event);
         return;
     }
+    if (target != current_)
+        activate(target);
     event->accept();
 }
 
