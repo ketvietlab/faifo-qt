@@ -40,8 +40,9 @@ class IconsTest final : public QObject {
   private slots:
     void everyCodeHasEveryMasterAndWeight() {
         const QStringList codes = Icons::codes();
-        QCOMPARE(codes.size(), 95);
+        QCOMPARE(codes.size(), 96);
         QVERIFY(codes.contains(QStringLiteral("users"))); // teams (ketvietlab/ketplus#469)
+        QVERIFY(codes.contains(QStringLiteral("shrink"))); // KetPlus's Compact window
         // Touch the resources once; the qrc is registered on first use.
         (void)Icons::pixmap(codes.first(), 16, 1, Qt::black);
         for (const QString& code : codes) {

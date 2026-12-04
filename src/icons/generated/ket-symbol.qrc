@@ -79,6 +79,7 @@
     <file alias="light/14/send.svg">../../../third_party/ket-symbol/svg/14/light/send.svg</file>
     <file alias="light/14/settings.svg">../../../third_party/ket-symbol/svg/14/light/settings.svg</file>
     <file alias="light/14/shield.svg">../../../third_party/ket-symbol/svg/14/light/shield.svg</file>
+    <file alias="light/14/shrink.svg">../../../third_party/ket-symbol/svg/14/light/shrink.svg</file>
     <file alias="light/14/slash.svg">../../../third_party/ket-symbol/svg/14/light/slash.svg</file>
     <file alias="light/14/sliders.svg">../../../third_party/ket-symbol/svg/14/light/sliders.svg</file>
     <file alias="light/14/smartphone.svg">../../../third_party/ket-symbol/svg/14/light/smartphone.svg</file>
@@ -174,6 +175,7 @@
     <file alias="light/16/send.svg">../../../third_party/ket-symbol/svg/16/light/send.svg</file>
     <file alias="light/16/settings.svg">../../../third_party/ket-symbol/svg/16/light/settings.svg</file>
     <file alias="light/16/shield.svg">../../../third_party/ket-symbol/svg/16/light/shield.svg</file>
+    <file alias="light/16/shrink.svg">../../../third_party/ket-symbol/svg/16/light/shrink.svg</file>
     <file alias="light/16/slash.svg">../../../third_party/ket-symbol/svg/16/light/slash.svg</file>
     <file alias="light/16/sliders.svg">../../../third_party/ket-symbol/svg/16/light/sliders.svg</file>
     <file alias="light/16/smartphone.svg">../../../third_party/ket-symbol/svg/16/light/smartphone.svg</file>
@@ -269,6 +271,7 @@
     <file alias="light/20/send.svg">../../../third_party/ket-symbol/svg/20/light/send.svg</file>
     <file alias="light/20/settings.svg">../../../third_party/ket-symbol/svg/20/light/settings.svg</file>
     <file alias="light/20/shield.svg">../../../third_party/ket-symbol/svg/20/light/shield.svg</file>
+    <file alias="light/20/shrink.svg">../../../third_party/ket-symbol/svg/20/light/shrink.svg</file>
     <file alias="light/20/slash.svg">../../../third_party/ket-symbol/svg/20/light/slash.svg</file>
     <file alias="light/20/sliders.svg">../../../third_party/ket-symbol/svg/20/light/sliders.svg</file>
     <file alias="light/20/smartphone.svg">../../../third_party/ket-symbol/svg/20/light/smartphone.svg</file>
@@ -364,6 +367,7 @@
     <file alias="light/24/send.svg">../../../third_party/ket-symbol/svg/24/light/send.svg</file>
     <file alias="light/24/settings.svg">../../../third_party/ket-symbol/svg/24/light/settings.svg</file>
     <file alias="light/24/shield.svg">../../../third_party/ket-symbol/svg/24/light/shield.svg</file>
+    <file alias="light/24/shrink.svg">../../../third_party/ket-symbol/svg/24/light/shrink.svg</file>
     <file alias="light/24/slash.svg">../../../third_party/ket-symbol/svg/24/light/slash.svg</file>
     <file alias="light/24/sliders.svg">../../../third_party/ket-symbol/svg/24/light/sliders.svg</file>
     <file alias="light/24/smartphone.svg">../../../third_party/ket-symbol/svg/24/light/smartphone.svg</file>
@@ -459,6 +463,7 @@
     <file alias="regular/14/send.svg">../../../third_party/ket-symbol/svg/14/regular/send.svg</file>
     <file alias="regular/14/settings.svg">../../../third_party/ket-symbol/svg/14/regular/settings.svg</file>
     <file alias="regular/14/shield.svg">../../../third_party/ket-symbol/svg/14/regular/shield.svg</file>
+    <file alias="regular/14/shrink.svg">../../../third_party/ket-symbol/svg/14/regular/shrink.svg</file>
     <file alias="regular/14/slash.svg">../../../third_party/ket-symbol/svg/14/regular/slash.svg</file>
     <file alias="regular/14/sliders.svg">../../../third_party/ket-symbol/svg/14/regular/sliders.svg</file>
     <file alias="regular/14/smartphone.svg">../../../third_party/ket-symbol/svg/14/regular/smartphone.svg</file>
@@ -554,6 +559,7 @@
     <file alias="regular/16/send.svg">../../../third_party/ket-symbol/svg/16/regular/send.svg</file>
     <file alias="regular/16/settings.svg">../../../third_party/ket-symbol/svg/16/regular/settings.svg</file>
     <file alias="regular/16/shield.svg">../../../third_party/ket-symbol/svg/16/regular/shield.svg</file>
+    <file alias="regular/16/shrink.svg">../../../third_party/ket-symbol/svg/16/regular/shrink.svg</file>
     <file alias="regular/16/slash.svg">../../../third_party/ket-symbol/svg/16/regular/slash.svg</file>
     <file alias="regular/16/sliders.svg">../../../third_party/ket-symbol/svg/16/regular/sliders.svg</file>
     <file alias="regular/16/smartphone.svg">../../../third_party/ket-symbol/svg/16/regular/smartphone.svg</file>
@@ -649,6 +655,7 @@
     <file alias="regular/20/send.svg">../../../third_party/ket-symbol/svg/20/regular/send.svg</file>
     <file alias="regular/20/settings.svg">../../../third_party/ket-symbol/svg/20/regular/settings.svg</file>
     <file alias="regular/20/shield.svg">../../../third_party/ket-symbol/svg/20/regular/shield.svg</file>
+    <file alias="regular/20/shrink.svg">../../../third_party/ket-symbol/svg/20/regular/shrink.svg</file>
     <file alias="regular/20/slash.svg">../../../third_party/ket-symbol/svg/20/regular/slash.svg</file>
     <file alias="regular/20/sliders.svg">../../../third_party/ket-symbol/svg/20/regular/sliders.svg</file>
     <file alias="regular/20/smartphone.svg">../../../third_party/ket-symbol/svg/20/regular/smartphone.svg</file>
@@ -744,6 +751,7 @@
     <file alias="regular/24/send.svg">../../../third_party/ket-symbol/svg/24/regular/send.svg</file>
     <file alias="regular/24/settings.svg">../../../third_party/ket-symbol/svg/24/regular/settings.svg</file>
     <file alias="regular/24/shield.svg">../../../third_party/ket-symbol/svg/24/regular/shield.svg</file>
+    <file alias="regular/24/shrink.svg">../../../third_party/ket-symbol/svg/24/regular/shrink.svg</file>
     <file alias="regular/24/slash.svg">../../../third_party/ket-symbol/svg/24/regular/slash.svg</file>
     <file alias="regular/24/sliders.svg">../../../third_party/ket-symbol/svg/24/regular/sliders.svg</file>
     <file alias="regular/24/smartphone.svg">../../../third_party/ket-symbol/svg/24/regular/smartphone.svg</file>
