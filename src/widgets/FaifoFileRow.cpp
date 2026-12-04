@@ -36,6 +36,14 @@ void FileRow::setIconCode(const QString& code) {
     update();
 }
 
+void FileRow::setIconsVisible(bool visible) {
+    if (iconsVisible_ == visible)
+        return;
+    iconsVisible_ = visible;
+    updateGeometry();
+    update();
+}
+
 void FileRow::setStatus(const QString& status) {
     status_ = status;
     setAccessibleDescription(status);
@@ -73,9 +81,11 @@ QFont FileRow::textFont() const {
 
 QSize FileRow::sizeHint() const {
     const FileRowRecipe r = recipe();
-    qreal width = indent() + scaled(r.iconSize) + scaled(r.spacing) +
-                  QFontMetricsF(textFont()).horizontalAdvance(text()) + scaled(r.paddingInline);
-    if (kind_ == Kind::Folder)
+    qreal width =
+        indent() + QFontMetricsF(textFont()).horizontalAdvance(text()) + scaled(r.paddingInline);
+    if (iconsVisible_)
+        width += scaled(r.iconSize) + scaled(r.spacing);
+    if (iconsVisible_ && kind_ == Kind::Folder)
         width += scaled(r.chevronSize) + scaled(r.folderSpacing);
     return {qCeil(width), qRound(scaled(kind_ == Kind::Folder ? r.folderHeight : r.height))};
 }
@@ -94,21 +104,23 @@ void FileRow::paintEvent(QPaintEvent*) {
     }
     qreal x = indent();
     const qreal gap = scaled(kind_ == Kind::Folder ? r.folderSpacing : r.spacing);
-    if (kind_ == Kind::Folder) {
+    if (iconsVisible_ && kind_ == Kind::Folder) {
         const qreal chevron = scaled(r.chevronSize);
         painter.drawPixmap(
             QPointF(qRound(x), qRound((height() - chevron) / 2)),
             Icons::pixmap(isChecked() ? u"chevron-down" : u"chevron-right", chevron, dpr, r.text));
         x += chevron + gap;
     }
-    const qreal icon = scaled(r.iconSize);
-    const QString code = !iconCode_.isEmpty()  ? iconCode_
-                         : kind_ == Kind::File ? QStringLiteral("file")
-                         : isChecked()         ? QStringLiteral("folder-open")
-                                               : QStringLiteral("folder");
-    painter.drawPixmap(QPointF(qRound(x), qRound((height() - icon) / 2)),
-                       Icons::pixmap(code, icon, dpr, r.text));
-    x += icon + gap;
+    if (iconsVisible_) {
+        const qreal icon = scaled(r.iconSize);
+        const QString code = !iconCode_.isEmpty()  ? iconCode_
+                             : kind_ == Kind::File ? QStringLiteral("file")
+                             : isChecked()         ? QStringLiteral("folder-open")
+                                                   : QStringLiteral("folder");
+        painter.drawPixmap(QPointF(qRound(x), qRound((height() - icon) / 2)),
+                           Icons::pixmap(code, icon, dpr, r.text));
+        x += icon + gap;
+    }
     qreal right = width() - scaled(r.paddingInline);
     if (!status_.isEmpty()) {
         QFont small = this->font();

@@ -5,7 +5,8 @@ import Faifo
 
 // A row of the file explorer (`.file-row`), as faifo::FileRow draws it: an indented icon and
 // name with an optional Git status. A folder row is checkable and shows a chevron; it reads
-// as open while checked.
+// as open while checked. With iconsVisible false the row shows only its name, as the workspace
+// folder above an explorer tree does.
 Basic.AbstractButton {
     id: control
 
@@ -14,6 +15,7 @@ Basic.AbstractButton {
     property string iconName
     property string status
     property bool active: false
+    property bool iconsVisible: true
     property var previewState: null
     readonly property var recipe: previewState
         ? FaifoTheme.fileRowRecipe(FaifoTheme.dark, FaifoTheme.zoom, active, !!previewState.hovered,
@@ -31,8 +33,9 @@ Basic.AbstractButton {
     opacity: recipe.opacity
     leftPadding: indent
     rightPadding: recipe.paddingInline
-    implicitWidth: leftPadding + rightPadding + (folder ? recipe.chevronSize + gap : 0)
-                   + recipe.iconSize + gap + nameText.implicitWidth
+    implicitWidth: leftPadding + rightPadding + nameText.implicitWidth
+                   + (iconsVisible ? (folder ? recipe.chevronSize + gap : 0) + recipe.iconSize + gap
+                                   : 0)
     implicitHeight: folder ? recipe.folderHeight : recipe.height
     Accessible.role: folder ? Accessible.TreeItem : Accessible.ListItem
     Accessible.name: text
@@ -41,7 +44,7 @@ Basic.AbstractButton {
     contentItem: Item {
         FaifoIcon {
             id: chevron
-            visible: control.folder
+            visible: control.iconsVisible && control.folder
             anchors.verticalCenter: parent.verticalCenter
             name: control.checked ? "chevron-down" : "chevron-right"
             box: control.recipe.chevronSize
@@ -50,6 +53,7 @@ Basic.AbstractButton {
 
         FaifoIcon {
             id: icon
+            visible: control.iconsVisible
             x: control.folder ? chevron.width + control.gap : 0
             anchors.verticalCenter: parent.verticalCenter
             name: control.iconName !== "" ? control.iconName
@@ -60,7 +64,7 @@ Basic.AbstractButton {
 
         Text {
             id: nameText
-            x: icon.x + icon.width + control.gap
+            x: icon.visible ? icon.x + icon.width + control.gap : 0
             width: (statusText.visible ? statusText.x - control.gap : parent.width) - x
             anchors.verticalCenter: parent.verticalCenter
             text: control.text

@@ -71,6 +71,8 @@ Item {
             width: FaifoTheme.px(280, FaifoTheme.zoom)
             Repeater {
                 model: [
+                    { name: "WORKSPACE", folder: true, depth: 0, status: "", open: true,
+                      noIcons: true },
                     { name: "src", folder: true, depth: 0, status: "", open: true },
                     { name: "components", folder: true, depth: 1, status: "", open: true },
                     { name: "NavigationRail.qml", folder: false, depth: 2, status: "M",
@@ -88,6 +90,7 @@ Item {
                     status: modelData.status
                     checked: !!modelData.open
                     active: !!modelData.active
+                    iconsVisible: !modelData.noIcons
                 }
             }
         }
