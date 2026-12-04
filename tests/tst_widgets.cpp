@@ -670,6 +670,48 @@ class WidgetsTest final : public QObject {
         QVERIFY(control.segmentRect(1).left() > control.segmentRect(0).right());
     }
 
+    void segmentedControlsCanSelectNothing() {
+        SegmentedControl control(
+            {QStringLiteral("Agent Workspace"), QStringLiteral("Connections")});
+        control.setIcons({QStringLiteral("chats"), QStringLiteral("network")});
+        control.setIconOnly(true);
+        control.resize(control.sizeHint());
+        // A point inside a segment, clear of its centred icon.
+        const auto at = [&control](const int index) {
+            const QRect segment = control.segmentRect(index);
+            return control.grab().toImage().pixelColor(
+                (segment.topLeft() + QPoint(3, segment.height() / 2)) *
+                control.devicePixelRatioF());
+        };
+        const QColor selected = at(0);
+        QSignalSpy changed(&control, &SegmentedControl::currentChanged);
+        QSignalSpy activated(&control, &SegmentedControl::activated);
+        control.setCurrentIndex(-1);
+        QCOMPARE(control.currentIndex(), -1);
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(activated.count(), 0);
+        // No option is drawn selected.
+        QCOMPARE(at(0), at(1));
+        QVERIFY(at(0) != selected);
+        // Options survive a new list without picking one.
+        control.setOptions(control.options());
+        QCOMPARE(control.currentIndex(), -1);
+        // A key starts at the first option.
+        QTest::keyClick(&control, Qt::Key_Right);
+        QCOMPARE(control.currentIndex(), 0);
+        QCOMPARE(activated.count(), 1);
+        // A click on the selected option still reports it; a key that moves nowhere does not.
+        QTest::mouseClick(&control, Qt::LeftButton, {}, control.segmentRect(0).center());
+        QCOMPARE(activated.count(), 2);
+        QTest::keyClick(&control, Qt::Key_Home);
+        QCOMPARE(activated.count(), 2);
+        QTest::mouseClick(&control, Qt::LeftButton, {}, control.segmentRect(1).center());
+        QCOMPARE(activated.last().first().toInt(), 1);
+        QCOMPARE(changed.count(), 3);
+        control.setCurrentIndex(2);
+        QCOMPARE(control.currentIndex(), 1);
+    }
+
     void segmentedControlsDrawIcons() {
         const QStringList options{QStringLiteral("Agent Workspace"), QStringLiteral("Connections")};
         const SegmentRecipe r = segmentRecipe(false, {}, Theme::Light);

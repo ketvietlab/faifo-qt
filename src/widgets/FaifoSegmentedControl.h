@@ -12,7 +12,8 @@ namespace faifo {
 // Segmented control (`.pill-tabs`): one selected option on a subtle track. Arrow keys,
 // Home and End move the selection; clicks select. A segment can lead with a Porto Faifo Symbols
 // icon (setIcons()), or show the icon alone (setIconOnly()), when its text is the tooltip and the
-// accessible name. Colours and metrics come from faifo::segmentedRecipe and
+// accessible name. Index -1 selects no option, as when the control switches between places and
+// the current one is elsewhere. Colours and metrics come from faifo::segmentedRecipe and
 // faifo::segmentRecipe.
 class SegmentedControl final : public QWidget {
     Q_OBJECT
@@ -23,6 +24,7 @@ class SegmentedControl final : public QWidget {
     [[nodiscard]] QStringList options() const { return options_; }
     void setOptions(const QStringList& options);
     [[nodiscard]] int currentIndex() const { return current_; }
+    // -1 leaves every option unselected.
     void setCurrentIndex(int index);
     // Stretches segments to share the width equally (`.provider-tabs .btn { flex: 1 }`).
     void setExpanding(bool expanding);
@@ -43,6 +45,9 @@ class SegmentedControl final : public QWidget {
 
   signals:
     void currentChanged(int index);
+    // A click picked `index` (the selected option included) or a key moved the selection there;
+    // setCurrentIndex() does not emit it.
+    void activated(int index);
 
   protected:
     bool event(QEvent* event) override;
@@ -58,6 +63,7 @@ class SegmentedControl final : public QWidget {
     [[nodiscard]] QString iconAt(int index) const { return icons_.value(index); }
     [[nodiscard]] bool showsText(int index) const { return !iconOnly_ || iconAt(index).isEmpty(); }
     [[nodiscard]] int segmentAt(const QPoint& position) const;
+    void activate(int index);
 
     QStringList options_;
     QStringList icons_;
