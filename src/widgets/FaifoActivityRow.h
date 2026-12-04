@@ -9,7 +9,7 @@
 
 namespace faifo {
 
-// One tool or command step in the transcript (`.activity-row`): a Két icon, the summary and
+// One tool or command step in the transcript (`.activity-row`): a symbol icon, the summary and
 // an optional detail. An expandable row is checkable and ends in a chevron that points up
 // while expanded; connect toggled() to show its children. Colours and metrics come from
 // faifo::activityRowRecipe.

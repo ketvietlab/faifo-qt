@@ -1,0 +1,15 @@
+{
+  "package": "Porto Faifo Symbols",
+  "version": "1.1.1",
+  "repository": "https://github.com/ketvietlab/porto-faifo",
+  "tag": "v1.1.1",
+  "release": "https://github.com/ketvietlab/porto-faifo/releases/tag/v1.1.1",
+  "asset": "PFSymbols-1.1.1.zip",
+  "sha256": "1024f47e2192e8c861964a10dae3e28ba9cd0eedc4c08be6acccfba39bed4501",
+  "path": "PFSymbols-1.1.1/svg/<size>/<weight>/<code>.svg",
+  "selection": "the codes of ketplus-map.json, copied unedited with the release's OFL.txt",
+  "sizes": [14, 16, 20, 24],
+  "weights": ["light", "regular"],
+  "license": "OFL-1.1",
+  "attribution": "Porto Faifo Symbols, Copyright 2026 The Porto Faifo Project Authors (https://github.com/ketvietlab/porto-faifo), SIL Open Font License 1.1"
+}

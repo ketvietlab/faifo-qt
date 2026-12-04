@@ -53,7 +53,7 @@ struct ConversationRowRecipe {
 
 // The trailing status icon and the meta-line status label of a conversation.
 struct ConversationStatusRecipe {
-    QString icon; // Két Symbol code
+    QString icon; // Porto Faifo Symbols code
     QColor iconColor;
     QColor labelColor;
     bool spinning = false;

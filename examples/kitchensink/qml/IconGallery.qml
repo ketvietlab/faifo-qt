@@ -3,7 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import Faifo
 
-// FaifoIcon in every box size and weight, or (`all`) every Két code at 17 px;
+// FaifoIcon in every box size and weight, or (`all`) every symbol code at 17 px;
 // ComponentPages.cpp draws the Widgets twin.
 Item {
     id: gallery

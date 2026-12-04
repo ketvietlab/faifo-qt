@@ -5,13 +5,13 @@ import Faifo
 
 // Segmented control (`.pill-tabs`); it draws faifo::segmentedRecipe and faifo::segmentRecipe,
 // as faifo::SegmentedControl does. Arrow keys, Home and End move the selection. `icons` gives
-// segments a leading Két Symbol icon; with `iconOnly` they show the icon alone, and their text
+// segments a leading Porto Faifo Symbols icon; with `iconOnly` they show the icon alone, and their text
 // becomes the tooltip and stays the accessible name.
 Basic.Control {
     id: control
 
     property var options: []
-    // Két Symbol codes, one per option in the same order; "" leaves that segment without one.
+    // Porto Faifo Symbols codes, one per option in the same order; "" leaves that segment without one.
     property var icons: []
     property bool iconOnly: false
     readonly property bool hasIcons: icons.some(code => !!code)

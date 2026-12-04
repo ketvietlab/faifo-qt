@@ -10,8 +10,8 @@
 namespace faifo {
 
 // Segmented control (`.pill-tabs`): one selected option on a subtle track. Arrow keys,
-// Home and End move the selection; clicks select. A segment can lead with a Két Symbol icon
-// (setIcons()), or show the icon alone (setIconOnly()), when its text is the tooltip and the
+// Home and End move the selection; clicks select. A segment can lead with a Porto Faifo Symbols
+// icon (setIcons()), or show the icon alone (setIconOnly()), when its text is the tooltip and the
 // accessible name. Colours and metrics come from faifo::segmentedRecipe and
 // faifo::segmentRecipe.
 class SegmentedControl final : public QWidget {
@@ -26,8 +26,8 @@ class SegmentedControl final : public QWidget {
     void setCurrentIndex(int index);
     // Stretches segments to share the width equally (`.provider-tabs .btn { flex: 1 }`).
     void setExpanding(bool expanding);
-    // Két Symbol codes, one per option in the same order; an empty code leaves that segment
-    // without an icon.
+    // Porto Faifo Symbols codes, one per option in the same order; an empty code leaves that
+    // segment without an icon.
     [[nodiscard]] QStringList icons() const { return icons_; }
     void setIcons(const QStringList& codes);
     // Segments with an icon show it alone; their text becomes the tooltip.

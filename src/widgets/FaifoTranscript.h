@@ -63,7 +63,7 @@ class UserMessage final : public QWidget {
 };
 
 // An assistant message (`.assistant-message`): an avatar, the name and time, then the body.
-// The avatar defaults to a Két Symbol `bot` tile; apps pass their own mark.
+// The avatar defaults to a Porto Faifo Symbols `bot` tile; apps pass their own mark.
 class AssistantMessage final : public QWidget {
     Q_OBJECT
   public:

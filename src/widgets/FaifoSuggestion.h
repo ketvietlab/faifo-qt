@@ -9,7 +9,7 @@
 
 namespace faifo {
 
-// A starter prompt on the welcome screen (`.suggestion`): a Két icon, a title, a muted
+// A starter prompt on the welcome screen (`.suggestion`): a symbol icon, a title, a muted
 // caption and a trailing arrow. Colours and metrics come from faifo::suggestionRecipe.
 class Suggestion final : public QAbstractButton {
     Q_OBJECT

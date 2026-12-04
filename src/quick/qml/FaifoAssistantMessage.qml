@@ -5,7 +5,7 @@ import Faifo
 
 // An assistant message (`.assistant-message`); it draws faifo::assistantMessageRecipe, as
 // faifo::AssistantMessage does. Children form the body; `text` adds a FaifoReadingText body.
-// The avatar defaults to a Két Symbol `bot` tile; set `avatarSource` for the app's mark.
+// The avatar defaults to a Porto Faifo Symbols `bot` tile; set `avatarSource` for the app's mark.
 Item {
     id: message
 

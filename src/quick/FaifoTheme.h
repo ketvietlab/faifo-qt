@@ -182,12 +182,12 @@ class QuickTheme : public QObject {
                                       bool unknown) const;
     Q_INVOKABLE QString characterCountText(int count, int max) const;
     Q_INVOKABLE QString characterCountDescription(int count, int max) const;
-    // Két Symbol (faifo::Icons): the qrc URL of the master for a `box` (already zoomed), the
-    // logical size the drawing occupies and its whole-device-pixel offset in the box.
+    // Porto Faifo Symbols (faifo::Icons): the qrc URL of the master for a `box` (already zoomed),
+    // the logical size the drawing occupies and its whole-device-pixel offset in the box.
     Q_INVOKABLE QString iconSource(const QString& code, qreal box, int weight) const;
     Q_INVOKABLE qreal iconDrawSize(qreal box) const;
     Q_INVOKABLE qreal iconOffset(qreal box, qreal devicePixelRatio) const;
-    // The Két code for a KetPlus Lucide name, or "".
+    // The symbol code for a KetPlus Lucide name, or "".
     Q_INVOKABLE QString iconForLucide(const QString& lucide) const;
     // A token length at `zoom` in whole pixels: FaifoTheme.px(FaifoTheme.t.space4,
     // FaifoTheme.zoom).

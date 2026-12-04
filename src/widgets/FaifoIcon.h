@@ -9,7 +9,7 @@
 
 namespace faifo {
 
-// A standalone Két Symbol icon (the mock's inline `.icon`), drawn by faifo::Icons at
+// A standalone Porto Faifo Symbols icon (the mock's inline `.icon`), drawn by faifo::Icons at
 // `size` logical pixels (scaled with the interface zoom). The colour defaults to
 // `text-main` and follows the theme; setColor() pins an app colour.
 class Icon final : public QWidget {

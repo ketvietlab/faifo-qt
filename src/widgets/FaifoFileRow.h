@@ -10,7 +10,7 @@
 namespace faifo {
 
 // A file explorer row (`.file-row`) or folder (`.explorer-folder summary`): indented by
-// depth, a Két icon and the name, a chevron on folders and an optional status letter on
+// depth, a symbol icon and the name, a chevron on folders and an optional status letter on
 // files (such as "M"). Folders are checkable and checked while expanded; files take
 // setActive() for the open file. Colours and metrics come from faifo::fileRowRecipe.
 class FileRow final : public QAbstractButton {

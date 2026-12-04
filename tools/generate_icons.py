@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Generate the Két Symbol Qt resources from the vendored icons.
+"""Generate the Porto Faifo Symbols Qt resources from the vendored icons.
 
-Reads third_party/ket-symbol/ (SOURCE.json, ketplus-map.json and svg/) and writes:
-  src/icons/generated/ket-symbol.qrc       every vendored SVG, aliased as
-                                           :/ket-symbol/<weight>/<size>/<code>.svg
-  src/icons/generated/KetSymbolNames.inc   X-macro rows: sizes, weights, codes and the
-                                           Lucide -> Két map of KetPlus
+Reads third_party/porto-faifo-symbols/ (SOURCE.json, ketplus-map.json and svg/) and writes:
+  src/icons/generated/pf-symbols.qrc         every vendored SVG, aliased as
+                                             :/pf-symbols/<weight>/<size>/<code>.svg
+  src/icons/generated/PortoFaifoSymbols.inc  X-macro rows: sizes, weights, codes and the
+                                             Lucide -> Porto Faifo map of KetPlus
 
-The SVGs are copied unedited from a Két Symbol dist and keep their SPDX lines and
-CC BY 4.0 licence. To vendor a new release, pass its unpacked dist folder:
-  python3 tools/generate_icons.py --dist path/to/KetSymbol-<version>
+The SVGs are copied unedited from the Porto Faifo Symbols release and keep their copyright
+and SIL Open Font License 1.1 line. ketplus-map.json chooses which codes are vendored. To
+vendor a new release, pass its unpacked folder (PFSymbols-<version>):
+  python3 tools/generate_icons.py --dist path/to/PFSymbols-<version>
 then update SOURCE.json and run again without --dist. Run with --check to fail when
 the committed outputs are stale or the vendored files are incomplete.
 """
@@ -20,24 +21,27 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VENDOR = ROOT / "third_party/ket-symbol"
+VENDOR = ROOT / "third_party/porto-faifo-symbols"
 SOURCE_INFO = VENDOR / "SOURCE.json"
 MAP = VENDOR / "ketplus-map.json"
 SVG = VENDOR / "svg"
-LICENSE_TEXT = "LICENSES/CC-BY-4.0.txt"
-QRC_OUT = ROOT / "src/icons/generated/ket-symbol.qrc"
-INC_OUT = ROOT / "src/icons/generated/KetSymbolNames.inc"
-SPDX = "<!-- SPDX-License-Identifier: CC-BY-4.0 -->"
+LICENSE_TEXT = "OFL.txt"
+QRC_OUT = ROOT / "src/icons/generated/pf-symbols.qrc"
+INC_OUT = ROOT / "src/icons/generated/PortoFaifoSymbols.inc"
+LICENSE_LINE = "SIL Open Font License 1.1"
 
 
 def vendor(dist, sizes, weights):
-    """Copy the KetPlus codes of a Két Symbol dist into third_party/ket-symbol."""
+    """Copy the KetPlus codes of a Porto Faifo Symbols release into third_party."""
     manifest = json.loads((dist / "manifest.json").read_text(encoding="utf-8"))
-    if manifest["license"]["id"] != "CC-BY-4.0":
-        raise SystemExit(f"unexpected licence {manifest['license']['id']}")
-    rows = sorted(({"lucide": r["lucide"], "code": r["code"], "status": r["status"]}
-                   for r in manifest["ketplus"]["rows"]), key=lambda r: r["lucide"])
-    codes = sorted({r["code"] for r in rows})
+    if manifest["license"] != "OFL-1.1":
+        raise SystemExit(f"unexpected licence {manifest['license']}")
+    table = json.loads(MAP.read_text(encoding="utf-8"))
+    published = {s["name"] for s in manifest["symbols"]}
+    codes = sorted({r["code"] for r in table["rows"]})
+    missing = [c for c in codes if c not in published]
+    if missing:
+        raise SystemExit("not in the release: " + ", ".join(missing))
     if SVG.exists():
         shutil.rmtree(SVG)
     for size in sizes:
@@ -47,14 +51,11 @@ def vendor(dist, sizes, weights):
                 dst = SVG / str(size) / weight / f"{code}.svg"
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dst)
-    (VENDOR / "LICENSES").mkdir(parents=True, exist_ok=True)
-    # The legal code ends in a blank line; drop it so git diff --check stays clean.
-    text = (dist / LICENSE_TEXT).read_text(encoding="utf-8")
-    (VENDOR / LICENSE_TEXT).write_text(text.rstrip("\n") + "\n", encoding="utf-8")
-    MAP.write_text(json.dumps({"version": manifest["version"], "rows": rows}, ensure_ascii=False, indent=2) + "\n",
-                   encoding="utf-8")
-    print(f"vendored {len(codes)} codes x {len(sizes)} sizes x {len(weights)} weights from Két Symbol "
-          f"{manifest['version']}; update {SOURCE_INFO.relative_to(ROOT)}")
+    shutil.copyfile(dist / LICENSE_TEXT, VENDOR / LICENSE_TEXT)
+    table["version"] = manifest["version"]
+    MAP.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"vendored {len(codes)} codes x {len(sizes)} sizes x {len(weights)} weights from Porto Faifo "
+          f"Symbols {manifest['version']}; update {SOURCE_INFO.relative_to(ROOT)}")
 
 
 def identifier(code):
@@ -79,17 +80,17 @@ def build():
     problems += [f"missing svg/{p}" for p in sorted(wanted - present)]
     problems += [f"not in ketplus-map.json: svg/{p}" for p in sorted(present - wanted)]
     for rel in sorted(wanted & present):
-        if SPDX not in (SVG / rel).read_text(encoding="utf-8").splitlines()[:3]:
-            problems.append(f"svg/{rel} lacks its CC BY 4.0 SPDX line")
+        if LICENSE_LINE not in (SVG / rel).read_text(encoding="utf-8"):
+            problems.append(f"svg/{rel} lacks its {LICENSE_LINE} line")
     if not (VENDOR / LICENSE_TEXT).exists():
         problems.append(f"missing {LICENSE_TEXT}")
     if problems:
         raise SystemExit("\n".join(problems))
 
-    label = f"Két Symbol {info['version']} ({info['commit'][:8]})"
+    label = f"Porto Faifo Symbols {info['version']}"
     qrc_dir = QRC_OUT.parent
     lines = [f"<!-- Generated by tools/generate_icons.py from {label}. Do not edit. -->",
-             "<!DOCTYPE RCC>", '<RCC version="1.0">', '  <qresource prefix="/ket-symbol">']
+             "<!DOCTYPE RCC>", '<RCC version="1.0">', '  <qresource prefix="/pf-symbols">']
     for weight in weights:
         for size in sizes:
             for code in codes:
@@ -100,21 +101,21 @@ def build():
     qrc = "\n".join(lines) + "\n"
 
     inc = [f"// Generated by tools/generate_icons.py from {label}. Do not edit.",
-           f"// Icons are CC BY 4.0: {info['attribution']}",
+           f"// Icons are under the SIL Open Font License 1.1: {info['attribution']}",
            "// Define the macros you need before including this file; undefined sections are skipped.",
-           "//   KET_SYMBOL_SIZE(px)                         drawn master sizes",
-           "//   KET_SYMBOL_WEIGHT(\"weight\")                 weights in the qrc, default first",
-           "//   KET_SYMBOL_CODE(Identifier, \"code\")         Két codes in the qrc",
-           "//   KET_SYMBOL_LUCIDE(\"lucide\", \"code\", \"status\") KetPlus Lucide names, status exact|equivalent",
-           "// Resource path: :/ket-symbol/<weight>/<size>/<code>.svg",
-           "", "#ifdef KET_SYMBOL_SIZE"]
-    inc += [f"KET_SYMBOL_SIZE({s})" for s in sizes]
-    inc += ["#endif", "", "#ifdef KET_SYMBOL_WEIGHT"]
-    inc += [f'KET_SYMBOL_WEIGHT("{w}")' for w in weights]
-    inc += ["#endif", "", "#ifdef KET_SYMBOL_CODE"]
-    inc += [f'KET_SYMBOL_CODE({identifier(c)}, "{c}")' for c in codes]
-    inc += ["#endif", "", "#ifdef KET_SYMBOL_LUCIDE"]
-    inc += [f'KET_SYMBOL_LUCIDE("{r["lucide"]}", "{r["code"]}", "{r["status"]}")' for r in rows]
+           "//   PF_SYMBOL_SIZE(px)                         drawn master sizes",
+           "//   PF_SYMBOL_WEIGHT(\"weight\")                 weights in the qrc, default first",
+           "//   PF_SYMBOL_CODE(Identifier, \"code\")         symbol codes in the qrc",
+           "//   PF_SYMBOL_LUCIDE(\"lucide\", \"code\", \"status\") KetPlus Lucide names, status exact|equivalent",
+           "// Resource path: :/pf-symbols/<weight>/<size>/<code>.svg",
+           "", "#ifdef PF_SYMBOL_SIZE"]
+    inc += [f"PF_SYMBOL_SIZE({s})" for s in sizes]
+    inc += ["#endif", "", "#ifdef PF_SYMBOL_WEIGHT"]
+    inc += [f'PF_SYMBOL_WEIGHT("{w}")' for w in weights]
+    inc += ["#endif", "", "#ifdef PF_SYMBOL_CODE"]
+    inc += [f'PF_SYMBOL_CODE({identifier(c)}, "{c}")' for c in codes]
+    inc += ["#endif", "", "#ifdef PF_SYMBOL_LUCIDE"]
+    inc += [f'PF_SYMBOL_LUCIDE("{r["lucide"]}", "{r["code"]}", "{r["status"]}")' for r in rows]
     inc += ["#endif"]
     return qrc, "\n".join(inc) + "\n"
 
@@ -122,7 +123,8 @@ def build():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="fail when committed outputs are stale")
-    parser.add_argument("--dist", type=Path, help="vendor the KetPlus codes from an unpacked Két Symbol dist")
+    parser.add_argument("--dist", type=Path,
+                        help="vendor the KetPlus codes from an unpacked PFSymbols-<version> folder")
     args = parser.parse_args()
     if args.dist:
         info = json.loads(SOURCE_INFO.read_text(encoding="utf-8"))

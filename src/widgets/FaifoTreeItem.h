@@ -14,7 +14,7 @@ class IconButton;
 
 enum class TreeActivity { None, Working, Waiting };
 
-// A two-line sidebar item (`.tree-item`), such as a worktree: a Két icon, the title, then
+// A two-line sidebar item (`.tree-item`), such as a worktree: a symbol icon, the title, then
 // an activity line (`.tree-activity`) or a muted detail, and an optional count on the right
 // (`.tree-count`). It is checkable; checked is the mock's `.selected`. Colours and metrics
 // come from faifo::treeItemRecipe.

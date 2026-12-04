@@ -226,7 +226,7 @@ QWidget* iconSizes(QWidget* parent) {
     return host;
 }
 
-// Every Két code compiled into FaifoQt::Icons, at the mock's 17 px box.
+// Every symbol code compiled into FaifoQt::Icons, at the mock's 17 px box.
 QWidget* iconGrid(QWidget* parent) {
     auto* host = new QWidget(parent);
     auto* grid = new QGridLayout(host);
@@ -254,10 +254,10 @@ QWidget* iconGrid(QWidget* parent) {
 QWidget* iconPage() {
     PageFrame frame = makePage(
         QStringLiteral("Icons"),
-        QStringLiteral(
-            "Két Symbol (CC BY 4.0) through faifo::Icons, faifo::Icon and FaifoIcon. A box "
-            "draws the nearest master (14, 16, 20 or 24 px), at its own size on whole "
-            "device pixels. Light is the default; Regular is for emphasis."));
+        QStringLiteral("Porto Faifo Symbols (SIL OFL 1.1) through faifo::Icons, faifo::Icon and "
+                       "FaifoIcon. A box draws the nearest master (14, 16, 20 or 24 px), at its "
+                       "own size on whole device pixels. Light is the default; Regular is for "
+                       "emphasis."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Sizes and weights"), frame.page));
     frame.body->addWidget(toolkits(
         iconSizes(frame.page), quickView(QStringLiteral("IconGallery"), frame.page), frame.page));
@@ -267,9 +267,8 @@ QWidget* iconPage() {
         quickView(QStringLiteral("IconGallery"), frame.page, {{QStringLiteral("all"), true}});
     frame.body->addWidget(toolkits(iconGrid(frame.page), allQuick, frame.page));
     frame.body->addWidget(new TokenLabel(
-        QStringLiteral("Két Symbol © 2026 Két Việt, CC BY 4.0 "
-                       "(https://creativecommons.org/licenses/by/4.0/). Két and Két Symbol are "
-                       "trademarks and are not licensed."),
+        QStringLiteral("Porto Faifo Symbols, Copyright 2026 The Porto Faifo Project Authors, "
+                       "SIL Open Font License 1.1 (https://openfontlicense.org)."),
         QStringLiteral("text-muted"), QStringLiteral("text-xs"), 400, frame.page));
     frame.body->addStretch();
     return frame.page;

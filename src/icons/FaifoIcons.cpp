@@ -10,7 +10,7 @@
 #include <QSvgRenderer>
 #include <QtMath>
 
-static void initKetSymbolResources() { Q_INIT_RESOURCE(ket_symbol); }
+static void initPortoFaifoSymbolsResources() { Q_INIT_RESOURCE(pf_symbols); }
 
 namespace faifo {
 namespace {
@@ -21,26 +21,26 @@ struct LucideRow {
 };
 
 constexpr int kSizes[] = {
-#define KET_SYMBOL_SIZE(px) px,
-#include "generated/KetSymbolNames.inc"
-#undef KET_SYMBOL_SIZE
+#define PF_SYMBOL_SIZE(px) px,
+#include "generated/PortoFaifoSymbols.inc"
+#undef PF_SYMBOL_SIZE
 };
 
 constexpr const char* kCodes[] = {
-#define KET_SYMBOL_CODE(identifier, code) code,
-#include "generated/KetSymbolNames.inc"
-#undef KET_SYMBOL_CODE
+#define PF_SYMBOL_CODE(identifier, code) code,
+#include "generated/PortoFaifoSymbols.inc"
+#undef PF_SYMBOL_CODE
 };
 
 constexpr LucideRow kLucide[] = {
-#define KET_SYMBOL_LUCIDE(lucide, code, status) {lucide, code},
-#include "generated/KetSymbolNames.inc"
-#undef KET_SYMBOL_LUCIDE
+#define PF_SYMBOL_LUCIDE(lucide, code, status) {lucide, code},
+#include "generated/PortoFaifoSymbols.inc"
+#undef PF_SYMBOL_LUCIDE
 };
 
 void ensureResources() {
     static const bool loaded = [] {
-        initKetSymbolResources();
+        initPortoFaifoSymbolsResources();
         return true;
     }();
     Q_UNUSED(loaded);
@@ -122,7 +122,7 @@ class SymbolEngine final : public QIconEngine {
     }
 
     QIconEngine* clone() const override { return new SymbolEngine(code_, weight_); }
-    QString key() const override { return QStringLiteral("KetSymbol"); }
+    QString key() const override { return QStringLiteral("PortoFaifoSymbols"); }
     QString iconName() override { return code_; }
     bool isNull() override { return !Icons::contains(code_); }
 
@@ -169,7 +169,7 @@ qreal Icons::offset(qreal box, qreal devicePixelRatio) {
 }
 
 QString Icons::resourcePath(QStringView code, qreal box, IconWeight weight) {
-    return QStringLiteral(":/ket-symbol/%1/%2/%3.svg")
+    return QStringLiteral(":/pf-symbols/%1/%2/%3.svg")
         .arg(weightName(weight))
         .arg(masterSize(box))
         .arg(code);

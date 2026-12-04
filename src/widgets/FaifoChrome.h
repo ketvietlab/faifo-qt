@@ -10,7 +10,7 @@ class QHBoxLayout;
 
 namespace faifo {
 
-// One muted item in a faifo::StatusBar: an optional Két icon and its text.
+// One muted item in a faifo::StatusBar: an optional symbol icon and its text.
 class StatusItem final : public QWidget {
     Q_OBJECT
   public:
@@ -78,7 +78,7 @@ class Breadcrumb final : public QWidget {
     QHBoxLayout* actions_;
 };
 
-// A side pane's header (`.context-tabs`): a Két icon and the title, then the pane's actions.
+// A side pane's header (`.context-tabs`): a symbol icon and the title, then the pane's actions.
 // Colours and metrics come from faifo::paneHeaderRecipe.
 class PaneHeader final : public QWidget {
     Q_OBJECT

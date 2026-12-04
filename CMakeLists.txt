@@ -69,8 +69,8 @@ target_link_libraries(faifoqt_tokens PUBLIC Qt6::Core Qt6::Gui)
 set_target_properties(faifoqt_tokens PROPERTIES EXPORT_NAME Tokens)
 faifoqt_warnings(faifoqt_tokens)
 
-# Icons: Két Symbol SVGs (CC BY 4.0) compiled in, with the size and weight rules.
-qt_add_resources(faifoqt_icon_resources src/icons/generated/ket-symbol.qrc)
+# Icons: Porto Faifo Symbols SVGs (SIL OFL 1.1) compiled in, with the size and weight rules.
+qt_add_resources(faifoqt_icon_resources src/icons/generated/pf-symbols.qrc)
 add_library(faifoqt_icons STATIC
     src/icons/FaifoIcons.h src/icons/FaifoIcons.cpp ${faifoqt_icon_resources}
 )
@@ -329,8 +329,6 @@ if(FAIFOQT_INSTALL)
     install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt)
     install(FILES third_party/faifo-design/LICENSE
         DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME LICENSE.faifo-design)
-    install(FILES third_party/ket-symbol/NOTICE
-        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME NOTICE.ket-symbol)
-    install(FILES third_party/ket-symbol/LICENSES/CC-BY-4.0.txt
-        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME LICENSE.ket-symbol)
+    install(FILES third_party/porto-faifo-symbols/OFL.txt
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/FaifoQt RENAME LICENSE.porto-faifo-symbols)
 endif()

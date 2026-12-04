@@ -72,7 +72,7 @@ struct CommandResultRecipe {
 [[nodiscard]] CommandResultRecipe commandResultRecipe(bool highlighted, Theme theme);
 [[nodiscard]] QVariantMap toVariantMap(const CommandResultRecipe& recipe);
 
-// A file explorer row (`.file-row`, `.explorer-folder summary`): an indented Két icon and name,
+// A file explorer row (`.file-row`, `.explorer-folder summary`): an indented symbol icon and name,
 // with a chevron on folders and an optional status letter on files.
 struct FileRowRecipe {
     QColor background;

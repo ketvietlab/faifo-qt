@@ -14,7 +14,7 @@ Basic.Button {
     // A fixed state such as { hovered: true } for documentation pages and screenshot tests;
     // null follows the live interaction state.
     property var previewState: null
-    // A Két Symbol code drawn by FaifoIcon; icon.source still takes any other monochrome icon.
+    // A Porto Faifo Symbols code drawn by FaifoIcon; icon.source still takes any other monochrome icon.
     property string iconName
     property int iconWeight: FaifoTheme.IconWeight.Light
     readonly property bool hasIcon: iconName !== "" || icon.source.toString() !== ""
