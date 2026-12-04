@@ -64,6 +64,8 @@ def build_rules():
     rules = [
         ("kit names", kit, lambda m: "Faifo" + m.group(1)[3:]),
         ("ket:: namespace", re.compile(r"\bket::"), "faifo::"),
+        # Qt style sheets name a namespaced class as ns--Class.
+        ("stylesheet class", re.compile(r"\bket--(?=[A-Z])"), "faifo--"),
         ("namespace ket", re.compile(r"\bnamespace ket\b"), "namespace faifo"),
         ("ketqt targets", re.compile(r"\bketqt(?=_|\b)"), "faifoqt"),
         ("KETQT options", re.compile(r"\bKETQT_"), "FAIFOQT_"),
