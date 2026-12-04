@@ -139,7 +139,7 @@ class TokensTest final : public QObject {
         spelled.replace(u'E', QChar(0x00C9)); // É
         QCOMPARE(Tokens::installedFamily({QStringLiteral("No Such Family"), spelled}), installed);
         QVERIFY(Tokens::installedFamily({QStringLiteral("No Such Family")}).isEmpty());
-        QCOMPARE(Profile::ketPlus().monoFamilies.value(0), QStringLiteral("KÉT Sans Mono"));
+        QCOMPARE(Profile::ketPlus().monoFamilies.value(0), QStringLiteral("Porto Faifo Mono"));
         QCOMPARE(Profile::designSystem().monoFamilies, Tokens::fontFamilies(u"font-mono"));
     }
 
