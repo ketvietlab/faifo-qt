@@ -117,6 +117,7 @@ class QuickTheme : public QObject {
     Q_INVOKABLE QVariantMap menuItemRecipe(bool dark, qreal zoom, bool highlighted, bool enabled,
                                            int tone) const;
     Q_INVOKABLE QVariantMap tooltipRecipe(bool dark, qreal zoom) const;
+    Q_INVOKABLE QVariantMap hoverCardRecipe(bool dark, qreal zoom) const;
     Q_INVOKABLE QVariantMap navItemRecipe(bool dark, qreal zoom, bool selected, bool hovered,
                                           bool pressed, bool enabled, bool focused) const;
     Q_INVOKABLE QVariantMap kbdRecipe(bool dark, qreal zoom) const;

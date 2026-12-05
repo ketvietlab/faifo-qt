@@ -86,6 +86,12 @@ Profile Profile::ketPlus() {
     p.tooltipPaddingBlock = 6;
     p.tooltipMaxWidth = 360;
     p.tooltipDelayMs = 600;
+    p.hoverCardPadding = 10; // editor hover, sized like VS Code's
+    p.hoverCardGap = 8;
+    p.hoverCardOffset = 4;
+    p.hoverCardMaxWidth = 560;
+    p.hoverCardMaxHeight = 320;
+    p.hoverCardDelayMs = 500;
     p.navItemHeight = 34; // `.nav-item`
     p.navItemPadding = 9;
     p.navItemGap = 9;

@@ -188,6 +188,26 @@ TooltipRecipe tooltipRecipe(Theme theme) {
     return recipe;
 }
 
+HoverCardRecipe hoverCardRecipe(Theme theme) {
+    HoverCardRecipe recipe;
+    recipe.background = token(u"panel-bg", theme);
+    recipe.border = token(u"border-default", theme);
+    recipe.text = token(u"text-main", theme);
+    recipe.muted = token(u"text-muted", theme);
+    recipe.divider = token(u"panel-divider", theme);
+    recipe.shadow = shadowToken(u"shadow-md", theme);
+    recipe.radius = Tokens::px(u"radius-md");
+    recipe.padding = profile().hoverCardPadding;
+    recipe.gap = profile().hoverCardGap;
+    recipe.offset = profile().hoverCardOffset;
+    recipe.maxWidth = profile().hoverCardMaxWidth;
+    recipe.maxHeight = profile().hoverCardMaxHeight;
+    recipe.bodyPixels = profile().popoverBodyPixels;
+    recipe.footerPixels = profile().popoverNotePixels;
+    recipe.delayMs = profile().hoverCardDelayMs;
+    return recipe;
+}
+
 namespace {
 
 QVariantMap mapOf(std::initializer_list<std::pair<const char*, QVariant>> entries) {
@@ -304,6 +324,29 @@ QVariantMap toVariantMap(const TooltipRecipe& r) {
                   {"maxWidth", r.maxWidth},
                   {"fontPixels", r.fontPixels},
                   {"delayMs", r.delayMs}});
+}
+
+QVariantMap toVariantMap(const HoverCardRecipe& r) {
+    QVariantMap map = mapOf({{"background", r.background},
+                             {"border", r.border},
+                             {"text", r.text},
+                             {"muted", r.muted},
+                             {"divider", r.divider},
+                             {"radius", r.radius},
+                             {"padding", r.padding},
+                             {"gap", r.gap},
+                             {"offset", r.offset},
+                             {"maxWidth", r.maxWidth},
+                             {"maxHeight", r.maxHeight},
+                             {"bodyPixels", r.bodyPixels},
+                             {"footerPixels", r.footerPixels},
+                             {"delayMs", r.delayMs},
+                             {"shadowX", r.shadow.x},
+                             {"shadowY", r.shadow.y},
+                             {"shadowBlur", r.shadow.blur},
+                             {"shadowSpread", r.shadow.spread},
+                             {"shadowColor", r.shadow.color}});
+    return map;
 }
 
 } // namespace faifo

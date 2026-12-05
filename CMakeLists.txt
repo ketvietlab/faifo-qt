@@ -140,6 +140,7 @@ if(FAIFOQT_BUILD_WIDGETS)
         src/widgets/FaifoAttachmentChip.h src/widgets/FaifoAttachmentChip.cpp
         src/widgets/FaifoMeter.h src/widgets/FaifoMeter.cpp
         src/widgets/FaifoPopover.h src/widgets/FaifoPopover.cpp
+        src/widgets/FaifoHoverCard.h src/widgets/FaifoHoverCard.cpp
         src/widgets/FaifoLightboxButton.h src/widgets/FaifoLightboxButton.cpp
         src/widgets/FaifoLightboxThumb.h src/widgets/FaifoLightboxThumb.cpp
         src/widgets/FaifoLightbox.h src/widgets/FaifoLightbox.cpp src/widgets/FaifoLightboxInput.cpp
@@ -225,6 +226,7 @@ if(FAIFOQT_BUILD_QUICK)
                   src/quick/qml/FaifoPopoverDivider.qml
                   src/quick/qml/FaifoPopoverText.qml
                   src/quick/qml/FaifoPopover.qml
+                  src/quick/qml/FaifoHoverCard.qml
                   src/quick/qml/FaifoLightboxButton.qml
                   src/quick/qml/FaifoLightboxThumb.qml
                   src/quick/qml/FaifoLightbox.qml
@@ -236,7 +238,7 @@ if(FAIFOQT_BUILD_QUICK)
                  FaifoNavItem FaifoKbd FaifoSegmentedControl FaifoTabBar FaifoTabButton FaifoProgressBar
                  FaifoActivityIndicator FaifoEmptyState FaifoConversationRow FaifoComposer
                  FaifoReadingText FaifoUserMessage FaifoAssistantMessage FaifoDayDivider FaifoActivityRow
-                 FaifoMarkdownText FaifoCodeBlock FaifoMarkdown FaifoMentionPicker FaifoUsageRing FaifoCommandPalette FaifoCommandResult FaifoFileRow FaifoChangedFiles FaifoDiffView FaifoTaskRow FaifoTaskBar FaifoUpdateCard FaifoUpdatePill FaifoThemeCard FaifoAccentSwatch FaifoPaneHeader FaifoBreadcrumb FaifoStatusBar FaifoStatusItem FaifoRouteTabs FaifoGroupHeader FaifoTreeItem FaifoSidebarRepositoryHeader FaifoSidebarTeamBranch FaifoSidebarSectionLabel FaifoSidebarRow FaifoSidebarTreeGuide FaifoAvatar FaifoStepSlider FaifoSlider FaifoGallery FaifoActivityGroup FaifoQuestionCard FaifoSuggestion FaifoAttachmentChip FaifoMeter FaifoPopoverDivider FaifoPopoverText FaifoPopover FaifoLightboxButton FaifoLightboxThumb FaifoLightbox)
+                 FaifoMarkdownText FaifoCodeBlock FaifoMarkdown FaifoMentionPicker FaifoUsageRing FaifoCommandPalette FaifoCommandResult FaifoFileRow FaifoChangedFiles FaifoDiffView FaifoTaskRow FaifoTaskBar FaifoUpdateCard FaifoUpdatePill FaifoThemeCard FaifoAccentSwatch FaifoPaneHeader FaifoBreadcrumb FaifoStatusBar FaifoStatusItem FaifoRouteTabs FaifoGroupHeader FaifoTreeItem FaifoSidebarRepositoryHeader FaifoSidebarTeamBranch FaifoSidebarSectionLabel FaifoSidebarRow FaifoSidebarTreeGuide FaifoAvatar FaifoStepSlider FaifoSlider FaifoGallery FaifoActivityGroup FaifoQuestionCard FaifoSuggestion FaifoAttachmentChip FaifoMeter FaifoPopoverDivider FaifoPopoverText FaifoPopover FaifoHoverCard FaifoLightboxButton FaifoLightboxThumb FaifoLightbox)
         set_source_files_properties(src/quick/qml/${file}.qml PROPERTIES QT_RESOURCE_ALIAS ${file}.qml)
     endforeach()
     add_library(FaifoQt::Quick ALIAS faifoqt_quick)
@@ -311,6 +313,7 @@ if(FAIFOQT_INSTALL)
                       src/widgets/FaifoAttachmentChip.h
                       src/widgets/FaifoMeter.h
                       src/widgets/FaifoPopover.h
+                      src/widgets/FaifoHoverCard.h
                       src/widgets/FaifoLightboxButton.h
                       src/widgets/FaifoLightboxThumb.h
                       src/widgets/FaifoLightbox.h

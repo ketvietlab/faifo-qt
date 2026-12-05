@@ -79,6 +79,12 @@ Profile Profile::designSystem() {
     p.tooltipPaddingBlock = px(u"space-1-5");
     p.tooltipMaxWidth = px(u"space-16") * 5;
     p.tooltipDelayMs = 600;
+    p.hoverCardPadding = px(u"space-3");
+    p.hoverCardGap = px(u"space-2");
+    p.hoverCardOffset = px(u"space-1");
+    p.hoverCardMaxWidth = px(u"space-16") * 8;
+    p.hoverCardMaxHeight = px(u"space-16") * 5;
+    p.hoverCardDelayMs = 500;
     p.navItemHeight = px(u"control-height-md");
     p.navItemPadding = px(u"space-2");
     p.navItemGap = px(u"space-2");

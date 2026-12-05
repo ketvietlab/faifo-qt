@@ -115,6 +115,14 @@ struct Profile {
     qreal tooltipMaxWidth = 0;
     int tooltipDelayMs = 0;
 
+    // Hover cards.
+    qreal hoverCardPadding = 0;
+    qreal hoverCardGap = 0;
+    qreal hoverCardOffset = 0;
+    qreal hoverCardMaxWidth = 0;
+    qreal hoverCardMaxHeight = 0;
+    int hoverCardDelayMs = 0;
+
     // Sidebar navigation rows and their trailing count.
     qreal navItemHeight = 0;
     qreal navItemPadding = 0;

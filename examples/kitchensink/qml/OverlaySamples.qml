@@ -135,6 +135,23 @@ Item {
             }
 
             Item {
+                id: hoverStage
+                implicitWidth: FaifoTheme.px(620, FaifoTheme.zoom)
+                implicitHeight: FaifoTheme.px(260, FaifoTheme.zoom)
+
+                FaifoHoverCard {
+                    id: hoverCard
+                    parent: hoverStage
+                    code: "function greet(name: string): string"
+                    language: "typescript"
+                    markdown: "Greets someone by name.\n\n*@param* `name` — who to greet"
+                    footer: "Indexed at 1a2b3c4; the file changed since."
+                    closePolicy: Basic.Popup.NoAutoClose
+                    Component.onCompleted: showFor(hoverStage, Qt.rect(0, 0, 40, 0))
+                }
+            }
+
+            Item {
                 id: dialogStage
                 implicitWidth: FaifoTheme.px(620, FaifoTheme.zoom)
                 implicitHeight: FaifoTheme.px(400, FaifoTheme.zoom)
