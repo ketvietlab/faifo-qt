@@ -161,6 +161,12 @@ void Dialog::setCardWidth(const qreal pixels) {
         place();
 }
 
+void Dialog::setCardHeight(const qreal pixels) {
+    cardHeight_ = qMax<qreal>(0, pixels);
+    if (isVisible())
+        place();
+}
+
 void Dialog::place() {
     QWidget* window = parentWidget();
     setGeometry(window->rect());
@@ -169,7 +175,8 @@ void Dialog::place() {
     const int margin = qRound(appearance.scaled(r.margin));
     const qreal pixels = cardWidth_ > 0 ? cardWidth_ : r.width;
     const int width = qMin(qRound(appearance.scaled(pixels)), window->width() - 2 * margin);
-    const int wanted = card_->layout()->hasHeightForWidth()
+    const int wanted = cardHeight_ > 0 ? qRound(appearance.scaled(cardHeight_))
+                       : card_->layout()->hasHeightForWidth()
                            ? card_->layout()->totalHeightForWidth(width)
                            : card_->sizeHint().height();
     const int height = qMin(wanted, window->height() - 2 * margin);

@@ -37,6 +37,11 @@ class Dialog final : public QWidget {
     // The card still keeps the recipe's margin inside the window.
     void setCardWidth(qreal pixels);
     [[nodiscard]] qreal cardWidth() const { return cardWidth_; }
+    // The card's height in unscaled pixels, for a large dialog whose body scrolls and should
+    // not follow its content (a settings window); 0 follows the content's height. The card
+    // keeps the recipe's margin inside the window either way.
+    void setCardHeight(qreal pixels);
+    [[nodiscard]] qreal cardHeight() const { return cardHeight_; }
 
     // The body draws its own header and footer (a page already built as the mock's modal):
     // the card shows no header and pads nothing. The title stays the card's accessible name.
@@ -82,6 +87,7 @@ class Dialog final : public QWidget {
     QHBoxLayout* footerLayout_;
     QPointer<QWidget> restoreFocus_;
     qreal cardWidth_ = 0;
+    qreal cardHeight_ = 0;
     bool chromeless_ = false;
     QPixmap underlay_; // the window beneath, when the dialog is above native children
 };
