@@ -526,6 +526,37 @@ class WidgetsTest final : public QObject {
         QCOMPARE(dialog.card()->width(), qRound(dialog.recipe().width));
     }
 
+    void dialogsCanKeepAFixedHeight() {
+        QWidget window;
+        window.resize(1200, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        Dialog dialog(QStringLiteral("Settings"), &window);
+        auto* page = new QWidget;
+        auto* layout = new QVBoxLayout(page);
+        auto* more = new QLabel(QStringLiteral("A longer section"));
+        more->hide();
+        layout->addWidget(new QLabel(QStringLiteral("A short section")));
+        layout->addWidget(more);
+        dialog.setBody(page);
+        dialog.setCardHeight(700);
+        dialog.open();
+        QCOMPARE(dialog.card()->height(), 700);
+        QCOMPARE(dialog.card()->geometry().center().y(), window.rect().center().y());
+        // The content changing does not move it.
+        more->show();
+        QCoreApplication::processEvents();
+        QCOMPARE(dialog.card()->height(), 700);
+        // A short window keeps the recipe's margin above and below.
+        window.resize(1200, 600);
+        const int margin = qRound(dialog.recipe().margin);
+        QCOMPARE(dialog.card()->height(), 600 - 2 * margin);
+        // 0 follows the content again.
+        dialog.setCardHeight(0);
+        window.resize(1200, 900);
+        QVERIFY(dialog.card()->height() < 700);
+    }
+
     void dialogsCoverTheWindowAndTrapFocus() {
         QWidget window;
         window.resize(900, 700);
