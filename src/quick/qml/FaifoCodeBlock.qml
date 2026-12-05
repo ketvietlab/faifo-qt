@@ -10,6 +10,8 @@ Item {
     property string code
     property string language
     property bool copied: false
+    // False hides the copy button, as hiding faifo::CodeBlock::copyButton() does.
+    property bool copyable: true
     readonly property var recipe: FaifoTheme.codeBlockRecipe(FaifoTheme.dark, FaifoTheme.zoom)
 
     signal copiedToClipboard()
@@ -77,6 +79,7 @@ Item {
 
         FaifoIconButton {
             id: copyButton
+            visible: block.copyable
             anchors.right: parent.right
             anchors.rightMargin: Math.round(block.recipe.padding / 2)
             y: Math.round(block.recipe.padding / 2)

@@ -228,6 +228,15 @@ QVariantMap QuickTheme::tooltipRecipe(bool dark, qreal zoom) const {
     return recipe;
 }
 
+QVariantMap QuickTheme::hoverCardRecipe(bool dark, qreal zoom) const {
+    QVariantMap recipe = toVariantMap(faifo::hoverCardRecipe(themeOf(dark)));
+    scaleLengths(recipe, zoom,
+                 {u"radius", u"padding", u"gap", u"offset", u"maxWidth", u"maxHeight",
+                  u"bodyPixels", u"footerPixels"});
+    scaleLengths(recipe, zoom, kShadowLengths);
+    return recipe;
+}
+
 QVariantMap QuickTheme::navItemRecipe(bool dark, qreal zoom, bool selected, bool hovered,
                                       bool pressed, bool enabled, bool focused) const {
     const InteractionState state{hovered, pressed, enabled, focused};

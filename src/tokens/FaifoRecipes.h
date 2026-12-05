@@ -257,6 +257,28 @@ struct TooltipRecipe {
     int delayMs = 0;
 };
 
+// A card that explains the thing under the pointer, such as a symbol in a code editor: a code
+// block with the signature, Markdown prose and a muted footer, on a raised panel surface. It
+// opens after `delayMs` of hovering and stays within `maxWidth` x `maxHeight`, scrolling longer
+// content. Unlike a tooltip it is a panel the pointer can enter, to select or scroll.
+struct HoverCardRecipe {
+    QColor background;
+    QColor border;
+    QColor text;
+    QColor muted;
+    QColor divider;
+    Shadow shadow;
+    qreal radius = 0;
+    qreal padding = 0;
+    qreal gap = 0;
+    qreal offset = 0;
+    qreal maxWidth = 0;
+    qreal maxHeight = 0;
+    qreal bodyPixels = 0;
+    qreal footerPixels = 0;
+    int delayMs = 0;
+};
+
 // A sidebar navigation row (`.nav-item`) with an optional count (`.nav-count`) or kbd.
 struct NavItemRecipe {
     QColor background;
@@ -400,6 +422,7 @@ enum class MenuItemTone { Normal, Danger, Warning };
 [[nodiscard]] MenuItemRecipe menuItemRecipe(bool highlighted, bool enabled, MenuItemTone tone,
                                             Theme theme);
 [[nodiscard]] TooltipRecipe tooltipRecipe(Theme theme);
+[[nodiscard]] HoverCardRecipe hoverCardRecipe(Theme theme);
 
 // camelCase maps of the recipes, for QML.
 [[nodiscard]] NavItemRecipe navItemRecipe(bool selected, const InteractionState& state,
@@ -431,6 +454,7 @@ enum class MenuItemTone { Normal, Danger, Warning };
 [[nodiscard]] QVariantMap toVariantMap(const MenuRecipe& recipe);
 [[nodiscard]] QVariantMap toVariantMap(const MenuItemRecipe& recipe);
 [[nodiscard]] QVariantMap toVariantMap(const TooltipRecipe& recipe);
+[[nodiscard]] QVariantMap toVariantMap(const HoverCardRecipe& recipe);
 [[nodiscard]] QVariantMap toVariantMap(const NavItemRecipe& recipe);
 [[nodiscard]] QVariantMap toVariantMap(const KbdRecipe& recipe);
 [[nodiscard]] QVariantMap toVariantMap(const SegmentedRecipe& recipe);

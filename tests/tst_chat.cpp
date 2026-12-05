@@ -8,6 +8,8 @@
 #include "FaifoButton.h"
 #include "FaifoComposer.h"
 #include "FaifoGallery.h"
+#include "FaifoHoverCard.h"
+#include "FaifoMarkdownView.h"
 #include "FaifoMeter.h"
 #include "FaifoPopover.h"
 #include "FaifoQuestionCard.h"
@@ -95,6 +97,86 @@ class ChatTest final : public QObject {
         popover.findChild<IconButton*>()->click();
         QVERIFY(!popover.isVisible());
         QCOMPARE(closed.count(), 3);
+    }
+
+    void hoverCardRecipeFollowsTheProfile() {
+        const HoverCardRecipe card = hoverCardRecipe(Theme::Light);
+        QCOMPARE(card.maxWidth, 560.0);
+        QCOMPARE(card.maxHeight, 320.0);
+        QCOMPARE(card.padding, 10.0);
+        QCOMPARE(card.delayMs, 500);
+        QCOMPARE(card.background, Tokens::color(u"panel-bg", Theme::Light));
+        QCOMPARE(card.border, Tokens::color(u"border-default", Theme::Light));
+        QCOMPARE(card.muted, Tokens::color(u"text-muted", Theme::Light));
+        QCOMPARE(hoverCardRecipe(Theme::Dark).background, Tokens::color(u"panel-bg", Theme::Dark));
+    }
+
+    void hoverCardsShowTheirPartsAndStayInTheWindow() {
+        QWidget window;
+        window.resize(800, 600);
+        auto* anchor = new QWidget(&window);
+        anchor->setGeometry(0, 0, 800, 600);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+        HoverCard card;
+        QSignalSpy closed(&card, &HoverCard::closed);
+        card.setCode(QStringLiteral("function greet(name: string): string"),
+                     QStringLiteral("typescript"));
+        card.setMarkdown(QStringLiteral("Greets someone by **name**."));
+        QCOMPARE(card.footer(), QString());
+        const QSize withoutFooter = card.sizeHint();
+        card.setFooter(QStringLiteral("Indexed at 1a2b3c4; the file changed since."));
+        QVERIFY(card.sizeHint().height() > withoutFooter.height());
+
+        // Below the target, left-aligned with it, as wide as the content needs.
+        const QRect target(100, 100, 40, 18);
+        card.showFor(anchor, target);
+        QVERIFY(card.isVisible());
+        QCOMPARE(card.parentWidget(), &window);
+        QCOMPARE(card.target(), target);
+        QRect surface = card.geometry().marginsRemoved(card.shadowMargins());
+        QCOMPARE(surface.left(), 100);
+        QCOMPARE(surface.top(), 118 + 4);
+        QVERIFY(surface.width() <= 560);
+        QVERIFY(surface.height() <= 320);
+
+        // Above the target near the bottom, and pulled inside the right edge.
+        card.showFor(anchor, QRect(780, 580, 20, 18));
+        surface = card.geometry().marginsRemoved(card.shadowMargins());
+        QCOMPARE(surface.bottom() + 1 + 4, 580);
+        QVERIFY(surface.right() <= window.width() - 1);
+
+        // Long content scrolls inside the height limit.
+        card.setMarkdown(QStringLiteral("line\n\n").repeated(200));
+        card.showFor(anchor, target);
+        QCOMPARE(card.geometry().marginsRemoved(card.shadowMargins()).height(), 320);
+
+        QTest::keyClick(anchor, Qt::Key_A);
+        QVERIFY(!card.isVisible());
+        card.showFor(anchor, target);
+        QTest::mouseClick(anchor, Qt::LeftButton, {}, QPoint(700, 20));
+        QVERIFY(!card.isVisible());
+        card.showFor(anchor, target);
+        anchor->hide();
+        QVERIFY(!card.isVisible());
+        QCOMPARE(closed.count(), 3);
+
+        card.clear();
+        QCOMPARE(card.code(), QString());
+        QCOMPARE(card.markdown(), QString());
+    }
+
+    void hoverCardsFollowZoom() {
+        HoverCard card;
+        card.setMarkdown(QStringLiteral("word ").repeated(400));
+        const int base =
+            card.sizeHint().width() - card.shadowMargins().left() - card.shadowMargins().right();
+        QCOMPARE(base, 560);
+        Appearance::instance().setZoom(1.5);
+        const int zoomed =
+            card.sizeHint().width() - card.shadowMargins().left() - card.shadowMargins().right();
+        QCOMPARE(zoomed, 840);
     }
 
     void metersHideTheTrackWithoutAFraction() {

@@ -9,6 +9,7 @@
 #include <QQmlComponent>
 #include <QQmlEngine>
 #include <QQuickItem>
+#include <QQuickWindow>
 #include <QSignalSpy>
 #include <QTest>
 #include <QtQml/qqmlextensionplugin.h>
@@ -621,6 +622,33 @@ class QuickTest final : public QObject {
         QCOMPARE(popover->property("x").toReal() + 340.0, 730.0);
         QCOMPARE(popover->property("y").toReal() + popover->property("height").toReal() + 12,
                  600.0);
+    }
+
+    void hoverCardsPlaceThemselvesByTheirTarget() {
+        std::unique_ptr<QObject> root = create(QByteArrayLiteral(
+            "import QtQuick\nimport Faifo\n"
+            "Window { width: 900; height: 700; visible: true\n"
+            "  property alias card: card; property alias anchor: anchor\n"
+            "  Item { id: anchor; width: 900; height: 700 }\n"
+            "  FaifoHoverCard { id: card; code: \"function greet(name: string): string\"\n"
+            "    language: \"typescript\"; markdown: \"Greets someone.\"; footer: \"Stale\" }\n"
+            "}\n"));
+        QVERIFY(root);
+        QObject* card = root->property("card").value<QObject*>();
+        auto* anchor = root->property("anchor").value<QQuickItem*>();
+        QVERIFY(QTest::qWaitForWindowExposed(anchor->window()));
+        const QVariantMap recipe = card->property("recipe").toMap();
+        QCOMPARE(recipe.value(QStringLiteral("maxWidth")).toReal(), 560.0);
+        QMetaObject::invokeMethod(card, "showFor", Q_ARG(QVariant, QVariant::fromValue(anchor)),
+                                  Q_ARG(QVariant, QRectF(100, 100, 40, 18)));
+        QVERIFY(card->property("opened").toBool() || card->property("visible").toBool());
+        QCOMPARE(card->property("x").toReal(), 100.0);
+        QCOMPARE(card->property("y").toReal(), 122.0);
+        QVERIFY(card->property("width").toReal() <= 560.0);
+        QVERIFY(card->property("height").toReal() <= 320.0);
+        QMetaObject::invokeMethod(card, "showFor", Q_ARG(QVariant, QVariant::fromValue(anchor)),
+                                  Q_ARG(QVariant, QRectF(100, 680, 40, 18)));
+        QCOMPARE(card->property("y").toReal() + card->property("height").toReal() + 4, 680.0);
     }
 
     // Keep this visible-window test after the inactive-application clock fixture:

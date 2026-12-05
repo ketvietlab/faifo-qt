@@ -6,6 +6,7 @@
 #include "FaifoButton.h"
 #include "FaifoDialog.h"
 #include "FaifoFieldRow.h"
+#include "FaifoHoverCard.h"
 #include "FaifoIcons.h"
 #include "FaifoStyle.h"
 #include "FaifoTextField.h"
@@ -160,6 +161,19 @@ QWidget* staticPreviews(QWidget* parent) {
     dialog->open();
     column->addWidget(dialogStage);
 
+    // A hover card about a symbol, as a code editor shows it, below its target word.
+    auto* hoverStage = new QWidget;
+    hoverStage->setFixedSize(620, 260);
+    auto* hoverCard = new HoverCard(hoverStage);
+    hoverCard->setCode(QStringLiteral("function greet(name: string): string"),
+                       QStringLiteral("typescript"));
+    hoverCard->setMarkdown(
+        QStringLiteral("Greets someone by name.\n\n*@param* `name` — who to greet"));
+    hoverCard->setFooter(QStringLiteral("Indexed at 1a2b3c4; the file changed since."));
+    hoverCard->showFor(hoverStage, QRect(0, 0, 40, 0));
+    hoverStage->setParent(host);
+    column->addWidget(hoverStage);
+
     auto* toastStage = new QWidget;
     toastStage->setFixedSize(420, 96);
     auto* toast = new Toast(QStringLiteral("Settings saved"), toastStage);
@@ -202,15 +216,16 @@ QWidget* overlayPage() {
     PageFrame frame = makePage(
         QStringLiteral("Feedback and overlays"),
         QStringLiteral(
-            "Banners, toasts, dialogs, context menus and tooltips, from "
-            "faifo::bannerRecipe, toastRecipe, dialogRecipe, menuRecipe and "
-            "tooltipRecipe. Dialogs and toasts draw inside their window, as in the "
+            "Banners, toasts, dialogs, context menus, tooltips and hover cards, from "
+            "faifo::bannerRecipe, toastRecipe, dialogRecipe, menuRecipe, "
+            "tooltipRecipe and hoverCardRecipe. Dialogs and toasts draw inside their window, as in "
+            "the "
             "KetPlus mock; faifo::Style draws every QMenu, the select popup and QToolTip."));
     frame.body->addWidget(sectionTitle(QStringLiteral("Banners"), frame.page));
     frame.body->addWidget(
         toolkits(banners(frame.page), quick(QStringLiteral("banners"), frame.page), frame.page));
     frame.body->addWidget(
-        sectionTitle(QStringLiteral("Menu, tooltip, dialog and toast"), frame.page));
+        sectionTitle(QStringLiteral("Menu, tooltip, dialog, hover card and toast"), frame.page));
     frame.body->addWidget(toolkits(staticPreviews(frame.page),
                                    quick(QStringLiteral("previews"), frame.page), frame.page));
     frame.body->addWidget(sectionTitle(QStringLiteral("Live"), frame.page));
