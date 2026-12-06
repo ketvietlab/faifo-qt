@@ -23,7 +23,7 @@ Basic.AbstractButton {
                                  !!previewState.focused)
         : FaifoTheme.fileRowRecipe(FaifoTheme.dark, FaifoTheme.zoom, active, hovered, down, enabled,
                                  visualFocus)
-    // `.indent-N`: 12 at the root, then 37, 49, 61…
+    // 12 at the root, then a chevron and its gap per depth: 28, 44, 60…
     readonly property real indent: depth === 0 ? recipe.paddingInline
                                                : recipe.indentStart + depth * recipe.indentStep
     readonly property real gap: folder ? recipe.folderSpacing : recipe.spacing

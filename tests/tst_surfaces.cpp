@@ -48,7 +48,12 @@ class SurfacesTest final : public QObject {
                  Tokens::color(u"accent-subtle", light));
         QCOMPARE(commandResultRecipe(false, light).background.alpha(), 0);
         QCOMPARE(fileRowRecipe(false, {}, light).height, 29.0);
-        QCOMPARE(fileRowRecipe(false, {}, light).folderHeight, 28.0);
+        QCOMPARE(fileRowRecipe(false, {}, light).folderHeight, 29.0);
+        // Depths step evenly by a chevron and its gap, from the row's padding.
+        const FileRowRecipe row = fileRowRecipe(false, {}, light);
+        QCOMPARE(row.indentStart, row.paddingInline);
+        QCOMPARE(row.indentStep, row.chevronSize + row.folderSpacing);
+        QCOMPARE(row.spacing, row.folderSpacing);
         QCOMPARE(fileRowRecipe(true, {}, light).background, Tokens::color(u"accent-subtle", light));
         QCOMPARE(diffRecipe(light).lineHeight, 25.0);
         QCOMPARE(taskRowRecipe(TaskStatus::Failed, false, light).status,
@@ -132,7 +137,9 @@ class SurfacesTest final : public QObject {
         QVERIFY(!root.isCheckable());
         QVERIFY(folder.isCheckable());
         QCOMPARE(root.sizeHint().height(), 29);
-        QCOMPARE(folder.sizeHint().height(), 28);
+        QCOMPARE(folder.sizeHint().height(), 29);
+        FileRow first(QStringLiteral("a"), FileRow::Kind::File, 1);
+        QCOMPARE(first.indent() - root.indent(), nested.indent() - first.indent());
         // A name-only folder (an explorer's workspace root) keeps its indent and fold.
         const FileRowRecipe recipe = fileRowRecipe(false, {}, Theme::Light);
         const int withIcons = folder.sizeHint().width();
