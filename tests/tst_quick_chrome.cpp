@@ -280,7 +280,7 @@ class QuickChromeTest final : public QObject {
         QTRY_VERIFY(!spotlight->property("visible").toBool());
 
         auto* file = root->property("file").value<QQuickItem*>();
-        QCOMPARE(file->implicitHeight(), 28.0);
+        QCOMPARE(file->implicitHeight(), 29.0); // a folder is as tall as a file
         QVERIFY(file->property("checkable").toBool());
         const qreal fileWidth = file->implicitWidth();
         const QVariantMap fileRecipe = file->property("recipe").toMap();
