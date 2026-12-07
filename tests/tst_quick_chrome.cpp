@@ -354,6 +354,8 @@ class QuickChromeTest final : public QObject {
         QVERIFY(colored.at(1).toString().contains(QStringLiteral("<font color=")));
         // The comment opened in the first hunk does not run into the second.
         QVERIFY(colored.at(4).toString().contains(QStringLiteral(">return</font>")));
+        diff->setProperty("language", QStringLiteral("brainfog"));
+        QCOMPARE(diff->property("highlighted").toList().size(), 0); // unknown language, plain
 
         auto* bar = root->property("bar").value<QQuickItem*>();
         QTRY_VERIFY(bar->implicitHeight() > 2 * 34);

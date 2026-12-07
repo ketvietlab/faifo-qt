@@ -36,7 +36,10 @@ Column {
             }
         }
         flush()
-        return result.length === lines.length ? result : []
+        // An unknown language colours nothing: the code stays plain.
+        if (result.length !== lines.length || !result.some(line => line.indexOf("<font") >= 0))
+            return []
+        return result
     }
 
     function parseUnified(diff) {
