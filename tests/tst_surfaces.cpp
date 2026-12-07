@@ -7,6 +7,7 @@
 #include "FaifoCommandPalette.h"
 #include "FaifoDiffView.h"
 #include "FaifoFileRow.h"
+#include "FaifoProfile.h"
 #include "FaifoSyntax.h"
 #include "FaifoTaskBar.h"
 #include "FaifoThemeCard.h"
@@ -194,6 +195,19 @@ class SurfacesTest final : public QObject {
         const DiffRecipe r = diffRecipe(Theme::Light);
         // A hunk, then a padded run of four lines.
         QVERIFY(view.sizeHint().height() > qRound(4 * r.lineHeight + 2 * r.paddingBlock));
+    }
+
+    void diffTextSizeFollowsCodeUnlessSet() {
+        const Profile saved = Profile::current();
+        Profile profile = saved;
+        profile.codePixels = 14;
+        profile.diffPixels = 0;
+        Profile::setCurrent(profile);
+        QCOMPARE(diffRecipe(Theme::Light).fontPixels, 14.0);
+        profile.diffPixels = 13;
+        Profile::setCurrent(profile);
+        QCOMPARE(diffRecipe(Theme::Light).fontPixels, 13.0);
+        Profile::setCurrent(saved);
     }
 
     void diffColorsCodeInItsLanguage() {

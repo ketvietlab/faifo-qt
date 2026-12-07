@@ -276,7 +276,7 @@ DiffRecipe diffRecipe(Theme theme) {
     recipe.hunkText = token(u"accent-text", theme);
     recipe.background = token(u"panel-bg", theme);
     recipe.lineHeight = profile().diffLineHeight;
-    recipe.fontPixels = profile().codePixels;
+    recipe.fontPixels = profile().diffPixels > 0 ? profile().diffPixels : profile().codePixels;
     recipe.numberWidth = profile().diffNumberWidth;
     recipe.numberGap = profile().diffNumberGap;
     recipe.signWidth = profile().diffSignWidth;
