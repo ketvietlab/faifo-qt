@@ -16,7 +16,8 @@ struct DiffLine {
 
 // Unified diff lines (`.diff-lines`): `@@` hunk headers on the accent tint, then numbered
 // lines with their sign on the added or removed tint. Lines do not wrap; put the view in a
-// scroll area for long lines. Colours and metrics come from faifo::diffRecipe.
+// scroll area for long lines. Colours and metrics come from faifo::diffRecipe; with a language
+// set, the code takes faifo::syntaxRecipe colours over the line tints.
 class DiffView final : public QWidget {
     Q_OBJECT
   public:
@@ -24,6 +25,10 @@ class DiffView final : public QWidget {
 
     [[nodiscard]] QList<DiffLine> lines() const { return lines_; }
     void setLines(const QList<DiffLine>& lines);
+    // A fence language ("cpp", "ts", "py", ...) colours the code; empty or unknown leaves it plain.
+    // Block comments carry from line to line within a hunk.
+    [[nodiscard]] QString language() const { return language_; }
+    void setLanguage(const QString& language);
     // Parses `git diff` output (hunks onward; file headers are skipped).
     [[nodiscard]] static QList<DiffLine> parseUnified(const QString& diff);
 
@@ -37,6 +42,7 @@ class DiffView final : public QWidget {
     [[nodiscard]] qreal rowHeight(const DiffLine& line) const;
 
     QList<DiffLine> lines_;
+    QString language_;
 };
 
 } // namespace faifo

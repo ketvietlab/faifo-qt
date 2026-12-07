@@ -134,6 +134,7 @@ QWidget* changes(QWidget* parent) {
     column->addWidget(files);
     auto* diff = new DiffView(host);
     diff->setLines(DiffView::parseUnified(QString::fromUtf8(kSampleDiff)));
+    diff->setLanguage(QStringLiteral("qml"));
     column->addWidget(diff);
     host->setFixedWidth(560);
     return host;

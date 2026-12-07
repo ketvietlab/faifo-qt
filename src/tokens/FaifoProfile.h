@@ -483,6 +483,8 @@ struct Profile {
     int changedNameWeight = 0;
     qreal changedPathPixels = 0;
     qreal changedLineHeight = 0;
+    // The diff text size; 0 follows codePixels.
+    qreal diffPixels = 0;
     qreal diffLineHeight = 0;
     qreal diffNumberWidth = 0;
     qreal diffNumberGap = 0;

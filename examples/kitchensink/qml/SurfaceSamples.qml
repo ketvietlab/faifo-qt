@@ -115,6 +115,7 @@ Item {
                 id: diff
                 width: parent.width
                 lines: parseUnified(page.sampleDiff)
+                language: "qml"
             }
         }
     }

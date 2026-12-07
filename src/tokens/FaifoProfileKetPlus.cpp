@@ -400,17 +400,20 @@ Profile Profile::ketPlus() {
     p.paletteResultPixels = 13; // `b`, kp-text-md
     p.paletteResultWeight = 500;
     p.paletteDetailGap = 3;
-    p.fileRowHeight = 29;   // `.file-row`
-    p.folderRowHeight = 28; // `.explorer-folder summary`
+    // One row height and one gap for files and folders, so a tree's rows and columns stay even.
+    p.fileRowHeight = 29; // `.file-row`
+    p.folderRowHeight = 29;
     p.fileRowPaddingInline = 12;
-    p.fileRowGap = 7;
+    p.fileRowGap = 6;
     p.folderRowGap = 6;
     p.fileRowIconSize = 13;
     p.fileRowChevronSize = 10;
     p.fileRowPixels = 14;       // kp-text-base
     p.fileRowStatusPixels = 10; // `.file-row small`
-    p.fileRowIndentStart = 25;  // `.indent-1` is 37 = 25 + 12
-    p.fileRowIndentStep = 12;
+    // Every depth steps by a chevron and its gap, so a folder's entries start under its icon:
+    // 12, 28, 44, 60…
+    p.fileRowIndentStart = 12;
+    p.fileRowIndentStep = 16;
     p.changedRadius = 7;        // `.changed-files`, `.update-card`, `.theme-card`
     p.changedPaddingBlock = 10; // `.changed-heading`
     p.changedPaddingInline = 13;

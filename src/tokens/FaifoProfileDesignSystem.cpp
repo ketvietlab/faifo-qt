@@ -389,14 +389,15 @@ Profile Profile::designSystem() {
     p.fileRowHeight = px(u"control-height-sm");
     p.folderRowHeight = px(u"control-height-sm");
     p.fileRowPaddingInline = px(u"space-3");
-    p.fileRowGap = px(u"space-2");
+    p.fileRowGap = px(u"space-1-5");
     p.folderRowGap = px(u"space-1-5");
     p.fileRowIconSize = px(u"space-3");
     p.fileRowChevronSize = px(u"space-2-5");
     p.fileRowPixels = px(u"text-sm");
     p.fileRowStatusPixels = px(u"text-xs");
-    p.fileRowIndentStart = px(u"space-6");
-    p.fileRowIndentStep = px(u"space-3");
+    // A chevron and its gap per depth, from the row's padding.
+    p.fileRowIndentStart = px(u"space-3");
+    p.fileRowIndentStep = px(u"space-4");
     p.changedRadius = px(u"radius-md");
     p.changedPaddingBlock = px(u"space-2-5");
     p.changedPaddingInline = px(u"space-3");

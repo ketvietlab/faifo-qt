@@ -68,7 +68,7 @@ FileRowRecipe FileRow::recipe() const {
 
 qreal FileRow::indent() const {
     const FileRowRecipe r = recipe();
-    // `.indent-N`: 12 at the root, then 37, 49, 61…
+    // 12 at the root, then a chevron and its gap per depth: 28, 44, 60…
     return depth_ == 0 ? scaled(r.paddingInline)
                        : scaled(r.indentStart) + depth_ * scaled(r.indentStep);
 }
