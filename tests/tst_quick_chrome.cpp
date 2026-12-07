@@ -340,6 +340,20 @@ class QuickChromeTest final : public QObject {
         QCOMPARE(parsed.at(4).toMap().value(QStringLiteral("number")).toInt(), 5);
         diff->setProperty("lines", lines);
         QTRY_VERIFY(diff->implicitHeight() > 4 * 25);
+        QCOMPARE(diff->property("highlighted").toList().size(), 0); // no language, plain
+        QVariant code;
+        QMetaObject::invokeMethod(
+            diff, "parseUnified", Q_RETURN_ARG(QVariant, code),
+            Q_ARG(QVariant,
+                  QStringLiteral("@@ -1 +1 @@\n-int a;\n+/* x\n@@ -9 +9 @@\n+return a;\n")));
+        diff->setProperty("lines", code);
+        diff->setProperty("language", QStringLiteral("cpp"));
+        const QVariantList colored = diff->property("highlighted").toList();
+        QCOMPARE(colored.size(), 5);                   // one entry per line, hunks included
+        QCOMPARE(colored.at(0).toString(), QString()); // a hunk header stays plain
+        QVERIFY(colored.at(1).toString().contains(QStringLiteral("<font color=")));
+        // The comment opened in the first hunk does not run into the second.
+        QVERIFY(colored.at(4).toString().contains(QStringLiteral(">return</font>")));
 
         auto* bar = root->property("bar").value<QQuickItem*>();
         QTRY_VERIFY(bar->implicitHeight() > 2 * 34);

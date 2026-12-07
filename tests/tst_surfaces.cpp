@@ -7,6 +7,7 @@
 #include "FaifoCommandPalette.h"
 #include "FaifoDiffView.h"
 #include "FaifoFileRow.h"
+#include "FaifoSyntax.h"
 #include "FaifoTaskBar.h"
 #include "FaifoThemeCard.h"
 #include "FaifoUpdateCard.h"
@@ -15,6 +16,7 @@
 #include <QButtonGroup>
 #include <QLineEdit>
 #include <QProgressBar>
+#include <QSet>
 #include <QSignalSpy>
 #include <QTest>
 
@@ -192,6 +194,33 @@ class SurfacesTest final : public QObject {
         const DiffRecipe r = diffRecipe(Theme::Light);
         // A hunk, then a padded run of four lines.
         QVERIFY(view.sizeHint().height() > qRound(4 * r.lineHeight + 2 * r.paddingBlock));
+    }
+
+    void diffColorsCodeInItsLanguage() {
+        const SyntaxRecipe syntax = syntaxRecipe(Theme::Light);
+        const auto colors = [](DiffView& view) {
+            view.resize(view.sizeHint());
+            QSet<QRgb> found;
+            const QImage image = view.grab().toImage();
+            for (int y = 0; y < image.height(); ++y)
+                for (int x = 0; x < image.width(); ++x)
+                    found.insert(image.pixel(x, y) | 0xff000000u);
+            return found;
+        };
+        // Wide enough that anti-aliasing keeps some pixels at the full keyword colour.
+        const QList<DiffLine> lines{
+            {DiffLine::Kind::Add, 1, QStringLiteral("return return return return return;")}};
+        DiffView plain;
+        plain.setLines(lines);
+        QVERIFY(!colors(plain).contains(syntax.keyword.rgb() | 0xff000000u));
+        DiffView colored;
+        colored.setLines(lines);
+        colored.setLanguage(QStringLiteral("cpp"));
+        QCOMPARE(colored.language(), QStringLiteral("cpp"));
+        QVERIFY(colors(colored).contains(syntax.keyword.rgb() | 0xff000000u));
+        // An unknown language leaves the code plain.
+        colored.setLanguage(QStringLiteral("brainfog"));
+        QVERIFY(!colors(colored).contains(syntax.keyword.rgb() | 0xff000000u));
     }
 
     void taskBarStopsDismissesAndCollapses() {

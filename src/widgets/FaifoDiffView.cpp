@@ -3,6 +3,7 @@
 
 #include "FaifoAppearance.h"
 #include "FaifoProfile.h"
+#include "FaifoSyntax.h"
 
 #include <QFontDatabase>
 #include <QPainter>
@@ -24,6 +25,13 @@ DiffView::DiffView(QWidget* parent) : QWidget(parent) {
     connect(&Appearance::instance(), &Appearance::themeChanged, this,
             qOverload<>(&QWidget::update));
     connect(&Appearance::instance(), &Appearance::zoomChanged, this, &QWidget::updateGeometry);
+}
+
+void DiffView::setLanguage(const QString& language) {
+    if (language_ == language)
+        return;
+    language_ = language;
+    update();
 }
 
 void DiffView::setLines(const QList<DiffLine>& lines) {
@@ -109,10 +117,14 @@ void DiffView::paintEvent(QPaintEvent*) {
     const QFont font = monoFont();
     const QFontMetricsF metrics(font);
     painter.setFont(font);
+    const SyntaxRecipe syntax = syntaxRecipe(Appearance::instance().theme());
+    int syntaxState = 0;
     qreal y = 0;
     bool inLines = false;
     for (const DiffLine& line : lines_) {
         const bool hunk = line.kind == DiffLine::Kind::Hunk;
+        if (hunk)
+            syntaxState = 0;
         // `.diff-lines` pads each run of lines above and below.
         if ((hunk && inLines) || (!hunk && !inLines))
             y += scaled(r.paddingBlock);
@@ -143,10 +155,26 @@ void DiffView::paintEvent(QPaintEvent*) {
                          add      ? QStringLiteral("+")
                          : remove ? QStringLiteral("−")
                                   : QString());
-        painter.setPen(r.text);
-        const qreal x = numberWidth + signWidth + scaled(r.codeGap);
-        painter.drawText(QRectF(x, y, width() - x, height), Qt::AlignLeft | Qt::AlignVCenter,
-                         line.text);
+        qreal x = numberWidth + signWidth + scaled(r.codeGap);
+        // Plain runs in the text colour, highlighted runs in their syntax role's colour.
+        const auto drawRun = [&](qsizetype start, qsizetype length, const QColor& color) {
+            if (length <= 0)
+                return;
+            const QString run = line.text.mid(start, length);
+            painter.setPen(color);
+            painter.drawText(QRectF(x, y, width() - x, height), Qt::AlignLeft | Qt::AlignVCenter,
+                             run);
+            x += metrics.horizontalAdvance(run);
+        };
+        qsizetype at = 0;
+        if (!language_.isEmpty()) {
+            for (const SyntaxSpan& span : highlightLine(line.text, language_, syntaxState)) {
+                drawRun(at, span.start - at, r.text);
+                drawRun(span.start, span.length, syntaxColor(syntax, span.role));
+                at = span.start + span.length;
+            }
+        }
+        drawRun(at, line.text.size() - at, r.text);
         y += height;
     }
 }

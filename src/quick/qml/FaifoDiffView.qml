@@ -5,12 +5,39 @@ import Faifo
 // Diff lines (`.diff-lines`, `.diff-hunk`), as faifo::DiffView draws them: hunk headers and
 // numbered lines with a sign column and add/remove tints. `lines` is a list of
 // { kind: "context" | "add" | "remove" | "hunk", number, text }; parseUnified() turns a
-// unified diff into that list. The view only presents lines; it computes no diff.
+// unified diff into that list. The view only presents lines; it computes no diff. A `language`
+// ("cpp", "ts", "py", ...) colours the code with the syntax recipe, as faifo::DiffView does;
+// block comments carry from line to line within a hunk.
 Column {
     id: view
 
     property var lines: []
+    property string language
     readonly property var recipe: FaifoTheme.diffRecipe(FaifoTheme.dark, FaifoTheme.zoom)
+    // Each line as rich text in the language's colours, or [] when the code stays plain. Hunk
+    // headers end a run, so a comment left open in one hunk does not colour the next.
+    readonly property var highlighted: {
+        if (language === "")
+            return []
+        const dark = FaifoTheme.dark
+        const result = []
+        let run = []
+        const flush = () => {
+            if (run.length > 0)
+                Array.prototype.push.apply(result, FaifoTheme.highlightedLines(run.join("\n"), language, dark))
+            run = []
+        }
+        for (const line of lines) {
+            if (line.kind === "hunk") {
+                flush()
+                result.push("")
+            } else {
+                run.push(line.text)
+            }
+        }
+        flush()
+        return result.length === lines.length ? result : []
+    }
 
     function parseUnified(diff) {
         const result = []
@@ -117,8 +144,9 @@ Column {
                                   + view.recipe.codeGap
                     height: parent.height
                     verticalAlignment: Text.AlignVCenter
-                    text: row.modelData.text
-                    textFormat: Text.PlainText
+                    readonly property bool colored: !row.hunk && view.highlighted.length > row.index
+                    text: colored ? view.highlighted[row.index] : row.modelData.text
+                    textFormat: colored ? Text.StyledText : Text.PlainText
                     color: row.hunk ? view.recipe.hunkText : view.recipe.text
                     font.family: FaifoTheme.monoFontFamily
                     font.pixelSize: view.recipe.fontPixels
