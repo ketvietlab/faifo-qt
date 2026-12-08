@@ -2,6 +2,7 @@
 // The sidebar tree in both layers, against the same recipes: a repository header, a team
 // branch, a section label and one-line rows share their text and mark edges at every zoom.
 #include "FaifoAppearance.h"
+#include "FaifoBadge.h"
 #include "FaifoButton.h"
 #include "FaifoProfile.h"
 #include "FaifoSidebarTree.h"
@@ -399,6 +400,34 @@ class SidebarTreeTest final : public QObject {
         QCOMPARE(tree.left(tree.row, tree.row->titleRect()), topText);
         QCOMPARE(tree.left(tree.leader, tree.leader->titleRect()), teamText);
         QCOMPARE(tree.left(tree.team, tree.team->nameRect()), teamText);
+    }
+
+    // Neither the repository header nor the team branch draws its count: the name runs to
+    // the trailing edge, and the count stays in what a screen reader hears.
+    void countsAreNotDrawn() {
+        WidgetTree tree;
+        tree.team->setDecisionCount(0);
+        tree.root.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&tree.root));
+        // At rest: neither hovered nor focused, so the actions do not take the space.
+        tree.repository->setPreviewState(InteractionState{});
+        tree.team->setPreviewState(InteractionState{});
+        QVERIFY(tree.repository->findChildren<Badge*>().isEmpty());
+        QVERIFY(tree.team->findChildren<Badge*>().isEmpty());
+        const int repositoryEnd =
+            tree.repository->width() - qRound(tree.repository->recipe().trailingEnd);
+        QCOMPARE(tree.repository->nameRect().right() + 1, repositoryEnd);
+        const int teamEnd = tree.team->width() - qRound(tree.team->recipe().trailingEnd);
+        QCOMPARE(tree.team->nameRect().right() + 1, teamEnd);
+        QVERIFY(
+            tree.repository->accessibleDescription().contains(QStringLiteral("3 conversations")));
+        QVERIFY(
+            tree.team->nameButton()->accessibleDescription().contains(QStringLiteral("2 members")));
+
+        std::unique_ptr<QObject> root = createTree();
+        QVERIFY(root);
+        QVERIFY(!root->findChild<QQuickItem*>(QStringLiteral("sidebarRepositoryCount")));
+        QVERIFY(!root->findChild<QQuickItem*>(QStringLiteral("sidebarTeamCount")));
     }
 
     void quickKeyboardAndAccessibility() {

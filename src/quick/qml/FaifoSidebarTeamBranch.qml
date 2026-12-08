@@ -5,9 +5,10 @@ import Faifo
 
 // A sidebar tree team branch, as faifo::SidebarTeamBranch draws it: the chevron folds the
 // members and the name opens the team, two focus stops. While a decision waits, the
-// needs-input mark shows and the name is heavier. The member count trails; add and menu
-// actions show while hovered or focused. `level` is the members' level: the chevron sits on
-// that level's guide and the highlight starts right of it.
+// needs-input mark shows and the name is heavier. Add and menu actions show while hovered or
+// focused; the member count is not drawn, screen readers hear it in the description. `level`
+// is the members' level: the chevron sits on that level's guide and the highlight starts right
+// of it.
 Item {
     id: branch
 
@@ -19,6 +20,8 @@ Item {
     property bool selected: false
     property var previewState: null
     readonly property bool waiting: decisionCount > 0
+    // Where the trailing parts end.
+    readonly property real trailingRight: width - recipe.trailingEnd
     readonly property bool hot: previewState ? !!previewState.hovered || !!previewState.focused
                                              : hover.hovered || fold.visualFocus
                                                || nameButton.visualFocus || add.visualFocus
@@ -39,8 +42,7 @@ Item {
     signal addTriggered()
     signal menuTriggered()
 
-    implicitWidth: columns.text + nameLabel.implicitWidth + add.width * 2 + count.implicitWidth
-                   + recipe.trailingEnd
+    implicitWidth: columns.text + nameLabel.implicitWidth + add.width * 2 + recipe.trailingEnd
     implicitHeight: recipe.height
     opacity: recipe.opacity
 
@@ -124,9 +126,9 @@ Item {
                 id: nameLabel
                 objectName: "sidebarTeamNameText"
                 x: branch.columns.text - nameButton.x
-                width: Math.max(0, (branch.hot ? add.x
-                                    : branch.waiting ? waitingMark.x : count.x)
-                                   - branch.recipe.trailingGap - nameButton.x - x)
+                width: Math.max(0, (branch.hot ? add.x - branch.recipe.trailingGap
+                                    : branch.waiting ? waitingMark.x - branch.recipe.trailingGap
+                                    : branch.trailingRight) - nameButton.x - x)
                 height: parent.height
                 verticalAlignment: Text.AlignVCenter
                 text: branch.name
@@ -140,19 +142,11 @@ Item {
         }
     }
 
-    FaifoBadge {
-        id: count
-        objectName: "sidebarTeamCount"
-        x: branch.width - branch.recipe.trailingEnd - width
-        anchors.verticalCenter: parent.verticalCenter
-        text: String(branch.memberCount)
-    }
-
     FaifoIcon {
         id: waitingMark
         objectName: "sidebarTeamWaiting"
         visible: branch.waiting
-        x: count.x - branch.recipe.trailingGap - width
+        x: branch.trailingRight - width
         anchors.verticalCenter: parent.verticalCenter
         name: branch.recipe.waitingIcon
         box: branch.recipe.iconSize
@@ -175,7 +169,8 @@ Item {
     FaifoIconButton {
         id: menu
         objectName: "sidebarTeamMenu"
-        x: (branch.waiting ? waitingMark.x : count.x) - branch.recipe.trailingGap - width
+        x: (branch.waiting ? waitingMark.x - branch.recipe.trailingGap : branch.trailingRight)
+           - width
         anchors.verticalCenter: parent.verticalCenter
         controlSize: FaifoTheme.ControlSize.Small
         iconName: "more"

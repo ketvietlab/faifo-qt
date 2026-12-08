@@ -2,7 +2,6 @@
 // The sidebar tree's team branch.
 #include "FaifoSidebarTree.h"
 
-#include "FaifoBadge.h"
 #include "FaifoButton.h"
 #include "FaifoSidebarTreeDetail.h"
 
@@ -55,8 +54,7 @@ using namespace sidebar_tree;
 SidebarTeamBranch::SidebarTeamBranch(const QString& name, QWidget* parent)
     : QWidget(parent), fold_(new BranchButton(this)), name_(new BranchButton(this)),
       add_(new IconButton(Icons::icon(u"plus"), tr("Add member"), this)),
-      menu_(new IconButton(Icons::icon(u"more"), tr("Team actions"), this)),
-      count_(new Badge({}, BadgeTone::Neutral, this)) {
+      menu_(new IconButton(Icons::icon(u"more"), tr("Team actions"), this)) {
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     fold_->setCheckable(true);
     fold_->setChecked(true);
@@ -69,8 +67,6 @@ SidebarTeamBranch::SidebarTeamBranch(const QString& name, QWidget* parent)
     }
     fold_->installEventFilter(this);
     name_->installEventFilter(this);
-    count_->setAttribute(Qt::WA_TransparentForMouseEvents);
-    count_->setText(QStringLiteral("0"));
     connect(fold_, &QAbstractButton::toggled, this, [this](bool expanded) {
         updateAccessibility();
         update();
@@ -107,9 +103,7 @@ void SidebarTeamBranch::setExpanded(bool expanded) { fold_->setChecked(expanded)
 
 void SidebarTeamBranch::setMemberCount(int count) {
     members_ = qMax(0, count);
-    count_->setText(QString::number(members_));
     updateAccessibility();
-    layoutParts();
 }
 
 void SidebarTeamBranch::setDecisionCount(int count) {
@@ -170,7 +164,7 @@ QRect SidebarTeamBranch::markRect() const {
 QRect SidebarTeamBranch::nameRect() const {
     const SidebarTeamRecipe r = recipe();
     const int gap = qRound(scaled(r.trailingGap));
-    int right = count_->x() - gap;
+    int right = width() - qRound(scaled(r.trailingEnd));
     if (decisions_ > 0)
         right -= qRound(scaled(r.iconSize)) + gap;
     if (hot())
@@ -182,8 +176,7 @@ QRect SidebarTeamBranch::nameRect() const {
 QSize SidebarTeamBranch::sizeHint() const {
     const SidebarTeamRecipe r = recipe();
     return {qCeil(columns().text + QFontMetricsF(nameFont()).horizontalAdvance(name())) +
-                add_->sizeHint().width() * 2 + count_->sizeHint().width() +
-                qRound(scaled(r.trailingEnd)),
+                add_->sizeHint().width() * 2 + qRound(scaled(r.trailingEnd)),
             qRound(scaled(r.height))};
 }
 
@@ -211,10 +204,6 @@ void SidebarTeamBranch::layoutParts() {
     name_->setGeometry(highlightRect());
     const int gap = qRound(scaled(r.trailingGap));
     int right = width() - qRound(scaled(r.trailingEnd));
-    const QSize badge = count_->sizeHint();
-    count_->setGeometry(right - badge.width(), (row.height() - badge.height()) / 2, badge.width(),
-                        badge.height());
-    right = count_->x() - gap;
     if (decisions_ > 0)
         right -= qRound(scaled(r.iconSize)) + gap;
     for (IconButton* action : {menu_, add_}) {
@@ -226,7 +215,6 @@ void SidebarTeamBranch::layoutParts() {
     const bool shown = hot();
     add_->setVisible(shown);
     menu_->setVisible(shown);
-    count_->raise();
 }
 
 void SidebarTeamBranch::updateAccessibility() {
@@ -269,7 +257,7 @@ void SidebarTeamBranch::paintEvent(QPaintEvent*) {
     if (decisions_ > 0) {
         const qreal icon = scaled(r.iconSize);
         drawIcon(painter, this, r.waitingIcon,
-                 squareAt(count_->x() - scaled(r.trailingGap) - qRound(icon), rect(), icon),
+                 squareAt(width() - scaled(r.trailingEnd) - qRound(icon), rect(), icon),
                  r.waitingColor);
     }
 }

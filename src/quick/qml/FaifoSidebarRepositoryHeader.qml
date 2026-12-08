@@ -4,14 +4,15 @@ import QtQuick.Controls.Basic as Basic
 import Faifo
 
 // A sidebar tree repository header, as faifo::SidebarRepositoryHeader draws it: the chevron, a
-// folder and the name in capitals; a dot while folded with something waiting, the
-// conversation count, and an add action shown while hovered or focused. Checked is
+// folder and the name in capitals; a dot while folded with something waiting and an add
+// action shown while hovered or focused. The conversation count is not drawn; screen readers
+// hear it in the description. Checked is
 // unfolded; Return, Enter and Space fold or unfold it.
 Basic.AbstractButton {
     id: header
 
     property string name
-    property int conversationCount: -1 // -1 hides the count
+    property int conversationCount: 0
     property int waitingCount: 0
     property bool selected: false
     // A header that follows another repository keeps the divider's space above it.
@@ -45,8 +46,7 @@ Basic.AbstractButton {
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     padding: 0
-    implicitWidth: columns.text + nameLabel.implicitWidth + action.width + count.implicitWidth
-                   + recipe.trailingEnd
+    implicitWidth: columns.text + nameLabel.implicitWidth + action.width + recipe.trailingEnd
     implicitHeight: lead + recipe.height
     opacity: recipe.opacity
     Keys.onReturnPressed: activate()
@@ -55,7 +55,7 @@ Basic.AbstractButton {
     Accessible.role: Accessible.Button
     Accessible.name: name
     Accessible.description: FaifoTheme.sidebarRepositoryDescription(
-        expanded, Math.max(0, conversationCount), waitingCount)
+        expanded, conversationCount, waitingCount)
     Accessible.checkable: true
     Accessible.checked: checked
 
@@ -101,9 +101,9 @@ Basic.AbstractButton {
                 id: nameLabel
                 objectName: "sidebarRepositoryName"
                 x: header.columns.text
-                width: Math.max(0, (header.hot ? action.x
-                                    : header.waitingDotShown ? dot.x : row.trailingRight)
-                                   - header.recipe.trailingGap - x)
+                width: Math.max(0, (header.hot ? action.x - header.recipe.trailingGap
+                                    : header.waitingDotShown ? dot.x - header.recipe.trailingGap
+                                    : row.trailingRight) - x)
                 height: parent.height
                 verticalAlignment: Text.AlignVCenter
                 text: header.name
@@ -117,24 +117,14 @@ Basic.AbstractButton {
                 font.letterSpacing: header.recipe.letterSpacing
             }
 
-            // Where the trailing parts end: the count, or the trailing edge without one.
-            readonly property real trailingRight: count.visible
-                ? count.x : header.width - header.recipe.trailingEnd
-
-            FaifoBadge {
-                id: count
-                objectName: "sidebarRepositoryCount"
-                visible: header.conversationCount >= 0
-                x: header.width - header.recipe.trailingEnd - width
-                anchors.verticalCenter: parent.verticalCenter
-                text: String(Math.max(0, header.conversationCount))
-            }
+            // Where the trailing parts end.
+            readonly property real trailingRight: header.width - header.recipe.trailingEnd
 
             Rectangle {
                 id: dot
                 objectName: "sidebarRepositoryDot"
                 visible: header.waitingDotShown
-                x: row.trailingRight - header.recipe.trailingGap - width
+                x: row.trailingRight - width
                 anchors.verticalCenter: parent.verticalCenter
                 width: header.recipe.dotSize
                 height: width
@@ -145,8 +135,8 @@ Basic.AbstractButton {
             FaifoIconButton {
                 id: action
                 objectName: "sidebarRepositoryAction"
-                x: (header.waitingDotShown ? dot.x : row.trailingRight)
-                   - header.recipe.trailingGap - width
+                x: (header.waitingDotShown ? dot.x - header.recipe.trailingGap : row.trailingRight)
+                   - width
                 anchors.verticalCenter: parent.verticalCenter
                 controlSize: FaifoTheme.ControlSize.Small
                 iconName: "plus"
