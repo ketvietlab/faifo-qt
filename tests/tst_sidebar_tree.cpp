@@ -409,6 +409,9 @@ class SidebarTreeTest final : public QObject {
         tree.team->setDecisionCount(0);
         tree.root.show();
         QVERIFY(QTest::qWaitForWindowExposed(&tree.root));
+        // At rest: neither hovered nor focused, so the actions do not take the space.
+        tree.repository->setPreviewState(InteractionState{});
+        tree.team->setPreviewState(InteractionState{});
         QVERIFY(tree.repository->findChildren<Badge*>().isEmpty());
         QVERIFY(tree.team->findChildren<Badge*>().isEmpty());
         const int repositoryEnd =
