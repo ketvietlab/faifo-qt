@@ -54,7 +54,7 @@ using namespace sidebar_tree;
 SidebarTeamBranch::SidebarTeamBranch(const QString& name, QWidget* parent)
     : QWidget(parent), fold_(new BranchButton(this)), name_(new BranchButton(this)),
       add_(new IconButton(Icons::icon(u"plus"), tr("Add member"), this)),
-      menu_(new IconButton(Icons::icon(u"more"), tr("Team actions"), this))) {
+      menu_(new IconButton(Icons::icon(u"more"), tr("Team actions"), this)) {
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     fold_->setCheckable(true);
     fold_->setChecked(true);

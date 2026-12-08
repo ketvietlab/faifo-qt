@@ -17,7 +17,7 @@ using namespace sidebar_tree;
 
 SidebarRepositoryHeader::SidebarRepositoryHeader(const QString& name, QWidget* parent)
     : QAbstractButton(parent),
-      action_(new IconButton(Icons::icon(u"plus"), tr("New conversation"), this))) {
+      action_(new IconButton(Icons::icon(u"plus"), tr("New conversation"), this)) {
     setText(name);
     setCheckable(true);
     setChecked(true);
