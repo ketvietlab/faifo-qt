@@ -2,7 +2,6 @@
 // The sidebar tree's repository header, section label and guide.
 #include "FaifoSidebarTree.h"
 
-#include "FaifoBadge.h"
 #include "FaifoButton.h"
 #include "FaifoSidebarTreeDetail.h"
 
@@ -18,8 +17,7 @@ using namespace sidebar_tree;
 
 SidebarRepositoryHeader::SidebarRepositoryHeader(const QString& name, QWidget* parent)
     : QAbstractButton(parent),
-      action_(new IconButton(Icons::icon(u"plus"), tr("New conversation"), this)),
-      count_(new Badge({}, BadgeTone::Neutral, this)) {
+      action_(new IconButton(Icons::icon(u"plus"), tr("New conversation"), this))) {
     setText(name);
     setCheckable(true);
     setChecked(true);
@@ -28,8 +26,6 @@ SidebarRepositoryHeader::SidebarRepositoryHeader(const QString& name, QWidget* p
     action_->setControlSize(ControlSize::Small);
     action_->installEventFilter(this);
     retainWhenHidden(action_);
-    count_->setAttribute(Qt::WA_TransparentForMouseEvents);
-    count_->setVisible(false);
     connect(action_, &QAbstractButton::clicked, this, &SidebarRepositoryHeader::actionTriggered);
     connect(this, &QAbstractButton::toggled, this, [this] {
         updateDescription();
@@ -46,10 +42,7 @@ SidebarRepositoryHeader::SidebarRepositoryHeader(const QString& name, QWidget* p
 
 void SidebarRepositoryHeader::setConversationCount(int count) {
     conversations_ = qMax(0, count);
-    count_->setText(QString::number(conversations_));
-    count_->setVisible(true);
     updateDescription();
-    layoutTrailing();
 }
 
 void SidebarRepositoryHeader::setWaitingCount(int count) {
@@ -115,10 +108,8 @@ QRect SidebarRepositoryHeader::nameRect() const {
     const SidebarRepositoryRecipe r = recipe();
     const QRect row = rowRect();
     const int gap = qRound(scaled(r.trailingGap));
-    // The name ends before the first trailing part shown: the action, the dot or the count.
+    // The name ends before the first trailing part shown: the action or the dot.
     int right = width() - qRound(scaled(r.trailingEnd));
-    if (!count_->isHidden())
-        right = count_->x() - gap;
     if (isWaitingDotShown())
         right -= qRound(scaled(r.dotSize)) + gap;
     if (hot())
@@ -131,8 +122,7 @@ QSize SidebarRepositoryHeader::sizeHint() const {
     const SidebarRepositoryRecipe r = recipe();
     const int lead = divided_ ? qRound(scaled(r.dividerLead)) : 0;
     return {qCeil(columns().text + QFontMetricsF(nameFont()).horizontalAdvance(text())) +
-                action_->sizeHint().width() + count_->sizeHint().width() +
-                qRound(scaled(r.trailingEnd)),
+                action_->sizeHint().width() + qRound(scaled(r.trailingEnd)),
             lead + qRound(scaled(r.height))};
 }
 
@@ -154,12 +144,6 @@ void SidebarRepositoryHeader::layoutTrailing() {
     const QRect row = rowRect();
     const int gap = qRound(scaled(r.trailingGap));
     int right = width() - qRound(scaled(r.trailingEnd));
-    if (!count_->isHidden()) {
-        const QSize size = count_->sizeHint();
-        count_->setGeometry(right - size.width(), row.top() + (row.height() - size.height()) / 2,
-                            size.width(), size.height());
-        right = count_->x() - gap;
-    }
     if (isWaitingDotShown())
         right -= qRound(scaled(r.dotSize)) + gap;
     const QSize action = action_->sizeHint();
@@ -199,8 +183,7 @@ void SidebarRepositoryHeader::paintEvent(QPaintEvent*) {
                      QFontMetrics(font).elidedText(text(), Qt::ElideMiddle, name.width()));
     if (isWaitingDotShown()) {
         const qreal dot = scaled(r.dotSize);
-        const qreal right = (!count_->isHidden() ? count_->x() : width() - scaled(r.trailingEnd)) -
-                            scaled(r.trailingGap);
+        const qreal right = width() - scaled(r.trailingEnd);
         painter.setPen(Qt::NoPen);
         painter.setBrush(r.dot);
         painter.drawEllipse(QRectF(right - dot, row.center().y() + 0.5 - dot / 2, dot, dot));

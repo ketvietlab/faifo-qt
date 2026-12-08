@@ -27,7 +27,7 @@ struct SidebarTreeGuideRecipe {
 };
 
 // A repository header: chevron, folder, the name in capitals, then a dot when folded with
-// something waiting, the conversation count and an add action shown on hover or focus.
+// something waiting and an add action shown on hover or focus.
 struct SidebarRepositoryRecipe {
     QColor background; // hover
     QColor focusRing;

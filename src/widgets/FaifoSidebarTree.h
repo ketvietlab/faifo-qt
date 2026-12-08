@@ -12,7 +12,6 @@ class QVBoxLayout;
 
 namespace faifo {
 
-class Badge;
 class IconButton;
 
 // The sidebar tree: a repository header, a team branch, a section label and one-line
@@ -23,9 +22,9 @@ class IconButton;
 // are one level deeper. Colours and metrics come from the faifo::sidebar*Recipe functions.
 
 // A repository header: the chevron, a folder and the name in capitals; then a dot while it
-// is folded with something waiting, the conversation count, and an add action shown while
-// the header is hovered or focused. It is checkable: checked is unfolded. Return, Enter and
-// Space fold or unfold it.
+// is folded with something waiting, and an add action shown while the header is hovered or
+// focused. The conversation count is not drawn; screen readers hear it in the description.
+// It is checkable: checked is unfolded. Return, Enter and Space fold or unfold it.
 class SidebarRepositoryHeader final : public QAbstractButton {
     Q_OBJECT
   public:
@@ -74,7 +73,6 @@ class SidebarRepositoryHeader final : public QAbstractButton {
     [[nodiscard]] QFont nameFont() const;
 
     IconButton* action_;
-    Badge* count_;
     int conversations_ = 0;
     int waiting_ = 0;
     bool selected_ = false;
@@ -85,7 +83,8 @@ class SidebarRepositoryHeader final : public QAbstractButton {
 
 // A team branch: the chevron folds its members, the name opens the team. They are two
 // keyboard stops. While a decision waits, the needs-input mark shows and the name is heavier.
-// The member count trails; add and menu actions show while the branch is hovered or focused.
+// Add and menu actions show while the branch is hovered or focused. The member count is not
+// drawn; screen readers hear it in the description.
 class SidebarTeamBranch final : public QWidget {
     Q_OBJECT
   public:
@@ -144,7 +143,6 @@ class SidebarTeamBranch final : public QWidget {
     QAbstractButton* name_;
     IconButton* add_;
     IconButton* menu_;
-    Badge* count_;
     int level_ = 1;
     int members_ = 0;
     int decisions_ = 0;
