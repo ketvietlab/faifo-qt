@@ -7,6 +7,7 @@
 #include "FaifoCommandPalette.h"
 #include "FaifoDiffView.h"
 #include "FaifoFileRow.h"
+#include "FaifoIcons.h"
 #include "FaifoProfile.h"
 #include "FaifoSyntax.h"
 #include "FaifoTaskBar.h"
@@ -15,8 +16,12 @@
 
 #include <QApplication>
 #include <QButtonGroup>
+#include <QDir>
+#include <QImage>
 #include <QLineEdit>
+#include <QPainter>
 #include <QProgressBar>
+#include <QScopeGuard>
 #include <QSet>
 #include <QSignalSpy>
 #include <QTest>
@@ -107,6 +112,96 @@ class SurfacesTest final : public QObject {
         QVERIFY(!palette.isVisible());
         QCOMPARE(closed.count(), 1);
         QTRY_VERIFY(before.hasFocus()); // focus returns to where it was
+    }
+
+    void commandPaletteSearchIconSurvivesConsumerStyle() {
+        const auto restoreStyle =
+            qScopeGuard([previous = qApp->styleSheet()] { qApp->setStyleSheet(previous); });
+        qApp->setStyleSheet(QStringLiteral(
+            "QLineEdit, QLineEdit:focus, QLineEdit:disabled {"
+            "background: #ee00ee; border: 2px solid black; padding: 0 12px; min-height: 40px; }"));
+        QWidget window;
+        window.resize(420, 520);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        CommandPalette palette(&window);
+        palette.setGroups(sampleGroups());
+        palette.open();
+        auto* field = palette.searchField();
+        QTRY_VERIFY(field->hasFocus());
+        QSignalSpy query(&palette, &CommandPalette::queryChanged);
+        auto& appearance = Appearance::instance();
+        const QString capture = qEnvironmentVariable("FAIFOQT_PALETTE_CAPTURE_DIR");
+        for (const auto mode :
+             {Appearance::Mode::Light, Appearance::Mode::Dark, Appearance::Mode::System}) {
+            appearance.setMode(mode);
+            for (const qreal zoom : {0.875, 1.0, 1.125, 1.25, 1.5}) {
+                appearance.setZoom(zoom);
+                field->setEnabled(true);
+                field->setFocus();
+                QTRY_VERIFY(field->hasFocus());
+                field->clear();
+                for (const QString& state : {QStringLiteral("empty"), QStringLiteral("query"),
+                                             QStringLiteral("disabled")}) {
+                    if (state == QStringLiteral("query"))
+                        QTest::keyClicks(field, "abc");
+                    if (state == QStringLiteral("disabled"))
+                        field->setEnabled(false);
+                    const auto r = commandPaletteRecipe(appearance.theme());
+                    const int inset = qRound(appearance.scaled(r.searchPaddingInline));
+                    const int box = qRound(appearance.scaled(r.searchIconSize));
+                    const auto image = palette.grab().toImage();
+                    if (!capture.isEmpty() && (zoom == 0.875 || zoom == 1.5)) {
+                        const auto name = QStringLiteral("%1-%2-%3.png")
+                                              .arg(int(mode))
+                                              .arg(qRound(zoom * 100))
+                                              .arg(state);
+                        QVERIFY(image.save(QDir(capture).filePath(name)));
+                    }
+                    const QPoint origin = field->mapTo(&palette, QPoint{});
+                    const QRect icon(origin.x() + inset, origin.y() + (field->height() - box) / 2,
+                                     box, box);
+                    const qreal dpr = image.devicePixelRatio();
+                    const auto pixel = [&image, dpr](const QPoint& position) {
+                        return image.pixelColor(qRound(position.x() * dpr),
+                                                qRound(position.y() * dpr));
+                    };
+                    QCOMPARE(pixel({origin.x() + inset / 2, icon.center().y()}), r.background);
+                    // Thin strokes at small zooms are anti-aliased: compare the composited
+                    // kit glyph, not a pixel that has the exact unblended foreground color.
+                    QImage expected(image.size(), QImage::Format_ARGB32_Premultiplied);
+                    expected.setDevicePixelRatio(dpr);
+                    expected.fill(r.background);
+                    const QPoint divider(origin.x() + inset, origin.y() + field->height() - 1);
+                    {
+                        QPainter painter(&expected);
+                        painter.fillRect(QRect(divider, QSize(1, 1)), r.rule);
+                        painter.drawPixmap(icon.topLeft(),
+                                           Icons::pixmap(u"search", box, dpr, r.searchIcon));
+                    }
+                    int iconPixels = 0;
+                    for (int y = icon.top(); y <= icon.bottom(); ++y) {
+                        for (int x = icon.left(); x <= icon.right(); ++x) {
+                            const auto ink = expected.pixelColor(qRound(x * dpr), qRound(y * dpr));
+                            QCOMPARE(pixel({x, y}), ink);
+                            if (ink != r.background)
+                                ++iconPixels;
+                        }
+                    }
+                    QVERIFY2(iconPixels > 0, "The expected search glyph has no rendered ink");
+                    const auto textRect = field->inputMethodQuery(Qt::ImCursorRectangle).toRect();
+                    const int textInset = inset + box + qRound(appearance.scaled(r.searchGap));
+                    QCOMPARE(field->textMargins().left(), textInset);
+                    QVERIFY(textRect.left() >= inset + box);
+                    QCOMPARE(pixel(divider), expected.pixelColor(qRound(divider.x() * dpr),
+                                                                 qRound(divider.y() * dpr)));
+                }
+            }
+        }
+        QCOMPARE(query.count(), 59); // 15 typed queries plus the 14 intervening clears.
+        field->setEnabled(true);
+        QTest::keyClick(field, Qt::Key_Escape);
+        QVERIFY(!palette.isVisible());
     }
 
     void commandPaletteFiltersThroughTheApp() {
