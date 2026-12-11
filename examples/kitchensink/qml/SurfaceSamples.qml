@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Controls.Basic as Basic
 import Faifo
 
-// Surfaces; `mode` is "palette", "explorer", "changes", "tasks", "updates" or "appearance"
-// and is set before loading. SurfacePages.cpp draws the Widgets twin.
+// Surfaces; the mode is set before loading. Palette modes share the same sample,
+// and SurfacePages.cpp draws the Widgets twin.
 Item {
     id: page
 
@@ -15,7 +15,8 @@ Item {
 
     Loader {
         id: loader
-        sourceComponent: ({ palette: palette, explorer: explorer, changes: changes, tasks: tasks,
+        sourceComponent: ({ palette: palette, paletteEmpty: palette, paletteDisabled: palette,
+                            explorer: explorer, changes: changes, tasks: tasks,
                             updates: updates, appearance: appearance })[page.mode]
     }
 
@@ -45,7 +46,7 @@ Item {
                 parent: stage
                 modal: false
                 closePolicy: Basic.Popup.NoAutoClose
-                groups: [
+                groups: page.mode === "paletteEmpty" ? [] : [
                     { title: "Files", items: [
                         { id: "rail", title: "NavigationRail.qml",
                           detail: "src/components/NavigationRail.qml", iconName: "file-code" },
@@ -60,6 +61,16 @@ Item {
                         { id: "chat", title: "Refine the sidebar spacing",
                           detail: "develop · 2 hours ago", iconName: "bot" }] }
                 ]
+                Binding {
+                    target: spotlight.contentItem
+                    property: "enabled"
+                    value: page.mode !== "paletteDisabled"
+                }
+
+                onOpened: {
+                    if (page.mode === "paletteEmpty")
+                        query = "unmatched query"
+                }
                 Component.onCompleted: open()
             }
         }
