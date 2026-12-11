@@ -15,6 +15,7 @@
 
 #include <QBoxLayout>
 #include <QButtonGroup>
+#include <QLineEdit>
 #include <QQuickWidget>
 
 namespace faifo::kitchensink {
@@ -59,29 +60,36 @@ QWidget* quick(const QString& mode, QWidget* parent) {
     return quickView(QStringLiteral("SurfaceSamples"), parent, {{QStringLiteral("mode"), mode}});
 }
 
-QWidget* palette(QWidget* parent) {
+enum class PaletteSample { Live, NoResults, Disabled };
+
+QWidget* palette(QWidget* parent, PaletteSample sample) {
     // The stage starts parentless, so the overlay attaches to it as its window.
     auto* stage = new QWidget;
     const qreal zoom = Appearance::instance().zoom();
     stage->setFixedSize(qRound(720 * zoom), qRound(460 * zoom));
     auto* spotlight = new CommandPalette(stage);
-    spotlight->setGroups({
-        {QStringLiteral("Files"),
-         {{QStringLiteral("rail"), QStringLiteral("NavigationRail.qml"),
-           QStringLiteral("src/components/NavigationRail.qml"), QStringLiteral("file-code")},
-          {QStringLiteral("readme"), QStringLiteral("README.md"), QStringLiteral("README.md"),
-           QStringLiteral("file")}}},
-        {QStringLiteral("Commands"),
-         {{QStringLiteral("theme"), QStringLiteral("Toggle dark theme"),
-           QStringLiteral("Appearance"), QStringLiteral("moon")},
-          {QStringLiteral("terminal"), QStringLiteral("New terminal"),
-           QStringLiteral("Workspace · ⌃`"), QStringLiteral("terminal")}}},
-        {QStringLiteral("Conversations"),
-         {{QStringLiteral("chat"), QStringLiteral("Refine the sidebar spacing"),
-           QStringLiteral("develop · 2 hours ago"), QStringLiteral("bot")}}},
-    });
+    if (sample != PaletteSample::NoResults)
+        spotlight->setGroups({
+            {QStringLiteral("Files"),
+             {{QStringLiteral("rail"), QStringLiteral("NavigationRail.qml"),
+               QStringLiteral("src/components/NavigationRail.qml"), QStringLiteral("file-code")},
+              {QStringLiteral("readme"), QStringLiteral("README.md"), QStringLiteral("README.md"),
+               QStringLiteral("file")}}},
+            {QStringLiteral("Commands"),
+             {{QStringLiteral("theme"), QStringLiteral("Toggle dark theme"),
+               QStringLiteral("Appearance"), QStringLiteral("moon")},
+              {QStringLiteral("terminal"), QStringLiteral("New terminal"),
+               QStringLiteral("Workspace · ⌃`"), QStringLiteral("terminal")}}},
+            {QStringLiteral("Conversations"),
+             {{QStringLiteral("chat"), QStringLiteral("Refine the sidebar spacing"),
+               QStringLiteral("develop · 2 hours ago"), QStringLiteral("bot")}}},
+        });
     stage->setParent(parent);
+    if (sample == PaletteSample::Disabled)
+        spotlight->panel()->setEnabled(false);
     spotlight->open();
+    if (sample == PaletteSample::NoResults)
+        spotlight->searchField()->setText(QStringLiteral("unmatched query"));
     return stage;
 }
 
@@ -225,7 +233,11 @@ QWidget* surfacePage() {
         frame.body->addWidget(
             toolkits(widgets, quick(QString::fromLatin1(mode), frame.page), frame.page));
     };
-    section("Command palette · live", palette(frame.page), "palette");
+    section("Command palette · live", palette(frame.page, PaletteSample::Live), "palette");
+    section("Command palette · no results", palette(frame.page, PaletteSample::NoResults),
+            "paletteEmpty");
+    section("Command palette · disabled", palette(frame.page, PaletteSample::Disabled),
+            "paletteDisabled");
     section("File explorer · live", explorer(frame.page), "explorer");
     section("Changed files and diff", changes(frame.page), "changes");
     section("Background tasks · live", tasks(frame.page), "tasks");

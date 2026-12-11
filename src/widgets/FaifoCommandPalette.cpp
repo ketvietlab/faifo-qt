@@ -31,6 +31,29 @@ QFont sized(const QWidget* widget, qreal pixels, int weight = QFont::Normal) {
     return font;
 }
 
+class SearchField final : public QLineEdit {
+  public:
+    explicit SearchField(QWidget* parent) : QLineEdit(parent) {
+        // The rounded panel supplies the recipe background. A local stylesheet keeps
+        // generic consumer QLineEdit rules from painting over it or changing the insets.
+        setStyleSheet(QStringLiteral("QLineEdit { background: transparent; border: 0; "
+                                     "padding: 0; margin: 0; min-height: 0; }"));
+        setFrame(false);
+        setAttribute(Qt::WA_MacShowFocusRect, false);
+    }
+
+  protected:
+    void paintEvent(QPaintEvent* event) override {
+        QLineEdit::paintEvent(event);
+        const CommandPaletteRecipe r = commandPaletteRecipe(theme());
+        const int icon = qRound(scaled(r.searchIconSize));
+        QPainter painter(this);
+        painter.drawPixmap(QPoint(qRound(scaled(r.searchPaddingInline)), (height() - icon) / 2),
+                           Icons::pixmap(u"search", icon, devicePixelRatioF(), r.searchIcon));
+        painter.fillRect(QRect(0, height() - 1, width(), 1), r.rule);
+    }
+};
+
 // `.spotlight > footer`: key hints, each key in a small box.
 class Footer final : public QWidget {
   public:
@@ -252,16 +275,14 @@ class CommandList final : public QWidget {
 };
 
 CommandPalette::CommandPalette(QWidget* anchor)
-    : QWidget(anchor->window()), panel_(new QWidget(this)), search_(new QLineEdit(panel_)),
+    : QWidget(anchor->window()), panel_(new QWidget(this)), search_(new SearchField(panel_)),
       scroll_(new QScrollArea(panel_)), list_(new CommandList(this)), footer_(new Footer(panel_)),
       emptyTitle_(tr("No results")), emptyMessage_(tr("Try another word or a file name.")) {
     hide();
     setAttribute(Qt::WA_TranslucentBackground);
-    search_->setFrame(false);
     search_->setPlaceholderText(tr("Search commands, files and conversations"));
     search_->setAccessibleName(tr("Search"));
     search_->installEventFilter(this);
-    search_->setAttribute(Qt::WA_MacShowFocusRect, false);
     scroll_->setFrameShape(QFrame::NoFrame);
     scroll_->setWidgetResizable(false);
     scroll_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -366,6 +387,7 @@ void CommandPalette::applyRecipe() {
     palette.setColor(QPalette::Text, r.text);
     palette.setColor(QPalette::PlaceholderText, r.placeholder);
     search_->setPalette(palette);
+    search_->update();
     footer_->updateGeometry();
     place();
     update();
@@ -399,13 +421,6 @@ void CommandPalette::paintEvent(QPaintEvent*) {
     painter.setPen(QPen(r.border, 1));
     painter.setBrush(r.background);
     painter.drawRoundedRect(panel.adjusted(0.5, 0.5, -0.5, -0.5), radius, radius);
-    // The search row's icon and hairline.
-    const QRect field = search_->geometry().translated(panel_->pos());
-    const qreal icon = scaled(r.searchIconSize);
-    painter.drawPixmap(QPointF(field.left() + qRound(scaled(r.searchPaddingInline)),
-                               qRound(field.center().y() - icon / 2)),
-                       Icons::pixmap(u"search", icon, devicePixelRatioF(), r.searchIcon));
-    painter.fillRect(QRect(field.left(), field.bottom(), field.width(), 1), r.rule);
 }
 
 void CommandPalette::mousePressEvent(QMouseEvent* event) {

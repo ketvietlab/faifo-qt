@@ -4,6 +4,7 @@
 #include "FaifoAppearance.h"
 #include "FaifoControlRecipes.h"
 #include "FaifoRecipes.h"
+#include "FaifoSurfaceRecipes.h"
 
 #include <QAccessible>
 #include <QGuiApplication>
@@ -273,6 +274,34 @@ class QuickChromeTest final : public QObject {
         QMetaObject::invokeMethod(spotlight, "open");
         QTRY_VERIFY(spotlight->property("opened").toBool());
         QCOMPARE(spotlight->property("itemCount").toInt(), 2);
+        auto* column = spotlight->property("contentItem").value<QQuickItem*>();
+        QVERIFY(column);
+        QVERIFY(!column->childItems().isEmpty());
+        auto* field = column->childItems().constFirst();
+        auto* background = field->property("background").value<QQuickItem*>();
+        QVERIFY(background);
+        const auto icons = background->childItems();
+        QCOMPARE(icons.size(), 2); // one icon and one divider
+        auto* icon = icons.constFirst();
+        QCOMPARE(icon->property("name").toString(), QStringLiteral("search"));
+        auto& appearance = Appearance::instance();
+        for (const auto mode :
+             {Appearance::Mode::Light, Appearance::Mode::Dark, Appearance::Mode::System}) {
+            appearance.setMode(mode);
+            for (const qreal zoom : {0.875, 1.0, 1.125, 1.25, 1.5}) {
+                appearance.setZoom(zoom);
+                const auto recipe = commandPaletteRecipe(appearance.theme());
+                const qreal inset = appearance.scaled(recipe.searchPaddingInline);
+                const qreal size = appearance.scaled(recipe.searchIconSize);
+                QCOMPARE(icon->x(), inset);
+                QCOMPARE(icon->width(), size);
+                QCOMPARE(icon->property("color").value<QColor>(), recipe.searchIcon);
+                QCOMPARE(field->property("leftPadding").toReal(),
+                         inset + size + appearance.scaled(recipe.searchGap));
+            }
+        }
+        appearance.setMode(Appearance::Mode::Light);
+        appearance.setZoom(1.0);
         QMetaObject::invokeMethod(spotlight, "setHighlightedIndex", Q_ARG(QVariant, -1));
         QCOMPARE(spotlight->property("highlightedIndex").toInt(), 1); // wraps
         QMetaObject::invokeMethod(spotlight, "activate", Q_ARG(QVariant, 1));
