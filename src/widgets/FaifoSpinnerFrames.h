@@ -12,8 +12,8 @@ namespace faifo {
 // icon: a rotated blit takes the raster engine's transformed path, which waits on Qt's thread
 // pool on every step.
 //
-// A turn has at least as many frames as the clock has steps in `spinMs`, so the angle steps
-// no further than it did when it followed the clock. Frames are kept per icon, box, device
+// A turn has one frame per clock step in `spinMs` (rounded), and each step shows the next
+// frame, so a turn takes `spinMs` give or take half a step. Frames are kept per icon, box, device
 // pixel ratio, colour, weight and period in a cache of at most `cacheLimit` turns; a theme,
 // zoom or screen change asks for another key. Not installed; GUI thread only.
 class SpinnerFrames final {
@@ -21,8 +21,8 @@ class SpinnerFrames final {
     static constexpr int cacheLimit = 16;
 
     [[nodiscard]] static int frameCount(int spinMs);
-    // The frame showing `elapsed` milliseconds of a `spinMs` turn: the nearest one.
-    [[nodiscard]] static int frameIndex(qint64 elapsed, int spinMs);
+    // The frame for AnimationClock::steppedMs() `steppedMs`: one further each clock step.
+    [[nodiscard]] static int frameIndex(qint64 steppedMs, int spinMs);
     // Degrees frame `index` of a `spinMs` turn is turned by.
     [[nodiscard]] static qreal frameAngle(int index, int spinMs);
     // Logical pixels a frame reaches past each side of the icon's box, for the corners of a
@@ -35,9 +35,9 @@ class SpinnerFrames final {
                                        const QColor& color, IconWeight weight, int spinMs,
                                        int index);
 
-    // Draws the icon whose box has its top left at `topLeft`, turned for `elapsed`.
+    // Draws the icon whose box has its top left at `topLeft`, turned for `steppedMs`.
     static void paint(QPainter& painter, const QPointF& topLeft, QStringView code, qreal box,
-                      qreal devicePixelRatio, const QColor& color, int spinMs, qint64 elapsed,
+                      qreal devicePixelRatio, const QColor& color, int spinMs, qint64 steppedMs,
                       IconWeight weight = IconWeight::Light);
 
     // For tests: turns built since start, and turns held by the cache.

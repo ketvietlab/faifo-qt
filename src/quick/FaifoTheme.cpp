@@ -59,15 +59,16 @@ void QuickTheme::holdAnimationClock(bool hold) {
     updateAnimationClock();
 }
 
-// 20 steps a second, in front or behind another application: a visible window behind
-// another app is still watched, and fewer steps make spinners stutter. Holders release
+// The Widgets AnimationClock's rate, in front or behind another application: a visible window
+// behind another app is still watched, and fewer steps make spinners stutter. Holders release
 // the clock when hidden, minimized or under reduced motion.
 void QuickTheme::updateAnimationClock() {
     if (animationHolds_ == 0) {
         animationTimer_.stop();
         return;
     }
-    animationTimer_.setInterval(50);
+    animationTimer_.setInterval(animationStepMs);
+    animationTimer_.setTimerType(Qt::PreciseTimer);
     if (!animationTimer_.isActive())
         animationTimer_.start();
 }

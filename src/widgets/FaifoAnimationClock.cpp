@@ -13,6 +13,8 @@ AnimationClock& AnimationClock::instance() {
 AnimationClock::AnimationClock() {
     elapsed_.start();
     timer_.setInterval(intervalMs);
+    // A coarse timer may fire up to 5% off; precise steps keep the spinners' pace even.
+    timer_.setTimerType(Qt::PreciseTimer);
     connect(&timer_, &QTimer::timeout, this, &AnimationClock::step);
 }
 
@@ -44,6 +46,7 @@ bool AnimationClock::canBeSeen(const QWidget* widget) {
 }
 
 void AnimationClock::step() {
+    ++stepCount_;
     // A step may subscribe or unsubscribe widgets; walk a copy.
     const auto steps = steps_;
     for (auto it = steps.cbegin(); it != steps.cend(); ++it)

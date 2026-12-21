@@ -69,15 +69,15 @@ Turn buildTurn(QStringView code, qreal box, qreal dpr, const QColor& color, Icon
 int SpinnerFrames::frameCount(int spinMs) {
     if (spinMs <= 0)
         return 1;
-    return qMax(1, (spinMs + AnimationClock::intervalMs - 1) / AnimationClock::intervalMs);
+    return qMax(1, qRound(qreal(spinMs) / AnimationClock::intervalMs));
 }
 
-int SpinnerFrames::frameIndex(qint64 elapsed, int spinMs) {
+int SpinnerFrames::frameIndex(qint64 steppedMs, int spinMs) {
     if (spinMs <= 0)
         return 0;
     const int count = frameCount(spinMs);
-    const qint64 phase = ((elapsed % spinMs) + spinMs) % spinMs;
-    return int(qRound64(qreal(phase) * count / spinMs) % count);
+    const qint64 step = steppedMs / AnimationClock::intervalMs;
+    return int(((step % count) + count) % count);
 }
 
 qreal SpinnerFrames::frameAngle(int index, int spinMs) {
@@ -101,12 +101,12 @@ QPixmap SpinnerFrames::frame(QStringView code, qreal box, qreal devicePixelRatio
 }
 
 void SpinnerFrames::paint(QPainter& painter, const QPointF& topLeft, QStringView code, qreal box,
-                          qreal devicePixelRatio, const QColor& color, int spinMs, qint64 elapsed,
+                          qreal devicePixelRatio, const QColor& color, int spinMs, qint64 steppedMs,
                           IconWeight weight) {
     const qreal reach = margin(box, devicePixelRatio);
     painter.drawPixmap(
         topLeft - QPointF(reach, reach),
-        frame(code, box, devicePixelRatio, color, weight, spinMs, frameIndex(elapsed, spinMs)));
+        frame(code, box, devicePixelRatio, color, weight, spinMs, frameIndex(steppedMs, spinMs)));
 }
 
 int SpinnerFrames::buildCountForTest() { return builds; }

@@ -51,7 +51,7 @@ QSize ActivityIndicator::sizeHint() const {
 void ActivityIndicator::paintEvent(QPaintEvent*) {
     const ActivityRecipe r = recipe();
     const Appearance& a = Appearance::instance();
-    const qint64 elapsed = preview_.value_or(AnimationClock::instance().elapsed());
+    const qint64 elapsed = preview_.value_or(AnimationClock::instance().steppedMs());
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setPen(Qt::NoPen);
