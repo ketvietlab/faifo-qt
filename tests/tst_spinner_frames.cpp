@@ -122,7 +122,7 @@ class SpinnerFramesTest final : public QObject {
 
     void cleanup() { Appearance::instance().setZoom(1.0); }
 
-    void turnsStepNoCoarserThanTheClock_data() {
+    void eachClockStepShowsTheNextFrame_data() {
         QTest::addColumn<int>("spinMs");
         QTest::newRow("ketplus") << Profile::ketPlus().conversationSpinMs;
         QTest::newRow("design system") << Profile::designSystem().conversationSpinMs;
@@ -130,23 +130,27 @@ class SpinnerFramesTest final : public QObject {
         QTest::newRow("one step") << AnimationClock::intervalMs;
     }
 
-    void turnsStepNoCoarserThanTheClock() {
+    // A step neither repeats a frame nor skips one, and a turn still takes `spinMs` give or
+    // take half a step.
+    void eachClockStepShowsTheNextFrame() {
         QFETCH(int, spinMs);
         const int frames = SpinnerFrames::frameCount(spinMs);
-        const int clockSteps = qCeil(qreal(spinMs) / AnimationClock::intervalMs);
-        QVERIFY2(frames >= clockSteps, qPrintable(QString::number(frames)));
-        const qreal halfStep = 180.0 / frames;
-        for (qint64 elapsed = 0; elapsed < 3 * spinMs; elapsed += 7) {
-            const qreal continuous = 360.0 * qreal(elapsed % spinMs) / spinMs;
-            const qreal shown =
-                SpinnerFrames::frameAngle(SpinnerFrames::frameIndex(elapsed, spinMs), spinMs);
-            qreal off = qAbs(shown - continuous);
-            off = qMin(off, 360.0 - off);
-            QVERIFY2(
-                off <= halfStep + 1e-9,
-                qPrintable(
-                    QStringLiteral("%1 ms: %2 vs %3").arg(elapsed).arg(shown).arg(continuous)));
-        }
+        QVERIFY2(qAbs(frames * AnimationClock::intervalMs - spinMs) * 2 <=
+                     AnimationClock::intervalMs,
+                 qPrintable(QString::number(frames)));
+        for (qint64 step = 0; step < 3 * frames; ++step)
+            QCOMPARE(SpinnerFrames::frameIndex(step * AnimationClock::intervalMs, spinMs),
+                     int(step % frames));
+    }
+
+    // steppedMs() moves one interval a step, however late the step comes.
+    void steppedTimeMovesOneIntervalAStep() {
+        AnimationClock& clock = AnimationClock::instance();
+        const qint64 before = clock.steppedMs();
+        clock.stepForTest();
+        QTest::qWait(3 * AnimationClock::intervalMs);
+        clock.stepForTest();
+        QCOMPARE(clock.steppedMs() - before, 2 * AnimationClock::intervalMs);
     }
 
     void frameZeroIsTheUnturnedIcon_data() {

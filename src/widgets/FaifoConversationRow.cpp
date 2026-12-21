@@ -183,7 +183,7 @@ void ConversationRow::paintEvent(QPaintEvent* event) {
     const QPointF iconOrigin(qRound(indicatorLeft), qRound(top + scaled(r.indicatorTop)));
     if (s.spinning && s.spinMs > 0)
         SpinnerFrames::paint(painter, iconOrigin, s.icon, indicator, dpr, s.iconColor, s.spinMs,
-                             AnimationClock::instance().elapsed());
+                             AnimationClock::instance().steppedMs());
     else
         painter.drawPixmap(iconOrigin, Icons::pixmap(s.icon, indicator, dpr, s.iconColor));
     // A spinner step repaints the icon alone; the text it would clip away is not laid out.

@@ -828,11 +828,12 @@ class WidgetsTest final : public QObject {
         QCOMPARE(row.statusLabel(), QStringLiteral("Đang làm"));
     }
 
-    // Working rows and activity bars step together on one 20 Hz clock, which runs only while
+    // Working rows and activity bars step together on one ~60 Hz clock, which runs only while
     // something shown needs it, and a spinner step repaints the icon rather than the row.
     void workingRowsStepOnTheSharedClock() {
         AnimationClock& clock = AnimationClock::instance();
-        QCOMPARE(AnimationClock::intervalMs, 50);
+        QCOMPARE(AnimationClock::intervalMs, animationStepMs);
+        QCOMPARE(animationStepMs, 16);
         QWidget host;
         auto* layout = new QVBoxLayout(&host);
         auto* first = new ConversationRow(QStringLiteral("First"));

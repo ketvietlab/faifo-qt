@@ -5,6 +5,10 @@
 
 namespace faifo {
 
+// Milliseconds between the steps of looping animations (spinners, activity bars), about 60 a
+// second, in both the Widgets AnimationClock and FaifoTheme.animationClock.
+inline constexpr int animationStepMs = 16;
+
 // The states a conversation shows in the sidebar (K.conversationStatus in the mock).
 // NeedsInput blocks a running turn (a question or a permission); AwaitingReply follows a
 // finished turn whose answer asks the user to approve or decide before the agent goes on.

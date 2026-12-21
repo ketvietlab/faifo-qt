@@ -194,7 +194,7 @@ void SidebarRow::paintEvent(QPaintEvent* event) {
         const ConversationStatusRecipe s = conversationStatusRecipe(status_, theme());
         if (s.spinning && s.spinMs > 0)
             SpinnerFrames::paint(painter, mark.topLeft(), s.icon, mark.width(), devicePixelRatioF(),
-                                 s.iconColor, s.spinMs, AnimationClock::instance().elapsed());
+                                 s.iconColor, s.spinMs, AnimationClock::instance().steppedMs());
         else
             painter.drawPixmap(mark.topLeft(), Icons::pixmap(s.icon, mark.width(),
                                                              devicePixelRatioF(), s.iconColor));
