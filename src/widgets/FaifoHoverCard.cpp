@@ -16,9 +16,12 @@
 #include <QPainter>
 #include <QScrollArea>
 #include <QScrollBar>
+#include <QStyle>
 #include <QTextDocument>
 #include <QTimer>
 #include <QtMath>
+
+#include <initializer_list>
 
 namespace faifo {
 namespace {
@@ -73,18 +76,24 @@ void HoverCard::setCode(const QString& code, const QString& language) {
     code_->setLanguage(language);
     code_->setVisible(!code.isEmpty());
     updateGeometry();
+    if (isVisible())
+        place();
 }
 
 void HoverCard::setMarkdown(const QString& markdown) {
     markdown_->setMarkdownText(markdown);
     markdown_->setVisible(!markdown.isEmpty());
     updateGeometry();
+    if (isVisible())
+        place();
 }
 
 void HoverCard::setFooter(const QString& text) {
     footer_->setText(text);
     footer_->setVisible(!text.isEmpty());
     updateGeometry();
+    if (isVisible())
+        place();
 }
 
 void HoverCard::clear() {
@@ -112,7 +121,7 @@ QMargins HoverCard::shadowMargins() const {
     return {qCeil(m.left()), qCeil(m.top()), qCeil(m.right()), qCeil(m.bottom())};
 }
 
-QSize HoverCard::sizeHint() const {
+HoverCard::Measure HoverCard::measure() const {
     const HoverCardRecipe r = recipe();
     const QMargins shadow = shadowMargins();
     const int padding = qRound(scaled(r.padding)) + 1;
@@ -140,11 +149,31 @@ QSize HoverCard::sizeHint() const {
         natural = qMax(natural, QFontMetricsF(footer_->font()).horizontalAdvance(footer_->text()));
     const int inner = qBound(qRound(scaled(r.maxWidth) / 4), qCeil(natural), qMax(1, maxInner));
 
-    const int contentHeight = column_->heightForWidth(inner);
-    const int height = qMin(contentHeight, qRound(scaled(r.maxHeight)) - 2 * padding);
-    return {inner + 2 * padding + shadow.left() + shadow.right(),
-            qMax(0, height) + 2 * padding + shadow.top() + shadow.bottom()};
+    // Asks the parts, not the layout: the layout also applies the heights the parts keep from the
+    // width and text they were last laid out with.
+    int contentHeight = 0;
+    int parts = 0;
+    for (const QWidget* part : std::initializer_list<const QWidget*>{code_, markdown_, footer_}) {
+        if (!part->isVisibleTo(this))
+            continue;
+        contentHeight += part->heightForWidth(inner);
+        ++parts;
+    }
+    contentHeight += qMax(0, parts - 1) * column_->spacing();
+    const int maxInnerHeight = qMax(0, qRound(scaled(r.maxHeight)) - 2 * padding);
+    const bool fits = contentHeight <= maxInnerHeight;
+    // A scroll bar takes its room from the content, unless it is drawn over it.
+    const QScrollBar* bar = scroll_->verticalScrollBar();
+    const int barWidth = qMax(
+        0, bar->sizeHint().width() -
+               bar->style()->pixelMetric(QStyle::PM_ScrollView_ScrollBarOverlap, nullptr, bar));
+    return {{inner + 2 * padding + shadow.left() + shadow.right(),
+             qMin(contentHeight, maxInnerHeight) + 2 * padding + shadow.top() + shadow.bottom()},
+            fits ? inner : inner - barWidth,
+            fits};
 }
+
+QSize HoverCard::sizeHint() const { return measure().size; }
 
 void HoverCard::applyRecipe() {
     const HoverCardRecipe r = recipe();
@@ -191,7 +220,14 @@ void HoverCard::showFor(QWidget* anchor, const QRect& target) {
 void HoverCard::place() {
     if (!anchor_ || !window_)
         return;
-    const QSize size = sizeHint();
+    const auto [size, contentWidth, fits] = measure();
+    // A scroll bar from an earlier, narrower layout wraps the text, which then keeps the bar.
+    // Content that fits the card never needs one.
+    scroll_->setVerticalScrollBarPolicy(fits ? Qt::ScrollBarAlwaysOff : Qt::ScrollBarAsNeeded);
+    // The parts keep the height of their last layout until they are resized. Give them the one for
+    // this width.
+    code_->setMinimumHeight(code_->heightForWidth(contentWidth));
+    markdown_->setFixedHeight(markdown_->heightForWidth(contentWidth));
     const QMargins shadow = shadowMargins();
     const int offset = qRound(scaled(recipe().offset));
     const QRect target(anchor_->mapTo(window_.data(), target_.topLeft()), target_.size());

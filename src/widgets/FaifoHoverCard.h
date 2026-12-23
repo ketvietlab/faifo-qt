@@ -57,6 +57,12 @@ class HoverCard final : public QWidget {
     bool eventFilter(QObject* watched, QEvent* event) override;
 
   private:
+    struct Measure {
+        QSize size;           // the card with its shadow
+        int contentWidth = 0; // beside the scroll bar, if any
+        bool fits = false;    // all the content shows without scrolling
+    };
+    [[nodiscard]] Measure measure() const;
     void applyRecipe();
     void place();
     void watch(bool on);
