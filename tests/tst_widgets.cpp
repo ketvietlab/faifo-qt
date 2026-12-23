@@ -27,9 +27,11 @@
 #include "FaifoTranscript.h"
 #include <QLineEdit>
 
+#include <QAbstractItemView>
 #include <QAction>
 #include <QApplication>
 #include <QButtonGroup>
+#include <QComboBox>
 #include <QDir>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -628,6 +630,112 @@ class WidgetsTest final : public QObject {
         option.text = QStringLiteral("Mode"); // QMenu::addSection
         QCOMPARE(detail::menuItemSize(&option, &menu).height(), 24);
         QVERIFY(!menu.grab().isNull());
+    }
+
+    void roundedPopupsHaveAFramelessWindowOnWindowsOnly() {
+#ifdef Q_OS_WIN
+        constexpr Qt::WindowFlags added = Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint;
+#else
+        constexpr Qt::WindowFlags added = {};
+#endif
+        // Polishes a popup, then takes the style off it again.
+        const auto check = [&](QWidget* popup) {
+            const Qt::WindowFlags before = popup->windowFlags() & ~added;
+            popup->ensurePolished();
+            QCOMPARE(popup->windowFlags(), before | added);
+            popup->style()->unpolish(popup);
+            QCOMPARE(popup->windowFlags(), before);
+            QVERIFY(!popup->testAttribute(Qt::WA_TranslucentBackground));
+            popup->style()->polish(popup);
+            QCOMPARE(popup->windowFlags(), before | added);
+        };
+
+        QMenu menu;
+        check(&menu);
+        QComboBox combo;
+        combo.addItem(QStringLiteral("Light"));
+        check(combo.view()->parentWidget());
+        QToolTip::showText(QPoint(20, 20), QStringLiteral("Search"));
+        QWidget* tip = nullptr;
+        for (QWidget* widget : QApplication::topLevelWidgets())
+            if (widget->inherits("QTipLabel"))
+                tip = widget;
+        QVERIFY(tip);
+        check(tip);
+        QToolTip::hideText();
+
+        // A hint the application set itself outlives the style.
+        QMenu own;
+        own.setWindowFlag(Qt::FramelessWindowHint);
+        own.ensurePolished();
+        own.style()->unpolish(&own);
+        QVERIFY(own.windowFlags().testFlag(Qt::FramelessWindowHint));
+        QVERIFY(!own.windowFlags().testFlag(Qt::NoDropShadowWindowHint));
+
+        // A popup whose native window already exists gets the flags too.
+        QMenu early;
+        early.winId();
+        early.ensurePolished();
+        QCOMPARE(early.windowHandle()->flags().testFlag(Qt::FramelessWindowHint), bool(added));
+
+        // A menu drawn inside another widget is not a window.
+        QWidget host;
+        QMenu inside(&host);
+        inside.setWindowFlags(Qt::Widget);
+        inside.ensurePolished();
+        QVERIFY(!inside.isWindow());
+        QVERIFY(!inside.windowFlags().testFlag(Qt::FramelessWindowHint));
+        QVERIFY(!inside.windowFlags().testFlag(Qt::NoDropShadowWindowHint));
+    }
+
+    void popupMenusStillOpenNavigateAndClose() {
+        QWidget window;
+        auto* field = new QLineEdit(&window);
+        window.resize(300, 200);
+        window.show();
+        window.activateWindow();
+        field->setFocus();
+        QVERIFY(QTest::qWaitForWindowActive(&window));
+
+        QMenu menu(&window);
+        QAction* open = menu.addAction(QStringLiteral("Open"));
+        QMenu* more = menu.addMenu(QStringLiteral("Recent"));
+        QAction* recent = more->addAction(QStringLiteral("faifo-qt"));
+        QSignalSpy chosen(recent, &QAction::triggered);
+        menu.popup(window.mapToGlobal(QPoint(10, 10)));
+        QTRY_COMPARE(QApplication::activePopupWidget(), &menu);
+        QTest::keyClick(&menu, Qt::Key_Down);
+        QCOMPARE(menu.activeAction(), open);
+        QTest::keyClick(&menu, Qt::Key_Down);
+        QTest::keyClick(&menu, Qt::Key_Right);
+        QTRY_COMPARE(QApplication::activePopupWidget(), more);
+        QTest::keyClick(more, Qt::Key_Escape);
+        QTRY_COMPARE(QApplication::activePopupWidget(), &menu);
+        QTest::keyClick(&menu, Qt::Key_Right);
+        QTRY_COMPARE(QApplication::activePopupWidget(), more);
+        QTest::keyClick(more, Qt::Key_Return);
+        QCOMPARE(chosen.count(), 1);
+        QTRY_VERIFY(!menu.isVisible());
+        QTRY_COMPARE(QApplication::focusWidget(), field);
+    }
+
+    void popupOpeningAnimationsAreOffOnWindowsOnly() {
+        QApplication::setEffectEnabled(Qt::UI_AnimateMenu, true);
+        QApplication::setEffectEnabled(Qt::UI_AnimateCombo, true);
+        const bool menu = QApplication::isEffectEnabled(Qt::UI_AnimateMenu);
+        const bool combo = QApplication::isEffectEnabled(Qt::UI_AnimateCombo);
+        Style style;
+        style.polish(qApp);
+#ifdef Q_OS_WIN
+        QVERIFY(!QApplication::isEffectEnabled(Qt::UI_AnimateMenu));
+        QVERIFY(!QApplication::isEffectEnabled(Qt::UI_AnimateCombo));
+#else
+        QCOMPARE(QApplication::isEffectEnabled(Qt::UI_AnimateMenu), menu);
+        QCOMPARE(QApplication::isEffectEnabled(Qt::UI_AnimateCombo), combo);
+#endif
+        style.unpolish(qApp);
+        QCOMPARE(QApplication::isEffectEnabled(Qt::UI_AnimateMenu), menu);
+        QCOMPARE(QApplication::isEffectEnabled(Qt::UI_AnimateCombo), combo);
     }
 
     void tooltipsUseTheAccent() {
