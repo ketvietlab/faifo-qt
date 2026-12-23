@@ -16,6 +16,9 @@
 #include <QStyleFactory>
 #include <QStyleOption>
 #include <QToolTip>
+#include <QWindow>
+
+#include <iterator>
 
 namespace faifo {
 
@@ -97,11 +100,107 @@ namespace {
 
 // Popups that draw their own rounded panel need a transparent window behind it.
 bool isRoundedPopup(const QWidget* widget) {
+#ifdef Q_OS_WIN
+    // A torn-off menu is a tool window: it keeps its title bar, so it cannot be translucent.
+    const Qt::WindowType type = widget->windowType();
+    if (widget->isWindow() && type != Qt::Popup && type != Qt::ToolTip)
+        return false;
+#endif
     return qobject_cast<const QMenu*>(widget) || widget->inherits("QTipLabel") ||
            widget->inherits("QComboBoxPrivateContainer");
 }
 
+#ifdef Q_OS_WIN
+// The window flags polish() added, for unpolish() to take back.
+constexpr char kAddedFlagsProperty[] = "_faifoAddedWindowFlags";
+
+// Overrides instead of setWindowFlags(), which would reparent, hide and recreate the popup.
+void setPopupFlags(QWidget* widget, Qt::WindowFlags flags) {
+    widget->overrideWindowFlags(flags);
+    if (QWindow* window = widget->windowHandle())
+        window->setFlags(flags);
+}
+
+// Qt fixes a window's alpha channel and Windows its class shadow when the native window is
+// created, so a hidden window that already exists is created again. show() without a prior
+// polish, or an earlier winId(), leaves such a window.
+void recreateHiddenWindow(QWidget* widget) {
+    if (!widget->testAttribute(Qt::WA_WState_Created) || widget->isVisible())
+        return;
+    // destroy() and create() are protected; a derived class may still name them.
+    struct Access : QWidget {
+        using QWidget::create;
+        using QWidget::destroy;
+    };
+    (widget->*(&Access::destroy))(true, true);
+    (widget->*(&Access::create))(0, true, true);
+}
+
+// Windows gives a window per-pixel alpha only when it is frameless; otherwise the pixels
+// outside the rounded panel are black. It also shadows a popup with a rectangle.
+void addPopupFlags(QWidget* widget) {
+    constexpr Qt::WindowFlags wanted = Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint;
+    if (!widget->isWindow())
+        return;
+    const Qt::WindowFlags added = wanted & ~widget->windowFlags();
+    if (added) {
+        widget->setProperty(kAddedFlagsProperty, added.toInt());
+        setPopupFlags(widget, widget->windowFlags() | added);
+    }
+    const QWindow* window = widget->windowHandle();
+    if (window && (added || window->format().alphaBufferSize() != 8))
+        recreateHiddenWindow(widget);
+}
+
+void removePopupFlags(QWidget* widget) {
+    const auto added = Qt::WindowFlags::fromInt(widget->property(kAddedFlagsProperty).toInt());
+    if (!added)
+        return;
+    setPopupFlags(widget, widget->windowFlags() & ~added);
+    widget->setProperty(kAddedFlagsProperty, QVariant());
+    recreateHiddenWindow(widget);
+}
+
+// Qt animates a popup opening through an opaque stand-in window, which paints the corners
+// black until the popup itself shows. The tooltip fade comes before the tooltip animation
+// because enabling the fade also enables the animation.
+constexpr Qt::UIEffect kPopupEffects[] = {Qt::UI_AnimateMenu, Qt::UI_AnimateCombo,
+                                          Qt::UI_FadeTooltip, Qt::UI_AnimateTooltip};
+// The effects as polish() found them, one bit each, for unpolish() to put back.
+constexpr char kSavedEffectsProperty[] = "_faifoSavedEffects";
+#endif
+
 } // namespace
+
+void Style::polish(QApplication* application) {
+    QProxyStyle::polish(application);
+#ifdef Q_OS_WIN
+    // Qt reports every effect as off while effects are off in general, so turn them on to read.
+    const bool general = QApplication::isEffectEnabled(Qt::UI_General);
+    QApplication::setEffectEnabled(Qt::UI_General, true);
+    int enabled = 0;
+    for (std::size_t i = 0; i < std::size(kPopupEffects); ++i)
+        if (QApplication::isEffectEnabled(kPopupEffects[i]))
+            enabled |= 1 << i;
+    for (const Qt::UIEffect effect : kPopupEffects)
+        QApplication::setEffectEnabled(effect, false);
+    QApplication::setEffectEnabled(Qt::UI_General, general);
+    // Polishing twice must not replace what was saved with what polish() itself set.
+    if (!property(kSavedEffectsProperty).isValid())
+        setProperty(kSavedEffectsProperty, enabled);
+#endif
+}
+
+void Style::unpolish(QApplication* application) {
+#ifdef Q_OS_WIN
+    if (const QVariant saved = property(kSavedEffectsProperty); saved.isValid()) {
+        for (std::size_t i = 0; i < std::size(kPopupEffects); ++i)
+            QApplication::setEffectEnabled(kPopupEffects[i], saved.toInt() & (1 << i));
+        setProperty(kSavedEffectsProperty, QVariant());
+    }
+#endif
+    QProxyStyle::unpolish(application);
+}
 
 void Style::polish(QWidget* widget) {
     QProxyStyle::polish(widget);
@@ -110,6 +209,9 @@ void Style::polish(QWidget* widget) {
     if (isRoundedPopup(widget)) {
         widget->setAttribute(Qt::WA_TranslucentBackground);
         widget->setAttribute(Qt::WA_NoSystemBackground);
+#ifdef Q_OS_WIN
+        addPopupFlags(widget);
+#endif
     }
     if (widget->inherits("QTipLabel")) {
         // QTipLabel's margin covers the block padding; the extra inline padding goes here.
@@ -135,6 +237,9 @@ void Style::unpolish(QWidget* widget) {
     if (isRoundedPopup(widget)) {
         widget->setAttribute(Qt::WA_TranslucentBackground, false);
         widget->setAttribute(Qt::WA_NoSystemBackground, false);
+#ifdef Q_OS_WIN
+        removePopupFlags(widget);
+#endif
     }
     QProxyStyle::unpolish(widget);
 }

@@ -36,6 +36,8 @@ class Style final : public QProxyStyle {
     void polish(QPalette& palette) override;
     void polish(QWidget* widget) override;
     void unpolish(QWidget* widget) override;
+    void polish(QApplication* application) override;
+    void unpolish(QApplication* application) override;
     using QProxyStyle::polish;
     using QProxyStyle::unpolish;
     int styleHint(StyleHint hint, const QStyleOption* option = nullptr,

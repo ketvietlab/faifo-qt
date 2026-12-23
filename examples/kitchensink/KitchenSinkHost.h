@@ -8,7 +8,7 @@
 namespace faifo::kitchensink {
 
 // What a Qt Quick host does for the kit's host actions; here, the image viewer's Print.
-class KitchenSinkHost final : public QObject {
+class KitchenSinkHost : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON
