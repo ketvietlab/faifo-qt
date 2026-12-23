@@ -38,6 +38,7 @@
 #include <QMenu>
 #include <QPaintEvent>
 #include <QProgressBar>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QStyleOptionMenuItem>
 #include <QTabBar>
@@ -47,8 +48,53 @@
 #include <QVBoxLayout>
 #include <QWindow>
 #include <QtMath>
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+// windows.h still defines this 16-bit leftover, which is a name the tests use.
+#undef near
+#endif
 
 using namespace faifo;
+
+namespace {
+
+#ifdef Q_OS_WIN
+// The native window behind a popup: rounded corners need alpha and no rectangular shadow.
+// The offscreen platform has no HWND, so there only what Qt was asked for is checked.
+void verifyNativePopup(QWidget* popup, bool rounded) {
+    QVERIFY(popup->windowHandle());
+    QCOMPARE(popup->windowHandle()->flags().testFlag(Qt::FramelessWindowHint), rounded);
+    QCOMPARE(popup->windowHandle()->format().alphaBufferSize() == 8, rounded);
+    if (QGuiApplication::platformName() != QLatin1String("windows"))
+        return;
+    const auto window = reinterpret_cast<HWND>(popup->winId());
+    QCOMPARE(bool(GetWindowLongPtr(window, GWL_EXSTYLE) & WS_EX_LAYERED), rounded);
+    QCOMPARE(bool(GetClassLongPtr(window, GCL_STYLE) & CS_DROPSHADOW), !rounded);
+}
+#endif
+
+constexpr Qt::UIEffect kEffects[] = {Qt::UI_AnimateMenu, Qt::UI_AnimateCombo, Qt::UI_FadeTooltip,
+                                     Qt::UI_AnimateTooltip};
+
+// The popup effects as set, then the general switch, which hides them while it is off.
+QList<bool> popupEffects() {
+    const bool general = QApplication::isEffectEnabled(Qt::UI_General);
+    QApplication::setEffectEnabled(Qt::UI_General, true);
+    QList<bool> states;
+    for (const Qt::UIEffect effect : kEffects)
+        states << QApplication::isEffectEnabled(effect);
+    QApplication::setEffectEnabled(Qt::UI_General, general);
+    return states << general;
+}
+
+void setPopupEffects(const QList<bool>& states) {
+    // In array order: enabling the tooltip fade also enables the tooltip animation.
+    for (qsizetype i = 0; i < states.size() - 1; ++i)
+        QApplication::setEffectEnabled(kEffects[i], states[i]);
+    QApplication::setEffectEnabled(Qt::UI_General, states.last());
+}
+
+} // namespace
 
 class WidgetsTest final : public QObject {
     Q_OBJECT
@@ -672,12 +718,6 @@ class WidgetsTest final : public QObject {
         QVERIFY(own.windowFlags().testFlag(Qt::FramelessWindowHint));
         QVERIFY(!own.windowFlags().testFlag(Qt::NoDropShadowWindowHint));
 
-        // A popup whose native window already exists gets the flags too.
-        QMenu early;
-        early.winId();
-        early.ensurePolished();
-        QCOMPARE(early.windowHandle()->flags().testFlag(Qt::FramelessWindowHint), bool(added));
-
         // A menu drawn inside another widget is not a window.
         QWidget host;
         QMenu inside(&host);
@@ -719,23 +759,91 @@ class WidgetsTest final : public QObject {
         QTRY_COMPARE(QApplication::focusWidget(), field);
     }
 
-    void popupOpeningAnimationsAreOffOnWindowsOnly() {
-        QApplication::setEffectEnabled(Qt::UI_AnimateMenu, true);
-        QApplication::setEffectEnabled(Qt::UI_AnimateCombo, true);
-        const bool menu = QApplication::isEffectEnabled(Qt::UI_AnimateMenu);
-        const bool combo = QApplication::isEffectEnabled(Qt::UI_AnimateCombo);
-        Style style;
-        style.polish(qApp);
+    // A native window made before polish() has no alpha: winId() first, or a plain show().
+    void popupsWithAnEarlyNativeWindowStillGetRoundedCorners() {
+        QMenu early;
+        early.addAction(QStringLiteral("Open"));
+        const WId id = early.winId();
+        early.ensurePolished();
+        QMenu shown;
+        shown.addAction(QStringLiteral("Open"));
+        shown.show();
+        QVERIFY(shown.isVisible());
 #ifdef Q_OS_WIN
-        QVERIFY(!QApplication::isEffectEnabled(Qt::UI_AnimateMenu));
-        QVERIFY(!QApplication::isEffectEnabled(Qt::UI_AnimateCombo));
+        Q_UNUSED(id);
+        verifyNativePopup(&early, true);
+        verifyNativePopup(&shown, true);
+        shown.hide();
+
+        // Removing the style gives the window back, and polishing again rounds it again.
+        early.style()->unpolish(&early);
+        verifyNativePopup(&early, false);
+        early.style()->polish(&early);
+        verifyNativePopup(&early, true);
+
+        early.popup(QPoint(20, 20));
+        QVERIFY(early.isVisible());
+        verifyNativePopup(&early, true);
+        early.hide();
 #else
-        QCOMPARE(QApplication::isEffectEnabled(Qt::UI_AnimateMenu), menu);
-        QCOMPARE(QApplication::isEffectEnabled(Qt::UI_AnimateCombo), combo);
+        QCOMPARE(early.winId(), id);
+#endif
+    }
+
+    void tornOffMenusKeepTheirTitleBar() {
+        QWidget window;
+        window.show();
+        QMenu menu(QStringLiteral("View"), &window);
+        menu.addAction(QStringLiteral("Zoom in"));
+        menu.setTearOffEnabled(true);
+        menu.showTearOffMenu(QPoint(40, 40));
+        QWidget* torn = nullptr;
+        for (QWidget* widget : QApplication::topLevelWidgets())
+            if (widget->inherits("QTornOffMenu"))
+                torn = widget;
+        QVERIFY(torn);
+        QTRY_VERIFY(torn->isVisible());
+        QCOMPARE(torn->windowType(), Qt::Tool);
+        QVERIFY(!torn->windowFlags().testFlag(Qt::FramelessWindowHint));
+        QVERIFY(!torn->windowFlags().testFlag(Qt::NoDropShadowWindowHint));
+#ifdef Q_OS_WIN
+        QVERIFY(!torn->testAttribute(Qt::WA_TranslucentBackground));
+        if (QGuiApplication::platformName() == QLatin1String("windows")) {
+            const auto native = reinterpret_cast<HWND>(torn->winId());
+            QCOMPARE(GetWindowLongPtr(native, GWL_STYLE) & WS_CAPTION, LONG_PTR(WS_CAPTION));
+        }
+#endif
+        menu.hideTearOffMenu();
+    }
+
+    void popupAnimationsAreOffOnWindowsAndRestoredExactly_data() {
+        QTest::addColumn<QList<bool>>("effects");
+        QTest::addColumn<int>("polishes");
+        // Menu, combo, tooltip fade, tooltip animation, effects in general.
+        QTest::newRow("all on") << QList<bool>{true, true, true, true, true} << 1;
+        QTest::newRow("fade without animation") << QList<bool>{true, true, true, false, true} << 1;
+        QTest::newRow("off in general") << QList<bool>{true, true, false, true, false} << 1;
+        QTest::newRow("polished twice") << QList<bool>{true, true, true, true, true} << 2;
+    }
+
+    void popupAnimationsAreOffOnWindowsAndRestoredExactly() {
+        QFETCH(const QList<bool>, effects);
+        QFETCH(const int, polishes);
+        const QList<bool> original = popupEffects();
+        const auto restore = qScopeGuard([&] { setPopupEffects(original); });
+        setPopupEffects(effects);
+        QCOMPARE(popupEffects(), effects);
+
+        Style style;
+        for (int i = 0; i < polishes; ++i)
+            style.polish(qApp);
+#ifdef Q_OS_WIN
+        QCOMPARE(popupEffects(), (QList<bool>{false, false, false, false, effects.last()}));
+#else
+        QCOMPARE(popupEffects(), effects);
 #endif
         style.unpolish(qApp);
-        QCOMPARE(QApplication::isEffectEnabled(Qt::UI_AnimateMenu), menu);
-        QCOMPARE(QApplication::isEffectEnabled(Qt::UI_AnimateCombo), combo);
+        QCOMPARE(popupEffects(), effects);
     }
 
     void tooltipsUseTheAccent() {

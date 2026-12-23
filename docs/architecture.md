@@ -175,8 +175,9 @@ search logic. The app filters the palette's groups as its query changes.
   tooltips and the `QComboBox` popup a translucent background; Windows honours it only for
   frameless windows, so there the style also adds `Qt::FramelessWindowHint` and
   `Qt::NoDropShadowWindowHint` (its popup shadow is a rectangle) and turns off Qt's popup
-  opening animations, whose stand-in windows are opaque. Removing the style undoes all of it.
-  macOS and Linux are unchanged.
+  opening animations, whose stand-in windows are opaque. A hidden popup whose native window
+  already exists gets a new one, so its `winId()` changes. A torn-off menu keeps its title bar
+  and stays opaque. Removing the style undoes all of it. macOS and Linux are unchanged.
 - **Tab strips and progress bars are drawn by `faifo::Style`** for every top `QTabBar`
   (`.file-tabs`) and horizontal `QProgressBar` (`progress`); other orientations stay Fusion.
   An indeterminate bar sweeps a segment, which the mock does not define.
