@@ -11,6 +11,7 @@
     <file alias="light/14/arrow-up.svg">../../../third_party/porto-faifo-symbols/svg/14/light/arrow-up.svg</file>
     <file alias="light/14/arrow-up-right.svg">../../../third_party/porto-faifo-symbols/svg/14/light/arrow-up-right.svg</file>
     <file alias="light/14/attachment.svg">../../../third_party/porto-faifo-symbols/svg/14/light/attachment.svg</file>
+    <file alias="light/14/bell.svg">../../../third_party/porto-faifo-symbols/svg/14/light/bell.svg</file>
     <file alias="light/14/bot.svg">../../../third_party/porto-faifo-symbols/svg/14/light/bot.svg</file>
     <file alias="light/14/branch.svg">../../../third_party/porto-faifo-symbols/svg/14/light/branch.svg</file>
     <file alias="light/14/chat.svg">../../../third_party/porto-faifo-symbols/svg/14/light/chat.svg</file>
@@ -107,6 +108,7 @@
     <file alias="light/16/arrow-up.svg">../../../third_party/porto-faifo-symbols/svg/16/light/arrow-up.svg</file>
     <file alias="light/16/arrow-up-right.svg">../../../third_party/porto-faifo-symbols/svg/16/light/arrow-up-right.svg</file>
     <file alias="light/16/attachment.svg">../../../third_party/porto-faifo-symbols/svg/16/light/attachment.svg</file>
+    <file alias="light/16/bell.svg">../../../third_party/porto-faifo-symbols/svg/16/light/bell.svg</file>
     <file alias="light/16/bot.svg">../../../third_party/porto-faifo-symbols/svg/16/light/bot.svg</file>
     <file alias="light/16/branch.svg">../../../third_party/porto-faifo-symbols/svg/16/light/branch.svg</file>
     <file alias="light/16/chat.svg">../../../third_party/porto-faifo-symbols/svg/16/light/chat.svg</file>
@@ -203,6 +205,7 @@
     <file alias="light/20/arrow-up.svg">../../../third_party/porto-faifo-symbols/svg/20/light/arrow-up.svg</file>
     <file alias="light/20/arrow-up-right.svg">../../../third_party/porto-faifo-symbols/svg/20/light/arrow-up-right.svg</file>
     <file alias="light/20/attachment.svg">../../../third_party/porto-faifo-symbols/svg/20/light/attachment.svg</file>
+    <file alias="light/20/bell.svg">../../../third_party/porto-faifo-symbols/svg/20/light/bell.svg</file>
     <file alias="light/20/bot.svg">../../../third_party/porto-faifo-symbols/svg/20/light/bot.svg</file>
     <file alias="light/20/branch.svg">../../../third_party/porto-faifo-symbols/svg/20/light/branch.svg</file>
     <file alias="light/20/chat.svg">../../../third_party/porto-faifo-symbols/svg/20/light/chat.svg</file>
@@ -299,6 +302,7 @@
     <file alias="light/24/arrow-up.svg">../../../third_party/porto-faifo-symbols/svg/24/light/arrow-up.svg</file>
     <file alias="light/24/arrow-up-right.svg">../../../third_party/porto-faifo-symbols/svg/24/light/arrow-up-right.svg</file>
     <file alias="light/24/attachment.svg">../../../third_party/porto-faifo-symbols/svg/24/light/attachment.svg</file>
+    <file alias="light/24/bell.svg">../../../third_party/porto-faifo-symbols/svg/24/light/bell.svg</file>
     <file alias="light/24/bot.svg">../../../third_party/porto-faifo-symbols/svg/24/light/bot.svg</file>
     <file alias="light/24/branch.svg">../../../third_party/porto-faifo-symbols/svg/24/light/branch.svg</file>
     <file alias="light/24/chat.svg">../../../third_party/porto-faifo-symbols/svg/24/light/chat.svg</file>
@@ -395,6 +399,7 @@
     <file alias="regular/14/arrow-up.svg">../../../third_party/porto-faifo-symbols/svg/14/regular/arrow-up.svg</file>
     <file alias="regular/14/arrow-up-right.svg">../../../third_party/porto-faifo-symbols/svg/14/regular/arrow-up-right.svg</file>
     <file alias="regular/14/attachment.svg">../../../third_party/porto-faifo-symbols/svg/14/regular/attachment.svg</file>
+    <file alias="regular/14/bell.svg">../../../third_party/porto-faifo-symbols/svg/14/regular/bell.svg</file>
     <file alias="regular/14/bot.svg">../../../third_party/porto-faifo-symbols/svg/14/regular/bot.svg</file>
     <file alias="regular/14/branch.svg">../../../third_party/porto-faifo-symbols/svg/14/regular/branch.svg</file>
     <file alias="regular/14/chat.svg">../../../third_party/porto-faifo-symbols/svg/14/regular/chat.svg</file>
@@ -491,6 +496,7 @@
     <file alias="regular/16/arrow-up.svg">../../../third_party/porto-faifo-symbols/svg/16/regular/arrow-up.svg</file>
     <file alias="regular/16/arrow-up-right.svg">../../../third_party/porto-faifo-symbols/svg/16/regular/arrow-up-right.svg</file>
     <file alias="regular/16/attachment.svg">../../../third_party/porto-faifo-symbols/svg/16/regular/attachment.svg</file>
+    <file alias="regular/16/bell.svg">../../../third_party/porto-faifo-symbols/svg/16/regular/bell.svg</file>
     <file alias="regular/16/bot.svg">../../../third_party/porto-faifo-symbols/svg/16/regular/bot.svg</file>
     <file alias="regular/16/branch.svg">../../../third_party/porto-faifo-symbols/svg/16/regular/branch.svg</file>
     <file alias="regular/16/chat.svg">../../../third_party/porto-faifo-symbols/svg/16/regular/chat.svg</file>
@@ -587,6 +593,7 @@
     <file alias="regular/20/arrow-up.svg">../../../third_party/porto-faifo-symbols/svg/20/regular/arrow-up.svg</file>
     <file alias="regular/20/arrow-up-right.svg">../../../third_party/porto-faifo-symbols/svg/20/regular/arrow-up-right.svg</file>
     <file alias="regular/20/attachment.svg">../../../third_party/porto-faifo-symbols/svg/20/regular/attachment.svg</file>
+    <file alias="regular/20/bell.svg">../../../third_party/porto-faifo-symbols/svg/20/regular/bell.svg</file>
     <file alias="regular/20/bot.svg">../../../third_party/porto-faifo-symbols/svg/20/regular/bot.svg</file>
     <file alias="regular/20/branch.svg">../../../third_party/porto-faifo-symbols/svg/20/regular/branch.svg</file>
     <file alias="regular/20/chat.svg">../../../third_party/porto-faifo-symbols/svg/20/regular/chat.svg</file>
@@ -683,6 +690,7 @@
     <file alias="regular/24/arrow-up.svg">../../../third_party/porto-faifo-symbols/svg/24/regular/arrow-up.svg</file>
     <file alias="regular/24/arrow-up-right.svg">../../../third_party/porto-faifo-symbols/svg/24/regular/arrow-up-right.svg</file>
     <file alias="regular/24/attachment.svg">../../../third_party/porto-faifo-symbols/svg/24/regular/attachment.svg</file>
+    <file alias="regular/24/bell.svg">../../../third_party/porto-faifo-symbols/svg/24/regular/bell.svg</file>
     <file alias="regular/24/bot.svg">../../../third_party/porto-faifo-symbols/svg/24/regular/bot.svg</file>
     <file alias="regular/24/branch.svg">../../../third_party/porto-faifo-symbols/svg/24/regular/branch.svg</file>
     <file alias="regular/24/chat.svg">../../../third_party/porto-faifo-symbols/svg/24/regular/chat.svg</file>

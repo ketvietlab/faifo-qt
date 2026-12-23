@@ -40,9 +40,10 @@ class IconsTest final : public QObject {
   private slots:
     void everyCodeHasEveryMasterAndWeight() {
         const QStringList codes = Icons::codes();
-        QCOMPARE(codes.size(), 96);
-        QVERIFY(codes.contains(QStringLiteral("users"))); // teams (ketvietlab/ketplus#469)
+        QCOMPARE(codes.size(), 97);
+        QVERIFY(codes.contains(QStringLiteral("users")));  // teams (ketvietlab/ketplus#469)
         QVERIFY(codes.contains(QStringLiteral("shrink"))); // KetPlus's Compact window
+        QVERIFY(codes.contains(QStringLiteral("bell")));   // a terminal tab's bell badge
         // Touch the resources once; the qrc is registered on first use.
         (void)Icons::pixmap(codes.first(), 16, 1, Qt::black);
         for (const QString& code : codes) {
@@ -58,6 +59,7 @@ class IconsTest final : public QObject {
         QCOMPARE(Icons::codeForLucide(u"x"), QStringLiteral("close"));
         QCOMPARE(Icons::codeForLucide(u"monitor"), QStringLiteral("display"));
         QCOMPARE(Icons::codeForLucide(u"folder-open"), QStringLiteral("folder-open"));
+        QCOMPARE(Icons::codeForLucide(u"bell"), QStringLiteral("bell"));
         QVERIFY(Icons::codeForLucide(u"not-an-icon").isEmpty());
         QVERIFY(Icons::contains(u"close"));
         QVERIFY(!Icons::contains(u"x"));

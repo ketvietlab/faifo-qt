@@ -37,6 +37,11 @@
       "status": "exact"
     },
     {
+      "lucide": "bell",
+      "code": "bell",
+      "status": "exact"
+    },
+    {
       "lucide": "bot",
       "code": "bot",
       "status": "exact"

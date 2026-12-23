@@ -27,6 +27,8 @@ under the same name, and their drawings are identical at every vendored size and
 - Apps draw the same icons; only resource paths, names and the credit change. Apps that
   built `:/ket-symbol/...` paths themselves use `faifo::Icons::resourcePath()` instead.
 - Apps ship the OFL text with the icons, and the CC BY 4.0 credit for Két Symbol goes away.
+- New codes come from the same pinned release: `bell` was added after this decision, so
+  the kit now vendors 97 codes.
 - Medium and Bold, which Porto Faifo Symbols also publishes, are not vendored until a
   component needs them.
 
