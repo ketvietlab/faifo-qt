@@ -21,10 +21,59 @@
 #include <QBoxLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSignalSpy>
 #include <QTest>
 
 using namespace faifo;
+
+namespace {
+
+// Whether the open card shows all its content without scrolling, or scrolls to the end of it.
+enum class CardFit { Whole, Scrolls };
+
+// Empty when the card is laid out as expected, otherwise what is wrong.
+QString hoverCardProblem(const HoverCard& card, CardFit expected) {
+    QCoreApplication::processEvents();
+    const auto* area = card.findChild<QScrollArea*>();
+    const QWidget* content = area->widget();
+    const QScrollBar* bar = area->verticalScrollBar();
+    const int viewport = area->viewport()->height();
+    int bottom = 0;
+    for (const QWidget* part :
+         content->findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly)) {
+        if (!part->isVisible())
+            continue;
+        const int wanted = part->heightForWidth(part->width());
+        if (part->height() != wanted)
+            return QStringLiteral("%1 is %2 high instead of %3")
+                .arg(QLatin1String(part->metaObject()->className()))
+                .arg(part->height())
+                .arg(wanted);
+        bottom = part->geometry().bottom() + 1;
+    }
+    if (content->height() != bottom)
+        return QStringLiteral("the content is %1 high and its parts end at %2")
+            .arg(content->height())
+            .arg(bottom);
+    if (expected == CardFit::Whole) {
+        if (bar->isVisible())
+            return QStringLiteral("a scroll bar shows");
+        if (viewport != bottom)
+            return QStringLiteral("%1 of %2 pixels show").arg(viewport).arg(bottom);
+        return {};
+    }
+    if (!bar->isVisible())
+        return QStringLiteral("no scroll bar shows");
+    if (bar->maximum() <= 0 || bar->maximum() + viewport != bottom)
+        return QStringLiteral("scrolling ends at %1 of %2")
+            .arg(bar->maximum() + viewport)
+            .arg(bottom);
+    return {};
+}
+
+} // namespace
 
 class ChatTest final : public QObject {
     Q_OBJECT
@@ -177,6 +226,103 @@ class ChatTest final : public QObject {
         const int zoomed =
             card.sizeHint().width() - card.shadowMargins().left() - card.shadowMargins().right();
         QCOMPARE(zoomed, 840);
+    }
+
+    void hoverCardsLayOutTheirContent_data() {
+        QTest::addColumn<QString>("code");
+        QTest::addColumn<QString>("markdown");
+        QTest::addColumn<QString>("footer");
+        QTest::addColumn<bool>("whole");
+        const QString url =
+            QStringLiteral("https://example.com/docs/getting-started?from=terminal");
+        const QString prose = QStringLiteral("Greets someone by **name**, in the language of "
+                                             "the page, and returns the greeting as text. ");
+        const QString none;
+        QTest::newRow("code and footer") << url << none << QStringLiteral("Click to open") << true;
+        QTest::newRow("wrapped code and footer")
+            << url + QStringLiteral("/section").repeated(20) << none
+            << QStringLiteral("This address does not open from here because it is not a web link.")
+            << true;
+        QTest::newRow("code") << url << none << none << true;
+        QTest::newRow("markdown") << none << prose.repeated(3) << none << true;
+        QTest::newRow("every part")
+            << url << prose.repeated(3) << QStringLiteral("Indexed") << true;
+        QTest::newRow("tall code")
+            << QStringLiteral("line\n").repeated(60) << none << none << false;
+        QTest::newRow("tall markdown") << none << prose.repeated(60) << none << false;
+        QTest::newRow("every part, tall")
+            << QStringLiteral("line\n").repeated(30) << prose.repeated(30)
+            << QStringLiteral("Indexed") << false;
+    }
+
+    void hoverCardsLayOutTheirContent() {
+        QFETCH(QString, code);
+        QFETCH(QString, markdown);
+        QFETCH(QString, footer);
+        QFETCH(bool, whole);
+        const CardFit fit = whole ? CardFit::Whole : CardFit::Scrolls;
+        QWidget window;
+        window.resize(1200, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+        const auto fill = [&](HoverCard& card) {
+            card.setCode(code);
+            card.setMarkdown(markdown);
+            card.setFooter(footer);
+        };
+        const QRect target(100, 100, 40, 18);
+        HoverCard card;
+        fill(card);
+        card.showFor(&window, target);
+        QCOMPARE(hoverCardProblem(card, fit), QString());
+        const QSize first = card.size();
+
+        // Zooming the open card in and out again.
+        for (const qreal zoom : {1.5, 0.8, 1.0}) {
+            Appearance::instance().setZoom(zoom);
+            QCOMPARE(hoverCardProblem(card, fit), QString());
+        }
+        QCOMPARE(card.size(), first);
+
+        // Shown again after longer and after shorter content of each kind, closed in between or
+        // still open.
+        const QString tall = QStringLiteral("line\n\n").repeated(200);
+        for (const bool close : {true, false}) {
+            for (const QString& other : {tall, QStringLiteral("x")}) {
+                const CardFit otherFit = other == tall ? CardFit::Scrolls : CardFit::Whole;
+                for (const bool asCode : {true, false}) {
+                    if (close)
+                        card.dismiss();
+                    card.clear();
+                    asCode ? card.setCode(other) : card.setMarkdown(other);
+                    card.showFor(&window, target);
+                    QCOMPARE(hoverCardProblem(card, otherFit), QString());
+                    if (close)
+                        card.dismiss();
+                    card.clear();
+                    fill(card);
+                    card.showFor(&window, target);
+                    QCOMPARE(hoverCardProblem(card, fit), QString());
+                    QCOMPARE(card.size(), first);
+                }
+            }
+        }
+    }
+
+    void openHoverCardsFollowNewContent() {
+        QWidget window;
+        window.resize(1200, 900);
+        window.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&window));
+        HoverCard card;
+        card.setMarkdown(QStringLiteral("Short."));
+        card.showFor(&window, QRect(100, 100, 40, 18));
+        QCOMPARE(hoverCardProblem(card, CardFit::Whole), QString());
+        card.setMarkdown(QStringLiteral("line\n\n").repeated(200));
+        QCOMPARE(hoverCardProblem(card, CardFit::Scrolls), QString());
+        card.setMarkdown(QStringLiteral("Short."));
+        QCOMPARE(hoverCardProblem(card, CardFit::Whole), QString());
     }
 
     void metersHideTheTrackWithoutAFraction() {
