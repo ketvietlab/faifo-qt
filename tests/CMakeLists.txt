@@ -19,8 +19,9 @@ if(FAIFOQT_BUILD_WIDGETS)
     faifoqt_test(tst_text_area LIBS FaifoQt::Widgets)
     faifoqt_test(tst_no_stray_windows LIBS FaifoQt::Widgets)
     faifoqt_test(tst_spinner_frames LIBS FaifoQt::Widgets)
-    # What the X server shows can only be checked on one, so this test brings its own.
-    if(UNIX AND NOT APPLE)
+    # What the X server shows can only be checked on one, so this test brings its own. A Qt built
+    # without its X11 plugin cannot open one.
+    if(UNIX AND NOT APPLE AND "xcb" IN_LIST faifoqt_gui_features)
         find_program(FAIFOQT_XVFB_RUN xvfb-run)
         if(FAIFOQT_XVFB_RUN)
             qt_add_executable(tst_x11_overlays tst_x11_overlays.cpp)

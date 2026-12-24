@@ -61,7 +61,7 @@ ctest --test-dir build --output-on-failure
 ```
 
 Tests run with `QT_QPA_PLATFORM=offscreen`, except `tst_x11_overlays`, which runs on its own
-Xvfb and is built on Linux when `xvfb-run` is installed.
+Xvfb and is built on Linux when Qt has its X11 plugin and `xvfb-run` is installed.
 
 ## Kitchensink
 
