@@ -6,6 +6,10 @@
 #include <QScreen>
 #include <QWidget>
 
+#ifdef FAIFOQT_X11
+#include "FaifoX11Snapshot.h"
+#endif
+
 namespace faifo::detail {
 
 // A window container (a QQuickView, a web view) is a native child window: it sits above
@@ -26,7 +30,12 @@ inline void makeNativeOverlay(QWidget* overlay) {
     if (overlay->testAttribute(Qt::WA_NativeWindow))
         return;
     overlay->setAttribute(Qt::WA_DontCreateNativeAncestors);
-    overlay->setAttribute(Qt::WA_TranslucentBackground);
+    // Qt draws the overlay from its window's backing store. The X server refuses that when their
+    // depths differ and the overlay stays invisible, so there it is only as translucent as its
+    // window. The backing store and the snapshot already hold what shows beneath it.
+    if (QGuiApplication::platformName() != QStringLiteral("xcb") ||
+        overlay->window()->testAttribute(Qt::WA_TranslucentBackground))
+        overlay->setAttribute(Qt::WA_TranslucentBackground);
     // Qt otherwise makes the overlay's siblings native too. A sibling that holds a window
     // container (the page around an Agent Workspace) then gets its own native window above the
     // container's, and the container disappears beneath it. Keep them as they are.
@@ -43,6 +52,10 @@ inline QPixmap windowSnapshot(QWidget* window) {
     QScreen* screen = window->screen();
     if (screen == nullptr || QGuiApplication::platformName() == QStringLiteral("offscreen"))
         return {};
+#ifdef FAIFOQT_X11
+    if (QGuiApplication::platformName() == QStringLiteral("xcb"))
+        return x11WindowSnapshot(window);
+#endif
     return screen->grabWindow(window->winId());
 }
 

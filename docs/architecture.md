@@ -162,6 +162,9 @@ search logic. The app filters the palette's groups as its query changes.
   A window container (a `QQuickView` or web view) is a native child window above the
   window's own surface, so when the window holds one, a dialog or toast becomes a native
   child too, raised above it, and draws a snapshot of the window under its translucent parts.
+  On X11 and XWayland that child has the window's own depth, since the X server refuses to
+  draw it from the window's backing store otherwise, and the snapshot is read from the window
+  with libxcb, since the root window that Qt reads is black under XWayland.
   `FaifoDialog` is a modal `Dialog` in the window overlay.
 - **Menus are drawn by `faifo::Style`**, so every `QMenu` and the `QComboBox` popup
   (`SH_ComboBox_Popup`) look like `.desktop-context-menu`. `Style::setDanger()`,

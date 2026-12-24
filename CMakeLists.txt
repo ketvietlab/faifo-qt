@@ -154,6 +154,19 @@ if(FAIFOQT_BUILD_WIDGETS)
     target_link_libraries(faifoqt_widgets PUBLIC FaifoQt::Tokens FaifoQt::Icons Qt6::Widgets
                                             Qt6::PrintSupport)
     set_target_properties(faifoqt_widgets PROPERTIES EXPORT_NAME Widgets)
+    # libxcb reads what an X11 window shows. Qt's X11 plugin loads it as well, and its headers
+    # come with the OpenGL development package that Qt Gui needs.
+    get_target_property(faifoqt_gui_features Qt6::Gui QT_ENABLED_PUBLIC_FEATURES)
+    if(UNIX AND NOT APPLE AND "xcb" IN_LIST faifoqt_gui_features)
+        find_library(FAIFOQT_XCB_LIBRARY xcb REQUIRED)
+        find_path(FAIFOQT_XCB_INCLUDE_DIR xcb/xcb.h REQUIRED)
+        target_sources(faifoqt_widgets PRIVATE
+            src/widgets/FaifoX11Snapshot.h src/widgets/FaifoX11Snapshot.cpp)
+        target_include_directories(faifoqt_widgets PRIVATE "${FAIFOQT_XCB_INCLUDE_DIR}")
+        target_compile_definitions(faifoqt_widgets PRIVATE FAIFOQT_X11)
+        # By name, so that an installed kit does not carry this machine's path.
+        target_link_libraries(faifoqt_widgets PRIVATE xcb)
+    endif()
     faifoqt_warnings(faifoqt_widgets)
 endif()
 
