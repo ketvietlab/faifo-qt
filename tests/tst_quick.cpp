@@ -144,6 +144,31 @@ class QuickTest final : public QObject {
                  QUrl(QStringLiteral("qrc:/pf-symbols/light/20/close.svg")));
     }
 
+    // The QML icon takes the kit's own drawing like any other code.
+    void faifoIconTakesKitIcons() {
+        std::unique_ptr<QObject> root = create(QByteArrayLiteral(
+            "import QtQuick\nimport Faifo\n"
+            "FaifoIcon { name: FaifoTheme.iconForLucide(\"monitor-smartphone\") }\n"));
+        auto* icon = qobject_cast<QQuickItem*>(root.get());
+        QVERIFY(icon);
+        QCOMPARE(icon->property("name").toString(), QStringLiteral("devices"));
+        auto* image = icon->childItems().value(0);
+        QVERIFY(image);
+        for (const int size : {14, 16, 20, 24}) {
+            icon->setProperty("size", size);
+            for (const int heavy : {0, 1}) { // FaifoTheme.IconWeight
+                icon->setProperty("weight", heavy);
+                const QString weight = heavy ? QStringLiteral("regular") : QStringLiteral("light");
+                const QUrl source = image->property("source").toUrl();
+                QCOMPARE(
+                    source,
+                    QUrl(
+                        QStringLiteral("qrc:/pf-symbols/%1/%2/devices.svg").arg(weight).arg(size)));
+                QVERIFY(QFile::exists(QLatin1Char(':') + source.path()));
+            }
+        }
+    }
+
     void formControlsMatchTheWidgetsRecipes() {
         std::unique_ptr<QObject> field = create(
             QByteArrayLiteral("import QtQuick\nimport Faifo\n"

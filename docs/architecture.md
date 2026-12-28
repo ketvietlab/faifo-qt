@@ -114,7 +114,8 @@ around toggles), not as the mock's outside outline, which Qt Widgets cannot pain
 Icons are Porto Faifo Symbols 1.1.1 (`third_party/porto-faifo-symbols`, SIL OFL 1.1, separate
 files with their licence; [decision 0007](decisions/0007-porto-faifo-symbols.md)), compiled into
 `FaifoQt::Icons` by `tools/generate_icons.py`. `ketplus-map.json` chooses the codes and maps
-KetPlus' Lucide names to them:
+KetPlus' Lucide names to them. Icons the release does not have are in `src/icons/kit` with their
+own `kit-map.json`:
 
 - `faifo::Icons` names icons by symbol code; `codeForLucide()` maps KetPlus' Lucide names.
 - A box draws the nearest master (14, 16, 20 or 24 px; the smaller on a tie): 14 px compact

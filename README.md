@@ -104,8 +104,10 @@ MIT-licensed ([licence](third_party/faifo-design/LICENSE); its icon and font sec
 files that are not vendored here). The Porto Faifo Symbols icons in
 `third_party/porto-faifo-symbols/` are separate files under the SIL Open Font License 1.1
 ([licence](third_party/porto-faifo-symbols/OFL.txt)), copied unedited from the Porto Faifo
-1.1.1 release: "Porto Faifo Symbols, Copyright 2026 The Porto Faifo Project Authors". Run
-`python3 tools/generate_icons.py` after changing them. Qt is used under its LGPL 3.0,
+1.1.1 release: "Porto Faifo Symbols, Copyright 2026 The Porto Faifo Project Authors". Icons the
+release does not have are in `src/icons/kit/`, under the same licence
+([licence](src/icons/kit/OFL.txt), Copyright 2026 The FaifoQt Authors). Run
+`python3 tools/generate_icons.py` after changing either. Qt is used under its LGPL 3.0,
 GPL or commercial terms as the consuming app chooses.
 
 ## Runtime colors

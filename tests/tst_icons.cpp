@@ -40,10 +40,11 @@ class IconsTest final : public QObject {
   private slots:
     void everyCodeHasEveryMasterAndWeight() {
         const QStringList codes = Icons::codes();
-        QCOMPARE(codes.size(), 97);
-        QVERIFY(codes.contains(QStringLiteral("users")));  // teams (ketvietlab/ketplus#469)
-        QVERIFY(codes.contains(QStringLiteral("shrink"))); // KetPlus's Compact window
-        QVERIFY(codes.contains(QStringLiteral("bell")));   // a terminal tab's bell badge
+        QCOMPARE(codes.size(), 98);
+        QVERIFY(codes.contains(QStringLiteral("users")));   // teams (ketvietlab/ketplus#469)
+        QVERIFY(codes.contains(QStringLiteral("shrink")));  // KetPlus's Compact window
+        QVERIFY(codes.contains(QStringLiteral("bell")));    // a terminal tab's bell badge
+        QVERIFY(codes.contains(QStringLiteral("devices"))); // the kit's own drawing
         // Touch the resources once; the qrc is registered on first use.
         (void)Icons::pixmap(codes.first(), 16, 1, Qt::black);
         for (const QString& code : codes) {
@@ -60,9 +61,30 @@ class IconsTest final : public QObject {
         QCOMPARE(Icons::codeForLucide(u"monitor"), QStringLiteral("display"));
         QCOMPARE(Icons::codeForLucide(u"folder-open"), QStringLiteral("folder-open"));
         QCOMPARE(Icons::codeForLucide(u"bell"), QStringLiteral("bell"));
+        QCOMPARE(Icons::codeForLucide(u"monitor-smartphone"), QStringLiteral("devices"));
         QVERIFY(Icons::codeForLucide(u"not-an-icon").isEmpty());
         QVERIFY(Icons::contains(u"close"));
         QVERIFY(!Icons::contains(u"x"));
+    }
+
+    // The kit's own drawing renders at every master and weight, inside its box.
+    void kitIconsRender() {
+        for (const int box : {14, 16, 20, 24}) {
+            for (const IconWeight weight : {IconWeight::Light, IconWeight::Regular}) {
+                QSvgRenderer renderer(Icons::resourcePath(u"devices", box, weight));
+                QVERIFY(renderer.isValid());
+                QCOMPARE(renderer.defaultSize(), QSize(box, box));
+                const QImage image = Icons::pixmap(u"devices", box, 2, Qt::black, weight).toImage();
+                // The screen's left edge, the phone's right edge and the clear screen inside.
+                const auto alpha = [&image, box](qreal x, qreal y) {
+                    const qreal unit = box * 2 / 16.0;
+                    return image.pixelColor(int(x * unit), int(y * unit)).alpha();
+                };
+                QVERIFY(alpha(1.93, 6) > 128);
+                QVERIFY(alpha(14.07, 10) > 128);
+                QCOMPARE(alpha(6, 6), 0);
+            }
+        }
     }
 
     void boxesPickTheDrawnMaster() {
