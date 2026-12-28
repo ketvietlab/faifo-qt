@@ -32,6 +32,24 @@ under the same name, and their drawings are identical at every vendored size and
 - Medium and Bold, which Porto Faifo Symbols also publishes, are not vendored until a
   component needs them.
 
+## Kit icons
+
+A component or app can need a drawing the release does not have. The first is `devices`
+(Lucide `monitor-smartphone`, a screen on its stand with an upright phone at the bottom right),
+for a Connections button: Porto Faifo Symbols 1.1.1 and 1.1.2 have `display`, `computer` and
+`smartphone` but no combined icon.
+
+- Such icons live in `src/icons/kit/` (`kit-map.json` and `svg/`), never in
+  `third_party/porto-faifo-symbols`, which stays an unedited copy of the release.
+  `tools/generate_icons.py` reads both and fails when a code is in both; `--dist` also fails
+  when a new release publishes a kit code, so the kit then drops its own drawing.
+- `devices` was drawn for the kit at every vendored size and weight. No outline is copied from
+  the release; stroke widths, margins and corner radii follow its `display` and `smartphone`
+  so the icons sit together.
+- Kit icons are under the SIL Open Font License 1.1 (`src/icons/kit/OFL.txt`, Copyright 2026
+  The FaifoQt Authors), like the rest of the set, installed as `LICENSE.faifoqt-icons`. The
+  Porto Faifo `OFL.txt` declares no Reserved Font Name.
+
 ## Alternatives considered
 
 - Keeping Két Symbol: the set is no longer maintained under that name.

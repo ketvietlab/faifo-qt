@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the Porto Faifo Symbols Qt resources from the vendored icons.
+"""Generate the icon Qt resources from the vendored Porto Faifo Symbols and the kit's own icons.
 
-Reads third_party/porto-faifo-symbols/ (SOURCE.json, ketplus-map.json and svg/) and writes:
+Reads third_party/porto-faifo-symbols/ (SOURCE.json, ketplus-map.json and svg/) and
+src/icons/kit/ (kit-map.json and svg/, icons the release does not have) and writes:
   src/icons/generated/pf-symbols.qrc         every vendored SVG, aliased as
                                              :/pf-symbols/<weight>/<size>/<code>.svg
   src/icons/generated/PortoFaifoSymbols.inc  X-macro rows: sizes, weights, codes and the
@@ -11,8 +12,9 @@ The SVGs are copied unedited from the Porto Faifo Symbols release and keep their
 and SIL Open Font License 1.1 line. ketplus-map.json chooses which codes are vendored. To
 vendor a new release, pass its unpacked folder (PFSymbols-<version>):
   python3 tools/generate_icons.py --dist path/to/PFSymbols-<version>
-then update SOURCE.json and run again without --dist. Run with --check to fail when
-the committed outputs are stale or the vendored files are incomplete.
+then update SOURCE.json and run again without --dist. A code belongs to one of the two
+sources; a code in both is an error. Run with --check to fail when the committed outputs are
+stale or either source is incomplete.
 """
 import argparse
 import json
@@ -25,6 +27,9 @@ VENDOR = ROOT / "third_party/porto-faifo-symbols"
 SOURCE_INFO = VENDOR / "SOURCE.json"
 MAP = VENDOR / "ketplus-map.json"
 SVG = VENDOR / "svg"
+KIT = ROOT / "src/icons/kit"
+KIT_MAP = KIT / "kit-map.json"
+KIT_SVG = KIT / "svg"
 LICENSE_TEXT = "OFL.txt"
 QRC_OUT = ROOT / "src/icons/generated/pf-symbols.qrc"
 INC_OUT = ROOT / "src/icons/generated/PortoFaifoSymbols.inc"
@@ -42,6 +47,10 @@ def vendor(dist, sizes, weights):
     missing = [c for c in codes if c not in published]
     if missing:
         raise SystemExit("not in the release: " + ", ".join(missing))
+    kit = json.loads(KIT_MAP.read_text(encoding="utf-8"))
+    taken = sorted({r["code"] for r in kit["rows"]} & published)
+    if taken:
+        raise SystemExit("in the release and in kit-map.json: " + ", ".join(taken))
     if SVG.exists():
         shutil.rmtree(SVG)
     for size in sizes:
@@ -68,33 +77,42 @@ def build():
     if table["version"] != info["version"]:
         raise SystemExit(f"ketplus-map.json is {table['version']}, SOURCE.json is {info['version']}")
     sizes, weights = info["sizes"], info["weights"]
-    rows = table["rows"]
-    codes = sorted({r["code"] for r in rows})
-    problems = []
+    kit_rows = json.loads(KIT_MAP.read_text(encoding="utf-8"))["rows"]
+    rows = table["rows"] + kit_rows
+    vendored = {r["code"] for r in table["rows"]}
+    kit = {r["code"] for r in kit_rows}
+    codes = sorted(vendored | kit)
+    problems = [f"{c} is in ketplus-map.json and kit-map.json" for c in sorted(vendored & kit)]
     names = {}
     for code in codes:
         names.setdefault(identifier(code), []).append(code)
     problems += [f"identifier {k} for {v}" for k, v in names.items() if len(v) > 1 or not k.isidentifier()]
-    wanted = {f"{s}/{w}/{c}.svg" for s in sizes for w in weights for c in codes}
-    present = {p.relative_to(SVG).as_posix() for p in SVG.rglob("*.svg")}
-    problems += [f"missing svg/{p}" for p in sorted(wanted - present)]
-    problems += [f"not in ketplus-map.json: svg/{p}" for p in sorted(present - wanted)]
-    for rel in sorted(wanted & present):
-        if LICENSE_LINE not in (SVG / rel).read_text(encoding="utf-8"):
-            problems.append(f"svg/{rel} lacks its {LICENSE_LINE} line")
-    if not (VENDOR / LICENSE_TEXT).exists():
-        problems.append(f"missing {LICENSE_TEXT}")
+    folders = {}  # code -> the svg/ folder that draws it
+    for folder, own, map_name in ((SVG, vendored, MAP.name), (KIT_SVG, kit, KIT_MAP.name)):
+        label = folder.relative_to(ROOT).as_posix()
+        wanted = {f"{s}/{w}/{c}.svg" for s in sizes for w in weights for c in own}
+        present = {p.relative_to(folder).as_posix() for p in folder.rglob("*.svg")}
+        problems += [f"missing {label}/{p}" for p in sorted(wanted - present)]
+        problems += [f"not in {map_name}: {label}/{p}" for p in sorted(present - wanted)]
+        for rel in sorted(wanted & present):
+            if LICENSE_LINE not in (folder / rel).read_text(encoding="utf-8"):
+                problems.append(f"{label}/{rel} lacks its {LICENSE_LINE} line")
+        folders.update({code: folder for code in own})
+    for folder in (VENDOR, KIT):
+        if not (folder / LICENSE_TEXT).exists():
+            problems.append(f"missing {folder.relative_to(ROOT).as_posix()}/{LICENSE_TEXT}")
     if problems:
         raise SystemExit("\n".join(problems))
 
-    label = f"Porto Faifo Symbols {info['version']}"
+    label = f"Porto Faifo Symbols {info['version']} and the kit's icons"
     qrc_dir = QRC_OUT.parent
     lines = [f"<!-- Generated by tools/generate_icons.py from {label}. Do not edit. -->",
              "<!DOCTYPE RCC>", '<RCC version="1.0">', '  <qresource prefix="/pf-symbols">']
     for weight in weights:
         for size in sizes:
             for code in codes:
-                path = Path("..") / ".." / ".." / SVG.relative_to(ROOT) / str(size) / weight / f"{code}.svg"
+                path = (Path("..") / ".." / ".." / folders[code].relative_to(ROOT) / str(size)
+                        / weight / f"{code}.svg")
                 lines.append(f'    <file alias="{weight}/{size}/{code}.svg">{path.as_posix()}</file>')
     lines += ["  </qresource>", "</RCC>"]
     assert (qrc_dir / "../../..").resolve() == ROOT
@@ -102,6 +120,7 @@ def build():
 
     inc = [f"// Generated by tools/generate_icons.py from {label}. Do not edit.",
            f"// Icons are under the SIL Open Font License 1.1: {info['attribution']}",
+           f"// The kit's own ({', '.join(sorted(kit))}): Copyright 2026 The FaifoQt Authors, same licence",
            "// Define the macros you need before including this file; undefined sections are skipped.",
            "//   PF_SYMBOL_SIZE(px)                         drawn master sizes",
            "//   PF_SYMBOL_WEIGHT(\"weight\")                 weights in the qrc, default first",

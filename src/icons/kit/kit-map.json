@@ -1,0 +1,9 @@
+{
+  "rows": [
+    {
+      "lucide": "monitor-smartphone",
+      "code": "devices",
+      "status": "exact"
+    }
+  ]
+}
